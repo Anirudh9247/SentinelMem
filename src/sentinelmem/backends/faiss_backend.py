@@ -56,7 +56,9 @@ class FAISSBackend(BaseMemoryBackend):
         return [record.record_id for record in records]
 
     def search(self, query: str, top_k: int = 3) -> list[SearchResult]:
-        if not self._records or top_k <= 0:
+        if top_k <= 0:
+            raise ValueError("top_k must be a positive integer")
+        if not self._records:
             return []
         scores, indices = self._index.search(
             self.embedding_fn(query, self.embedding_dimension).reshape(1, -1).astype(np.float32),

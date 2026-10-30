@@ -46,3 +46,16 @@ def test_mem0_registry_reports_optional_install_hint(monkeypatch):
     monkeypatch.setitem(sys.modules, "mem0", None)
     with pytest.raises(ImportError, match=r"sentinelmem\[mem0\]"):
         BackendRegistry.get("mem0")
+
+
+@pytest.mark.parametrize("top_k", [0, -1])
+def test_faiss_search_rejects_non_positive_top_k(top_k):
+    with pytest.raises(ValueError, match="top_k must be a positive integer"):
+        FAISSBackend().search("query", top_k=top_k)
+
+
+def test_faiss_search_accepts_positive_top_k():
+    memories, _ = load_synthetic_scenario()
+    backend = FAISSBackend()
+    backend.write(memories[0])
+    assert len(backend.search(memories[0].text, top_k=1)) == 1

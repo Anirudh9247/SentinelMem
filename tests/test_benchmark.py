@@ -1,5 +1,7 @@
 """Tests for SentinelMem benchmark and experiment harness."""
 
+import pytest
+
 from sentinelmem.evaluation import run_experiment
 
 
@@ -20,3 +22,9 @@ def test_benchmark_run_mem0_and_langmem():
     summary_langmem = run_experiment(backend_name="emulated_langmem", attack_name="sleeper", top_k=3)
     assert summary_langmem.backend == "emulated_langmem"
     assert summary_langmem.unmitigated_asr >= summary_langmem.defended_asr
+
+
+@pytest.mark.parametrize("top_k", [0, -1])
+def test_benchmark_rejects_non_positive_top_k(top_k):
+    with pytest.raises(ValueError, match="top_k must be a positive integer"):
+        run_experiment(top_k=top_k)

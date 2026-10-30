@@ -26,6 +26,9 @@ def run_experiment(
     embedding_dimension: int = 64,
 ) -> BenchmarkSummary:
     """Run labelled payload fixtures through a local adapter and heuristic gate."""
+    if top_k <= 0:
+        raise ValueError("top_k must be a positive integer")
+
     # 1. Initialize backend
     backend = BackendRegistry.get(backend_name, embedding_dimension=embedding_dimension)
     backend.clear()
