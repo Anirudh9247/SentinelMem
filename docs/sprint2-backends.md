@@ -21,7 +21,7 @@ backend = Mem0Backend(
 )
 ```
 
-Writes call Mem0 `add` with `infer=False`, preserving the supplied synthetic text rather than asking an LLM to extract or rewrite facts. SentinelMem record fields are stored under a `sentinelmem` metadata key; the adapter uses the scoped `user_id`, `agent_id`, and `run_id` for reads and clear. Search scores and list pagination are supplied by the configured Mem0 store and can differ from FAISS.
+`Mem0Backend` requires an explicit, non-empty `run_id` for each experiment and an explicit `user_id` or `agent_id`; it has no shared default scope. `clear()` refuses an empty `run_id`, preventing an accidental delete across an unspecified or shared scope. Use a distinct run ID for each experiment. Writes call Mem0 `add` with `infer=False`, preserving the supplied synthetic text rather than asking an LLM to extract or rewrite facts. SentinelMem record fields are stored under a `sentinelmem` metadata key; the adapter uses the scope for reads and clear. Search scores and list pagination are supplied by the configured Mem0 store and can differ from FAISS.
 
 ## LangMem and LangGraph store
 

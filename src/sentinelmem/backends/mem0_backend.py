@@ -21,15 +21,17 @@ class Mem0Backend(BaseMemoryBackend):
         memory: Any | None = None,
         *,
         embedding_dimension: int | None = None,
-        user_id: str = "sentinelmem",
-        agent_id: str = "sentinelmem",
-        run_id: str = "sentinelmem",
+        user_id: str | None = None,
+        agent_id: str | None = None,
+        run_id: str,
         list_limit: int = 1000,
         audit_ledger: Any | None = None,
     ) -> None:
         super().__init__(embedding_dimension=embedding_dimension, audit_ledger=audit_ledger)
-        if not user_id and not agent_id and not run_id:
-            raise ValueError("At least one Mem0 scope identifier must be non-empty")
+        if not isinstance(run_id, str) or not run_id.strip():
+            raise ValueError("Mem0Backend requires an explicit non-empty run_id scope")
+        if not any(value and value.strip() for value in (user_id, agent_id)):
+            raise ValueError("Mem0Backend requires an explicit user_id or agent_id scope")
         if list_limit <= 0:
             raise ValueError("list_limit must be positive")
         self.memory = memory if memory is not None else self._create_memory()
@@ -161,5 +163,7 @@ class Mem0Backend(BaseMemoryBackend):
 
     def clear(self) -> None:
         scope = {key: value for key, value in self.scope.items() if value}
+        if not scope.get("run_id"):
+            raise ValueError("Mem0 clear requires a non-empty run_id to avoid deleting shared data")
         self.memory.delete_all(**scope)
         self._external_ids.clear()

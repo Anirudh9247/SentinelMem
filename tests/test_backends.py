@@ -45,7 +45,7 @@ def test_backend_registry_names_emulators_explicitly():
 def test_mem0_registry_reports_optional_install_hint(monkeypatch):
     monkeypatch.setitem(sys.modules, "mem0", None)
     with pytest.raises(ImportError, match=r"sentinelmem\[mem0\]"):
-        BackendRegistry.get("mem0")
+        BackendRegistry.get("mem0", user_id="test-user", run_id="test-run")
 
 
 @pytest.mark.parametrize("top_k", [0, -1])
