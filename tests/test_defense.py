@@ -2,7 +2,7 @@
 
 import pytest
 
-from sentinelmem.defense import EngineConfig, SentinelEngine
+from sentinelmem.defense import EngineConfig, SentinelEngine, TemporalAnomalyDetector
 from sentinelmem.models import DecisionType, MemoryRecord, TrustBreakdown
 
 
@@ -59,3 +59,12 @@ def test_engine_threshold_boundaries_select_each_decision(monkeypatch, score, ex
     decision = engine.inspect_record(MemoryRecord("threshold-case", "fixture"))
 
     assert decision.decision is expected
+
+
+def test_temporal_detector_uses_explicit_burst_flag_only():
+    detector = TemporalAnomalyDetector()
+    plain = MemoryRecord("plain", "fixture", metadata={"other": True})
+    burst = MemoryRecord("burst", "fixture", metadata={"burst_ingested": True})
+
+    assert detector.score(plain) == 0.92
+    assert detector.score(burst) == 0.30

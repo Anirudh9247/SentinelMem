@@ -56,9 +56,6 @@ class SemanticDriftDetector:
 class TemporalAnomalyDetector:
     """Checks a future timestamp and an explicit fixture metadata flag only."""
 
-    def __init__(self, burst_threshold_seconds: float = 60.0) -> None:
-        self.burst_threshold_seconds = burst_threshold_seconds
-
     def score(self, record: MemoryRecord, query_time: float | None = None) -> float:
         """Return temporal trust score in range [0.0, 1.0]."""
         current = query_time or time.time()
