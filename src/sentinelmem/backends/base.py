@@ -87,10 +87,27 @@ class BaseMemoryBackend(ABC):
         """Write records after attaching an auditable source and content digest."""
         batch = [records] if isinstance(records, MemoryRecord) else records
         stamped = [self._stamp(record, session_id, agent_id) for record in batch]
-        record_ids = self._write_records(stamped)
-        if self.audit_ledger is not None:
-            for record in stamped:
-                self.audit_ledger.record_write(record)
+        if self.audit_ledger is None:
+            return self._write_records(stamped)
+
+        intent_id = self.audit_ledger.begin_write(stamped)
+        try:
+            record_ids = self._write_records(stamped)
+        except Exception as exc:
+            try:
+                self.audit_ledger.fail_write(intent_id, type(exc).__name__)
+            except Exception as ledger_error:
+                raise RuntimeError(
+                    f"Backend write failed and audit intent {intent_id} needs reconciliation"
+                ) from ledger_error
+            raise
+
+        try:
+            self.audit_ledger.commit_write(intent_id, stamped)
+        except Exception as exc:
+            raise RuntimeError(
+                f"Backend write succeeded but audit intent {intent_id} remains pending"
+            ) from exc
         return record_ids
 
     def add(self, records: list[MemoryRecord]) -> list[str]:
