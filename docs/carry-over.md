@@ -12,9 +12,11 @@ No work is removed from the five-sprint plan. Items not completed in Sprint 1 re
 
 ### Sprint 2 — Real backends and attack reproduction
 
-- Implement Mem0 OSS and LangMem/LangGraph adapters and run the same backend contract tests against them.
+- [Partially validated] Run the shared contract against FAISS, a Mem0 fake, and LangGraph `InMemoryStore`. The real Mem0 OSS configuration and run remain pending the owner's Y4 decision.
 - Rework direct-write, MINJA, and sleeper scenarios through local agent behavior with explicit success oracles; document deviations from cited setups.
 - Produce the undefended attack-by-backend baseline matrix with repeated seeds and confidence intervals.
+
+Adapter implementation notes: [docs/sprint2-backends.md](sprint2-backends.md). Test results and scope limits: [docs/sprint2-adapter-findings.md](sprint2-adapter-findings.md). The Mem0 fake does not count as live Mem0 OSS validation, so this Sprint 2 item remains open.
 
 ### Sprint 3 — Defense layer
 

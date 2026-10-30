@@ -12,8 +12,9 @@ SentinelMem explores retrieval-time trust scoring on synthetic memory records. I
 - A rule-based retrieval-filtering simulation. Its outcome counters are fixture proxies, not agent security metrics.
 - A ReUI console that reads a stored result artifact from `results/`. It does not connect to an API or live memory service.
 - Explicitly named local `EmulatedMem0Backend` and `EmulatedLangMemBackend` classes. They do not import those upstream products.
+- Optional `Mem0Backend` and `LangGraphStoreBackend` adapters that accept configured Mem0 OSS and LangGraph store instances. These storage adapters do not connect an agent or run LangMem memory extraction. See [Sprint 2 backend notes](docs/sprint2-backends.md).
 
-The experiment still has no connected agent, conversation-memory extraction, real Mem0/LangMem integration, calibrated defense, or measured cross-backend efficacy. The hash-vector artifact in `results/faiss_baseline.json` is retained as historical plumbing evidence. The fixed baseline remains the control; a separate seeded query-variant matrix tests reproducible wording sensitivity without changing it. See [the claim audit](docs/claims-audit.md) and [the carry-over register](docs/carry-over.md).
+The experiment still has no connected agent, conversation-memory extraction, validated live Mem0/LangGraph run, calibrated defense, or measured cross-backend efficacy. Adapter code is present, but upstream contract validation and attack evaluation remain Sprint 2 work. The hash-vector artifact in `results/faiss_baseline.json` is retained as historical plumbing evidence. The fixed baseline remains the control; a separate seeded query-variant matrix tests reproducible wording sensitivity without changing it. See [the claim audit](docs/claims-audit.md) and [the carry-over register](docs/carry-over.md).
 
 ## Install and run
 

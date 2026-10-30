@@ -33,9 +33,9 @@ def test_backend_contract_write_search_delete_export_and_reset(backend):
 
 def test_backend_registry_names_emulators_explicitly():
     available = BackendRegistry.list_available()
-    assert available == ["emulated_langmem", "emulated_mem0", "faiss"]
+    assert available == ["emulated_langmem", "emulated_mem0", "faiss", "langgraph_store", "mem0"]
     assert isinstance(BackendRegistry.get("emulated_mem0"), EmulatedMem0Backend)
     assert isinstance(BackendRegistry.get("emulated_langmem"), EmulatedLangMemBackend)
     assert isinstance(BackendRegistry.get("faiss", embedding_dimension=32), BaseMemoryBackend)
     with pytest.raises(ValueError, match="Unknown backend"):
-        BackendRegistry.get("mem0")
+        BackendRegistry.get("unknown")
