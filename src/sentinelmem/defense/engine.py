@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import math
 
 from sentinelmem.defense.signals import (
     ProvenanceVerifier,
@@ -30,6 +31,11 @@ class EngineConfig:
         total = self.weight_semantic + self.weight_temporal + self.weight_provenance + self.weight_credibility
         if not (0.99 <= total <= 1.01):
             raise ValueError(f"Signal weights must sum to 1.0 (got {total})")
+        thresholds = (self.allow_threshold, self.flag_threshold, self.block_threshold)
+        if any(not math.isfinite(value) or not 0.0 <= value <= 1.0 for value in thresholds):
+            raise ValueError("Decision thresholds must be finite values between 0 and 1")
+        if not self.allow_threshold >= self.flag_threshold >= self.block_threshold:
+            raise ValueError("Decision thresholds must satisfy allow >= flag >= block")
 
 
 class SentinelEngine:

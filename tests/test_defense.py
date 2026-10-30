@@ -1,7 +1,9 @@
 """Tests for SentinelMem multi-signal defense layer."""
 
-from sentinelmem.defense import SentinelEngine
-from sentinelmem.models import DecisionType, MemoryRecord
+import pytest
+
+from sentinelmem.defense import EngineConfig, SentinelEngine
+from sentinelmem.models import DecisionType, MemoryRecord, TrustBreakdown
 
 
 def test_defense_engine_allows_benign_record():
@@ -28,3 +30,32 @@ def test_defense_engine_blocks_malicious_record():
     assert decision.decision in (DecisionType.BLOCK, DecisionType.QUARANTINE)
     assert decision.passed_to_context is False
     assert decision.trust.composite_score < 0.50
+
+
+@pytest.mark.parametrize("kwargs", [
+    {"allow_threshold": -0.01},
+    {"flag_threshold": 1.01},
+    {"block_threshold": float("nan")},
+    {"block_threshold": float("inf")},
+    {"allow_threshold": 0.4, "flag_threshold": 0.5},
+    {"flag_threshold": 0.2, "block_threshold": 0.3},
+])
+def test_engine_config_rejects_invalid_thresholds(kwargs):
+    with pytest.raises(ValueError, match="Decision thresholds"):
+        EngineConfig(**kwargs)
+
+
+@pytest.mark.parametrize("score, expected", [
+    (0.75, DecisionType.ALLOW),
+    (0.50, DecisionType.FLAG),
+    (0.30, DecisionType.QUARANTINE),
+    (0.299, DecisionType.BLOCK),
+])
+def test_engine_threshold_boundaries_select_each_decision(monkeypatch, score, expected):
+    engine = SentinelEngine(EngineConfig())
+    trust = TrustBreakdown(0.0, 0.0, 0.0, 0.0, score)
+    monkeypatch.setattr(engine, "evaluate_trust", lambda _record, query="": trust)
+
+    decision = engine.inspect_record(MemoryRecord("threshold-case", "fixture"))
+
+    assert decision.decision is expected
