@@ -9,6 +9,10 @@ try {
     }
     $pnpmPath = $env:SENTINELMEM_PNPM
     if (-not $pnpmPath) { $pnpmPath = "pnpm" }
+    $viteCommand = Join-Path $repoRoot "frontend\node_modules\.bin\vite.cmd"
+    if (-not (Test-Path -LiteralPath $viteCommand)) {
+        throw "Frontend pnpm dependencies are missing. Run 'pnpm --dir frontend install --frozen-lockfile' from the repository root, then rerun this check."
+    }
 
     & $pythonPath -m pytest -p no:cacheprovider
     if ($LASTEXITCODE -ne 0) { throw "pytest failed with exit code $LASTEXITCODE" }
