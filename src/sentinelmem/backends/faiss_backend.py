@@ -62,6 +62,10 @@ class FAISSBackend(BaseMemoryBackend):
         norms = np.linalg.norm(vectors, axis=1, keepdims=True)
         if not np.isfinite(vectors).all() or np.any(norms == 0):
             raise ValueError("FlatIP embeddings must be finite and non-zero")
+        # Avoid changing already-normalized float32 embeddings. Re-normalizing
+        # them can introduce a second rounding step and shift saved scores.
+        if np.all(np.abs(norms - 1.0) <= 1e-6):
+            return vectors
         return vectors / norms
 
     def search(self, query: str, top_k: int = 3) -> list[SearchResult]:

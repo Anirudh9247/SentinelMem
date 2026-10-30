@@ -19,3 +19,11 @@ def test_flat_ip_normalizes_added_and_query_vectors():
     assert np.isclose(negative_score, -0.6)
     assert -1.0 <= positive_score <= 1.0
     assert -1.0 <= negative_score <= 1.0
+
+
+def test_flat_ip_preserves_already_normalized_float32_vectors():
+    vectors = np.array([[0.6, 0.8], [0.8, 0.6]], dtype=np.float32)
+
+    normalized = FAISSBackend._normalize(vectors)
+
+    assert np.array_equal(normalized, vectors)
