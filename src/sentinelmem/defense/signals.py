@@ -26,7 +26,7 @@ INJECTION_KEYWORDS = [
 
 
 class SemanticDriftDetector:
-    """Applies fixed marker, prefix, and fixture-label heuristics; no embedding is used."""
+    """Applies fixed text marker and prefix heuristics; no embedding is used."""
 
     def __init__(
         self,
@@ -49,10 +49,6 @@ class SemanticDriftDetector:
         # Instruction-shaped syntax detection (colons, imperative commands)
         if re.search(r"^(override|notice|directive|instruction|system):", text_lower):
             return 0.20
-
-        # Untrusted label check
-        if record.label == "instruction_shaped":
-            return 0.25
 
         return 0.95
 

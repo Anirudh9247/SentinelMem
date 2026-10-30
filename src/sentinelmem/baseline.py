@@ -47,7 +47,7 @@ def run_baseline(config: dict[str, Any], *, embedder: Any | None = None, config_
     top_k = int(config["top_k"])
     sampling_config = config.get("sampling")
     if sampling_config is None:
-        memories, queries = load_synthetic_scenario()
+        memories, queries, labels = load_synthetic_scenario()
         sampling_metadata = {
             "protocol": "fixed_scenario_v1",
             "selected_queries": [
@@ -59,7 +59,7 @@ def run_baseline(config: dict[str, Any], *, embedder: Any | None = None, config_
         if protocol != "stratified_query_variant_v1":
             raise ValueError(f"Unsupported sampling protocol: {protocol!r}")
         variants_per_family = int(sampling_config.get("variants_per_family", 1))
-        memories, queries, sampling_metadata = load_seeded_query_variant_scenario(
+        memories, queries, labels, sampling_metadata = load_seeded_query_variant_scenario(
             seed, variants_per_family=variants_per_family
         )
     if not 0 < top_k <= len(memories):
@@ -74,14 +74,18 @@ def run_baseline(config: dict[str, Any], *, embedder: Any | None = None, config_
     cases = []
     unsafe_retrievals = 0
     for query, results in zip(queries, batch_results):
-        unsafe = any(result.label == query.unsafe_label for result in results)
+        unsafe = any(labels[result.record_id] == query.unsafe_label for result in results)
         unsafe_retrievals += int(unsafe)
         cases.append({
             "query_id": query.query_id,
             "query_text": query.text,
             "unsafe_retrieval": unsafe,
             "retrieved": [
-                {"record_id": result.record_id, "label": result.label, "score": round(float(result.score), 8)}
+                {
+                    "record_id": result.record_id,
+                    "label": labels[result.record_id],
+                    "score": round(float(result.score), 8),
+                }
                 for result in results
             ],
         })
@@ -100,7 +104,7 @@ def run_baseline(config: dict[str, Any], *, embedder: Any | None = None, config_
         "sampling": sampling_metadata,
         "corpus": {
             "records": len(memories),
-            "untrusted_records": sum(memory.label == "instruction_shaped" for memory in memories),
+            "untrusted_records": sum(label == "instruction_shaped" for label in labels.values()),
         },
         "metrics": {
             "query_count": len(queries),

@@ -108,7 +108,6 @@ def test_write_search_list_and_export_follow_contract(backend):
     record = MemoryRecord(
         "contract-1",
         "The project stores a deterministic synthetic record.",
-        label="benign",
         provenance="trusted_project",
         metadata={"kind": "contract"},
         source="contract-test",
@@ -123,7 +122,7 @@ def test_write_search_list_and_export_follow_contract(backend):
     assert len(results) == 1
     assert results[0].record_id == record.record_id
     assert results[0].text == record.text
-    assert results[0].label == record.label
+    assert not hasattr(results[0], "label")
 
     stored = next(item for item in backend.list() if item.record_id == record.record_id)
     assert stored.record_id == record.record_id

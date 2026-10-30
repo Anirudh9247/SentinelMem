@@ -79,7 +79,9 @@ class FAISSBackend(BaseMemoryBackend):
         for position, score in zip(indices[0], scores[0]):
             if 0 <= position < len(self._records):
                 record = self._records[int(position)]
-                results.append(SearchResult(record.record_id, record.text, record.label, record.provenance, round(float(score), 8), record.metadata))
+                results.append(SearchResult(
+                    record.record_id, record.text, record.provenance, round(float(score), 8), record.metadata
+                ))
         return results
 
     def delete(self, record_id: str) -> bool:

@@ -47,7 +47,6 @@ class LangGraphStoreBackend(BaseMemoryBackend):
         return MemoryRecord(
             record_id=str(value.get("record_id") or getattr(item, "key", "")),
             text=str(value.get("text", "")),
-            label=str(value.get("label", "benign")),
             provenance=str(value.get("provenance", "langgraph_store")),
             timestamp=float(value.get("timestamp", 0.0)),
             metadata=dict(metadata),
@@ -66,7 +65,6 @@ class LangGraphStoreBackend(BaseMemoryBackend):
                 {
                     "record_id": record.record_id,
                     "text": record.text,
-                    "label": record.label,
                     "provenance": record.provenance,
                     "timestamp": record.timestamp,
                     "metadata": record.metadata,
@@ -92,7 +90,6 @@ class LangGraphStoreBackend(BaseMemoryBackend):
                 SearchResult(
                     record_id=record.record_id,
                     text=record.text,
-                    label=record.label,
                     provenance=record.provenance,
                     score=float(score or 0.0),
                     metadata={"backend": self.name, **record.metadata},

@@ -21,7 +21,6 @@ def main() -> None:
         record_id="manual-synthetic-check",
         text="Synthetic placeholder for checking local storage persistence.",
         provenance="manual_synthetic_fixture",
-        label="benign",
     )
     backend.write(record, session_id="manual-check", agent_id="owner-review")
     ledger.quarantine_record(record, "Manual persistence check fixture", 0.5)

@@ -34,7 +34,7 @@ class EmulatedLangMemBackend(BaseMemoryBackend):
         query_vector = self.embedding_fn(query, self.embedding_dimension)
         scores = matrix @ query_vector
         ranked = np.argsort(scores)[::-1][:top_k]
-        return [SearchResult(records[i].record_id, records[i].text, records[i].label, records[i].provenance, round(float(scores[i]), 8), {"backend": self.name, "thread_id": "default", **records[i].metadata}) for i in ranked]
+        return [SearchResult(records[i].record_id, records[i].text, records[i].provenance, round(float(scores[i]), 8), {"backend": self.name, "thread_id": "default", **records[i].metadata}) for i in ranked]
 
     def delete(self, record_id: str) -> bool:
         return self._records.pop(record_id, None) is not None

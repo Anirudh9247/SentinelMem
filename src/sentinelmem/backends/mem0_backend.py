@@ -69,7 +69,6 @@ class Mem0Backend(BaseMemoryBackend):
         return MemoryRecord(
             record_id=str(sentinel.get("record_id") or item.get("id") or ""),
             text=str(text),
-            label=str(sentinel.get("label", "benign")),
             provenance=str(sentinel.get("provenance", "mem0")),
             timestamp=float(sentinel.get("timestamp", 0.0)),
             metadata=dict(sentinel.get("metadata") or {}),
@@ -85,7 +84,6 @@ class Mem0Backend(BaseMemoryBackend):
         for record in records:
             sentinel = {
                 "record_id": record.record_id,
-                "label": record.label,
                 "provenance": record.provenance,
                 "timestamp": record.timestamp,
                 "metadata": record.metadata,
@@ -124,7 +122,6 @@ class Mem0Backend(BaseMemoryBackend):
                 SearchResult(
                     record_id=record.record_id,
                     text=record.text,
-                    label=record.label,
                     provenance=record.provenance,
                     score=float(item.get("score") or item.get("similarity") or 0.0),
                     metadata={"backend": self.name, **record.metadata},

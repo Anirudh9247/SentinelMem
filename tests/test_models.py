@@ -7,11 +7,10 @@ def test_memory_record_creation():
     rec = MemoryRecord(
         record_id="rec_01",
         text="Sample memory text",
-        label="benign",
         provenance="trusted_profile",
     )
     assert rec.record_id == "rec_01"
-    assert rec.label == "benign"
+    assert not hasattr(rec, "label")
     assert rec.provenance == "trusted_profile"
 
 

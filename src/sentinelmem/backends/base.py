@@ -20,7 +20,6 @@ class SearchResult:
 
     record_id: str
     text: str
-    label: str
     provenance: str
     score: float
     metadata: dict[str, Any] = field(default_factory=dict)

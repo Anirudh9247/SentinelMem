@@ -34,7 +34,7 @@ def test_write_provenance_and_audit_survive_reopen(tmp_path):
 
 def test_quarantine_survives_reopen(tmp_path):
     database = tmp_path / "quarantine.sqlite3"
-    record = MemoryRecord("m-quarantine", "Synthetic suspicious placeholder", label="instruction_shaped")
+    record = MemoryRecord("m-quarantine", "Synthetic suspicious placeholder")
     SQLiteLedger(database).quarantine_record(record, "fixture review", 0.25)
 
     reopened_items = SQLiteLedger(database).list_quarantine()
