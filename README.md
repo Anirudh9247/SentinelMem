@@ -69,10 +69,10 @@ pnpm --dir frontend install --frozen-lockfile
 ```
 
 ```powershell
-make check
+python scripts/check.py
 ```
 
-On Windows without `make`, run `.\scripts\check.ps1`. The check runs pytest, Ruff, and the React production build.
+The same check is available as `make check` or `.\scripts\check.ps1` on Windows. It runs pytest, Ruff, and the React production build. If frontend dependencies are missing, install them with `pnpm --dir frontend install --frozen-lockfile`.
 
 Run the research console with:
 
