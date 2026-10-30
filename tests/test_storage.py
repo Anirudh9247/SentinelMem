@@ -4,7 +4,7 @@ import sqlite3
 
 import pytest
 
-from sentinelmem.backends import FAISSBackend
+from sentinelmem.backends import BackendWriteError, FAISSBackend
 from sentinelmem.models import MemoryRecord
 from sentinelmem.storage import SQLiteLedger
 
@@ -100,3 +100,51 @@ def test_backend_failure_is_recorded_for_reconciliation(tmp_path, monkeypatch):
         "memory_write_failed",
     ]
     assert ledger.verify_audit_chain()
+
+
+def test_known_no_write_failure_is_marked_failed_and_excluded_from_unresolved(tmp_path, monkeypatch):
+    ledger = SQLiteLedger(tmp_path / "known-no-write.sqlite3")
+    backend = FAISSBackend(audit_ledger=ledger)
+
+    def fail_before_mutation(_records):
+        raise BackendWriteError("embedding failed before insert", mutation_state="none")
+
+    monkeypatch.setattr(backend, "_write_records", fail_before_mutation)
+    with pytest.raises(BackendWriteError, match="before insert"):
+        backend.write(MemoryRecord("m-known-fail", "Synthetic record"))
+
+    intents = ledger.list_write_intents()
+    assert intents[0]["status"] == "failed"
+    assert ledger.list_unresolved_write_intents() == []
+
+
+def test_partial_write_is_unresolved_and_listing_includes_pending(tmp_path, monkeypatch):
+    ledger = SQLiteLedger(tmp_path / "partial-write.sqlite3")
+    backend = FAISSBackend(audit_ledger=ledger)
+    original_write = backend._write_records
+
+    def write_one_then_fail(records):
+        original_write(records[:1])
+        raise BackendWriteError("batch stopped after one record", mutation_state="partial")
+
+    monkeypatch.setattr(backend, "_write_records", write_one_then_fail)
+    with pytest.raises(BackendWriteError, match="after one record"):
+        backend.write([
+            MemoryRecord("m-partial-1", "First record"),
+            MemoryRecord("m-partial-2", "Second record"),
+        ])
+
+    unresolved = ledger.list_unresolved_write_intents()
+    assert len(unresolved) == 1
+    assert unresolved[0]["status"] == "needs_reconciliation"
+
+    pending_ledger = SQLiteLedger(tmp_path / "pending-write.sqlite3")
+    pending_backend = FAISSBackend(audit_ledger=pending_ledger)
+    monkeypatch.setattr(
+        pending_ledger,
+        "commit_write",
+        lambda *_args: (_ for _ in ()).throw(sqlite3.OperationalError("commit failed")),
+    )
+    with pytest.raises(RuntimeError, match="remains pending"):
+        pending_backend.write(MemoryRecord("m-pending", "Pending record"))
+    assert [item["status"] for item in pending_ledger.list_unresolved_write_intents()] == ["pending"]

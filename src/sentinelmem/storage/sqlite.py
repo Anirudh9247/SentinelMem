@@ -148,8 +148,12 @@ class SQLiteLedger:
             )
             self._append_event(connection, "memory_write_committed", {"intent_id": intent_id})
 
-    def fail_write(self, intent_id: str, error_type: str) -> None:
-        """Record a backend failure; the intent remains available for reconciliation."""
+    def fail_write(
+        self, intent_id: str, error_type: str, *, status: str = "needs_reconciliation"
+    ) -> None:
+        """Record a known failure or keep an ambiguous write for reconciliation."""
+        if status not in {"failed", "needs_reconciliation"}:
+            raise ValueError("failed write status must be failed or needs_reconciliation")
         with self._connect() as connection:
             intent = connection.execute(
                 "SELECT status FROM write_intents WHERE intent_id=?", (intent_id,)
@@ -157,12 +161,13 @@ class SQLiteLedger:
             if intent is None or intent["status"] != "pending":
                 raise ValueError(f"write intent {intent_id} is not pending")
             connection.execute(
-                "UPDATE write_intents SET status='needs_reconciliation',error_type=?,updated_at=? WHERE intent_id=?",
-                (error_type, time.time(), intent_id),
+                "UPDATE write_intents SET status=?,error_type=?,updated_at=? WHERE intent_id=?",
+                (status, error_type, time.time(), intent_id),
             )
             self._append_event(connection, "memory_write_failed", {
                 "intent_id": intent_id,
                 "error_type": error_type,
+                "status": status,
             })
 
     def list_write_intents(self) -> list[dict[str, Any]]:
@@ -174,6 +179,13 @@ class SQLiteLedger:
         for intent in intents:
             intent["records"] = json.loads(intent.pop("records_json"))
         return intents
+
+    def list_unresolved_write_intents(self) -> list[dict[str, Any]]:
+        """Return pending and ambiguous writes that require inspection."""
+        return [
+            intent for intent in self.list_write_intents()
+            if intent["status"] in {"pending", "needs_reconciliation"}
+        ]
 
     def record_write(self, record: MemoryRecord) -> None:
         """Persist provenance and a matching audit entry for an already completed write."""

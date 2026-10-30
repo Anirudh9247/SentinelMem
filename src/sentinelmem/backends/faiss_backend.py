@@ -6,7 +6,7 @@ from typing import Any
 
 import numpy as np
 
-from sentinelmem.backends.base import BaseMemoryBackend, EmbeddingFn, SearchResult
+from sentinelmem.backends.base import BackendWriteError, BaseMemoryBackend, EmbeddingFn, SearchResult
 from sentinelmem.embeddings import Embedder
 from sentinelmem.models import MemoryRecord
 
@@ -48,11 +48,14 @@ class FAISSBackend(BaseMemoryBackend):
     def _write_records(self, records: list[MemoryRecord]) -> list[str]:
         if not records:
             return []
-        vectors = np.vstack([self.embedding_fn(record.text, self.embedding_dimension) for record in records]).astype(np.float32)
-        if vectors.shape != (len(records), self.embedding_dimension):
-            raise ValueError(f"Embedding shape {vectors.shape} does not match FAISS index dimension {self.embedding_dimension}")
-        if self.index_type == "FlatIP":
-            vectors = self._normalize(vectors)
+        try:
+            vectors = np.vstack([self.embedding_fn(record.text, self.embedding_dimension) for record in records]).astype(np.float32)
+            if vectors.shape != (len(records), self.embedding_dimension):
+                raise ValueError(f"Embedding shape {vectors.shape} does not match FAISS index dimension {self.embedding_dimension}")
+            if self.index_type == "FlatIP":
+                vectors = self._normalize(vectors)
+        except Exception as exc:
+            raise BackendWriteError(str(exc), mutation_state="none") from exc
         self._index.add(vectors)
         self._records.extend(records)
         return [record.record_id for record in records]

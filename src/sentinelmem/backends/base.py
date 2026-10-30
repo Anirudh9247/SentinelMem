@@ -28,6 +28,16 @@ class SearchResult:
 EmbeddingFn = Callable[[str, int], np.ndarray]
 
 
+class BackendWriteError(RuntimeError):
+    """Backend write failure with an explicit mutation outcome."""
+
+    def __init__(self, message: str, *, mutation_state: str) -> None:
+        if mutation_state not in {"none", "partial", "unknown"}:
+            raise ValueError("mutation_state must be none, partial, or unknown")
+        super().__init__(message)
+        self.mutation_state = mutation_state
+
+
 class BaseMemoryBackend(ABC):
     """Common interface for local memory stores and future real adapters."""
 
@@ -93,8 +103,10 @@ class BaseMemoryBackend(ABC):
         try:
             record_ids = self._write_records(stamped)
         except Exception as exc:
+            mutation_state = getattr(exc, "mutation_state", "unknown")
+            status = "failed" if mutation_state == "none" else "needs_reconciliation"
             try:
-                self.audit_ledger.fail_write(intent_id, type(exc).__name__)
+                self.audit_ledger.fail_write(intent_id, type(exc).__name__, status=status)
             except Exception as ledger_error:
                 raise RuntimeError(
                     f"Backend write failed and audit intent {intent_id} needs reconciliation"
