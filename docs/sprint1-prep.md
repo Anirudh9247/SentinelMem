@@ -17,7 +17,7 @@ SentinelMem is a local research prototype for studying retrieval-time trust chec
 
 ## What remains from Sprint 1
 
-The clean-clone install/check item in `docs/manual-checks.md` is unchecked: the saved log shows an editable reinstall in the existing environment, not a fresh clone. The owner should run the documented clean-clone procedure and retain evidence. The real sentence-transformer baseline should also be repeated on the target research machine because timing is environment-specific. The 16-query-variant pool must be expanded and validated before inferential claims are made.
+The clean-clone install/check item is complete. On 2026-10-30, a fresh clone installed `.[dev,research]` and `langgraph>=0.2`, installed frontend dependencies with the frozen pnpm lockfile, then passed 35 tests without skips, Ruff, and the production build. See `evidence/sprint1/clean-clone-check.txt`. The real sentence-transformer baseline should also be repeated on the target research machine because timing is environment-specific. The 16-query-variant pool must be expanded and validated before inferential claims are made.
 
 ## How to read the current results
 
