@@ -37,7 +37,7 @@ The Sprint 2 backlog in `docs/carry-over.md` has three outcomes:
 2. Rework direct-write, MINJA, and sleeper cases through local agent behavior with explicit success oracles, documenting deviations from cited protocols.
 3. Produce an undefended attack-by-backend matrix with repeated seeds and uncertainty estimates.
 
-The adapter code is now present in `Mem0Backend` and `LangGraphStoreBackend`, with setup and boundaries documented in `docs/sprint2-backends.md`. It has not yet been exercised against upstream stores. Agent behavior, faithful attack protocols, and repeated-seed outcome matrices remain subsequent work; adapter code alone does not complete Sprint 2.
+The adapter code is present in `Mem0Backend` and `LangGraphStoreBackend`, with setup and boundaries documented in `docs/sprint2-backends.md`. LangGraph has a real local `InMemoryStore` contract run; Mem0 has only fake-based contract coverage pending owner configuration. Agent behavior, faithful attack protocols, and repeated-seed outcome matrices remain subsequent work; adapter validation alone does not complete Sprint 2.
 
 ## Owner actions and possible blockers
 

@@ -1,0 +1,2 @@
+Green case: clear() re-queries the namespace from offset 0 until no items remain.
+.                                                                        [100%]

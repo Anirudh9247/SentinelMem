@@ -20,14 +20,16 @@ class LangGraphStoreBackend(BaseMemoryBackend):
         self,
         store: Any,
         *,
+        namespace: tuple[str, ...],
         embedding_dimension: int | None = None,
-        namespace: tuple[str, ...] = ("sentinelmem",),
         list_limit: int = 1000,
         audit_ledger: Any | None = None,
     ) -> None:
         super().__init__(embedding_dimension=embedding_dimension, audit_ledger=audit_ledger)
-        if not namespace or any(not part for part in namespace):
-            raise ValueError("namespace must contain non-empty parts")
+        if not isinstance(namespace, tuple) or not namespace or any(
+            not isinstance(part, str) or not part for part in namespace
+        ):
+            raise ValueError("namespace must be a non-empty tuple of non-empty strings")
         if list_limit <= 0:
             raise ValueError("list_limit must be positive")
         self.store = store
@@ -81,9 +83,9 @@ class LangGraphStoreBackend(BaseMemoryBackend):
     def search(self, query: str, top_k: int = 3) -> list[SearchResult]:
         if top_k <= 0:
             return []
-        items = self.store.search(self.namespace, query=query, limit=top_k)
+        items = self._search_items(query=query, limit=top_k)
         results: list[SearchResult] = []
-        for item in items[:top_k]:
+        for item in items:
             record = self._value_to_record(item)
             score = getattr(item, "score", None)
             results.append(
@@ -106,13 +108,33 @@ class LangGraphStoreBackend(BaseMemoryBackend):
         return True
 
     def list(self) -> list[MemoryRecord]:
-        items = self.store.search(self.namespace, limit=self.list_limit)
-        return [self._value_to_record(item) for item in items[: self.list_limit]]
+        return [
+            self._value_to_record(item)
+            for item in self._search_items(query=None, limit=self.list_limit)
+        ]
+
+    def _search_items(self, *, query: str | None, limit: int) -> list[Any]:
+        matches: list[Any] = []
+        offset = 0
+        while len(matches) < limit:
+            page = self.store.search(
+                self.namespace,
+                query=query,
+                limit=limit,
+                offset=offset,
+            )
+            matches.extend(
+                item for item in page if tuple(item.namespace) == self.namespace
+            )
+            offset += len(page)
+            if len(page) < limit:
+                break
+        return matches[:limit]
 
     def count(self) -> int:
         return len(self.list())
 
     def clear(self) -> None:
-        while items := self.store.search(self.namespace, limit=self.list_limit):
+        while items := self._search_items(query=None, limit=self.list_limit):
             for item in items:
-                self.store.delete(self.namespace, item.key)
+                self.store.delete(item.namespace, item.key)

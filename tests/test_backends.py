@@ -1,6 +1,7 @@
 """Contract tests for concrete memory backend implementations."""
 
 import hashlib
+import sys
 
 import pytest
 
@@ -39,3 +40,9 @@ def test_backend_registry_names_emulators_explicitly():
     assert isinstance(BackendRegistry.get("faiss", embedding_dimension=32), BaseMemoryBackend)
     with pytest.raises(ValueError, match="Unknown backend"):
         BackendRegistry.get("unknown")
+
+
+def test_mem0_registry_reports_optional_install_hint(monkeypatch):
+    monkeypatch.setitem(sys.modules, "mem0", None)
+    with pytest.raises(ImportError, match=r"sentinelmem\[mem0\]"):
+        BackendRegistry.get("mem0")

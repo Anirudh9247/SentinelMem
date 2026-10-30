@@ -25,7 +25,7 @@ Writes call Mem0 `add` with `infer=False`, preserving the supplied synthetic tex
 
 ## LangMem and LangGraph store
 
-LangMem's stateful memory tools/managers use LangGraph's `BaseStore`. The adapter wraps that store; it does not invoke a LangMem manager. Install with `pip install -e ".[langmem]"` and provide a synchronous store configured with an index for semantic retrieval:
+LangMem's stateful memory tools/managers use LangGraph's `BaseStore`. The adapter wraps that store; it does not invoke a LangMem manager. Install with `pip install -e ".[langmem]"` and provide both a synchronous store configured with an index for semantic retrieval and an explicit namespace:
 
 ```python
 from langgraph.store.memory import InMemoryStore
@@ -37,13 +37,16 @@ backend = LangGraphStoreBackend(store, namespace=("sentinelmem", "baseline-01"))
 
 The example's `embedding_function` must be a LangGraph-compatible embedding callable configured by the experiment owner. The store retains the complete record in its value and indexes the `text` field. Items without a configured vector index may not return meaningful semantic scores.
 
+The namespace is required and should be unique to the experiment or owner scope. LangGraph searches namespace prefixes, so the adapter filters results to the exact tuple and deletes by each item's own namespace and key. `clear()` drains every item in that exact namespace; it is not limited by `list_limit`.
+
 ## Contract limits and follow-up
 
 - The adapters normalize synchronous APIs. Async Mem0 or LangGraph stores are not accepted.
 - Mem0 is scoped by entity identifiers. Do not share a scope between unrelated experiments if a call to `clear()` could remove data they own.
 - `list()` and `count()` are bounded by `list_limit` (default 1000); increase this for larger evaluation sets or implement pagination before using large corpora.
+- `clear()` is unbounded by `list_limit` and repeatedly fetches the first page until the exact namespace is empty.
 - Backend-native rank scores are returned as-is; score scales are not calibrated across backends. Compare retrieval outcomes and record backend/model configuration before comparing scores.
-- Contract behavior still needs to be exercised against injected fakes and configured upstream local stores. Live backend validation is separate from pure unit contract coverage.
+- The shared contract passes against the Mem0 fake and LangGraph's local `InMemoryStore`. A configured Mem0 OSS run remains pending the owner's local embedder/vector-store choice; this is separate from the fake-based contract check.
 - The next Sprint 2 work is an agent harness with explicit response/action success oracles, then repeated undefended attack-by-backend runs. These adapters do not complete those tasks.
 
 ## Upstream API references

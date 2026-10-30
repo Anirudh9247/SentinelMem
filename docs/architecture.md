@@ -1,6 +1,6 @@
 # SentinelMem architecture and implementation status
 
-SentinelMem is a synthetic research prototype. The checked-in run artifacts use local FAISS. Optional Mem0 OSS and LangGraph store adapters are now present but have not yet been exercised against upstream stores; the emulators remain separate, explicitly named fixtures. No LLM agent is connected.
+SentinelMem is a synthetic research prototype. The checked-in run artifacts use local FAISS. `LangGraphStoreBackend` is contract-tested against LangGraph's local `InMemoryStore`; `Mem0Backend` is contract-tested with a fake but has not been run against Mem0 OSS. The emulators remain separate, explicitly named fixtures. No LLM agent is connected.
 
 ## Current data flow
 

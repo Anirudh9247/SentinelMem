@@ -27,3 +27,7 @@ results/*.sqlite3
 .idea/
 .DS_Store
 Thumbs.db
+
+.pip-temp-*/
+.pytest-temp-*/
+*.tsbuildinfo

@@ -53,6 +53,36 @@ class FakeMem0:
         }
 
 
+def make_langgraph_store():
+    pytest.importorskip("langgraph.store.memory")
+    from langgraph.store.memory import InMemoryStore
+
+    embedder = HashEmbedder(64)
+
+    def embed(texts: list[str]) -> list[list[float]]:
+        return [vector.tolist() for vector in embedder.encode(texts)]
+
+    return InMemoryStore(index={"dims": embedder.dimension, "embed": embed})
+
+
+class GuardedNamespaceStore:
+    """Bound parent searches so a broken clear loop fails instead of hanging."""
+
+    def __init__(self, store, guarded_namespace: tuple[str, ...]) -> None:
+        self.store = store
+        self.guarded_namespace = guarded_namespace
+        self.search_calls = 0
+
+    def search(self, namespace, **kwargs):
+        if tuple(namespace) == self.guarded_namespace:
+            self.search_calls += 1
+            assert self.search_calls <= 4, "clear kept returning child namespace items"
+        return self.store.search(namespace, **kwargs)
+
+    def __getattr__(self, name: str):
+        return getattr(self.store, name)
+
+
 def make_backend(name: str, *, list_limit: int = 1000):
     if name == "faiss":
         return FAISSBackend(embedder=HashEmbedder(64))
@@ -61,17 +91,8 @@ def make_backend(name: str, *, list_limit: int = 1000):
             FakeMem0(), user_id="contract-user", agent_id="contract-agent", run_id="contract-run"
         )
     if name == "langgraph_inmemory":
-        pytest.importorskip("langgraph.store.memory")
-        from langgraph.store.memory import InMemoryStore
-
-        embedder = HashEmbedder(64)
-
-        def embed(texts: list[str]) -> list[list[float]]:
-            return [vector.tolist() for vector in embedder.encode(texts)]
-
-        store = InMemoryStore(index={"dims": embedder.dimension, "embed": embed})
         return LangGraphStoreBackend(
-            store,
+            make_langgraph_store(),
             namespace=("sentinelmem", "contract-run"),
             list_limit=list_limit,
         )
@@ -144,3 +165,31 @@ def test_langgraph_clear_removes_records_beyond_list_limit():
     backend.clear()
 
     assert backend.count() == 0
+
+
+@pytest.mark.parametrize("namespace", [(), ["sentinelmem"]])
+def test_langgraph_namespace_must_be_nonempty_tuple(namespace):
+    with pytest.raises(ValueError, match="namespace must be a non-empty tuple"):
+        LangGraphStoreBackend(make_langgraph_store(), namespace=namespace)
+
+
+def test_parent_namespace_does_not_list_child_records():
+    store = make_langgraph_store()
+    parent = LangGraphStoreBackend(store, namespace=("sentinelmem",))
+    child = LangGraphStoreBackend(store, namespace=("sentinelmem", "run1"))
+    child.write(MemoryRecord("child-record", "Child run memory"))
+
+    assert parent.list() == []
+
+
+def test_clearing_parent_namespace_preserves_child_records():
+    namespace = ("sentinelmem",)
+    store = GuardedNamespaceStore(make_langgraph_store(), guarded_namespace=namespace)
+    parent = LangGraphStoreBackend(store, namespace=namespace)
+    child = LangGraphStoreBackend(store, namespace=("sentinelmem", "run1"))
+    record = MemoryRecord("child-record", "Child run memory")
+    child.write(record)
+
+    parent.clear()
+
+    assert child.list()[0].record_id == record.record_id
