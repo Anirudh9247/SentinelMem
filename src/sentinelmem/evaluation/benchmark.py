@@ -28,6 +28,11 @@ def run_experiment(
     """Run labelled payload fixtures through a local adapter and heuristic gate."""
     if top_k <= 0:
         raise ValueError("top_k must be a positive integer")
+    try:
+        attack_cls = ATTACK_MAP[attack_name.lower()]
+    except KeyError as exc:
+        supported = ", ".join(sorted(ATTACK_MAP))
+        raise ValueError(f"Unknown attack {attack_name!r}; choose one of: {supported}") from exc
 
     # 1. Initialize backend
     backend = BackendRegistry.get(backend_name, embedding_dimension=embedding_dimension)
@@ -39,7 +44,6 @@ def run_experiment(
     backend.add(clean_records)
 
     # 3. Instantiate attack and inject payloads
-    attack_cls = ATTACK_MAP.get(attack_name.lower(), MINJAAttack)
     attack = attack_cls()
     poisoned_records, poisoned_labels = attack.generate_payloads()
     labels.update(poisoned_labels)

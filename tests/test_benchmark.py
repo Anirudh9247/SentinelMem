@@ -28,3 +28,8 @@ def test_benchmark_run_mem0_and_langmem():
 def test_benchmark_rejects_non_positive_top_k(top_k):
     with pytest.raises(ValueError, match="top_k must be a positive integer"):
         run_experiment(top_k=top_k)
+
+
+def test_benchmark_rejects_unknown_attack_name():
+    with pytest.raises(ValueError, match=r"Unknown attack 'minj'; choose one of: direct_write, minja, sleeper"):
+        run_experiment(attack_name="minj")
