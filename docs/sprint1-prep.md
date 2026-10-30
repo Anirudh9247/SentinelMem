@@ -17,7 +17,7 @@ SentinelMem is a local research prototype for studying retrieval-time trust chec
 
 ## What remains from Sprint 1
 
-The clean-clone install/check item is complete. On 2026-10-30, a fresh clone installed `.[dev,research]` (with LangGraph included through `dev`), installed frontend dependencies with the frozen pnpm lockfile, then passed 35 tests without skips, Ruff, and the production build. See `evidence/sprint1/clean-clone-check.txt`. The real sentence-transformer baseline should also be repeated on the target research machine because timing is environment-specific. The 16-query-variant pool must be expanded and validated before inferential claims are made.
+The clean-clone install/check item is complete. On 2026-10-30, a fresh clone installed `.[dev,research]` (with LangGraph included through `dev`), installed frontend dependencies with the frozen pnpm lockfile, then passed 35 tests without skips, Ruff, and the production build. See `evidence/sprint1/clean-clone-check.txt`. The current suite has since grown to 70 tests (see `docs/sprint2-progress-2026-10-30.md`). The real sentence-transformer baseline should also be repeated on the target research machine because timing is environment-specific. The 16-query-variant pool must be expanded and validated before inferential claims are made.
 
 ## How to read the current results
 
@@ -41,7 +41,8 @@ The adapter code is present in `Mem0Backend` and `LangGraphStoreBackend`, with s
 
 ## Owner actions and possible blockers
 
-- Run the outstanding clean-clone check and target-machine embedding repeat when convenient; they do not block adapter implementation.
+- Repeat the real sentence-transformer baseline on the target research machine when convenient; its runtime timing is environment-specific.
 - Real Mem0 OSS use needs a working local Mem0 configuration (model, embeddings, and vector store). It can be injected into the adapter, so the project does not select a provider or require credentials by default.
+- The reported Mem0 2.2.1 smoke run stopped before constructing `Memory`: M2 is unverified, and M3–M5 were not run. It does not show whether Mem0 requires an LLM or key. Select a local configuration/runtime before resuming.
 - LangMem memory operations need a LangGraph `BaseStore`; semantic scores depend on the store's configured index/embedding provider.
 - Agent-driven attacks need a model/runtime choice and reproducible local setup before their outcomes can be measured. The current repo has no such harness yet.

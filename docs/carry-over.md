@@ -2,9 +2,9 @@
 
 No work is removed from the five-sprint plan. Items not completed in Sprint 1 remain on the upcoming sprint backlog.
 
-## Sprint 1 verification carry-over
+## Sprint 1 verification status
 
-- Owner must execute every unchecked item in `docs/manual-checks.md` on a clean clone and attach the listed evidence. Automated tests do not replace these reviews.
+- All owner checks in `docs/manual-checks.md` are complete with evidence under `evidence/sprint1/`. Repeat the real sentence-transformer baseline on the target research machine because runtime timing is environment-specific.
 - The fixed control remains intentionally seed-invariant. An opt-in seeded query-paraphrase sampler and 20-seed matrix are implemented. Expand and validate the finite query pool before making inferential claims.
 - Repeat the real sentence-transformer baseline on the owner’s target research machine and compare deterministic metrics; runtime timing is expected to vary by environment.
 
@@ -17,6 +17,8 @@ No work is removed from the five-sprint plan. Items not completed in Sprint 1 re
 - Produce the undefended attack-by-backend baseline matrix with repeated seeds and confidence intervals.
 
 Adapter implementation notes: [docs/sprint2-backends.md](sprint2-backends.md). Test results and scope limits: [docs/sprint2-adapter-findings.md](sprint2-adapter-findings.md). The Mem0 fake does not count as live Mem0 OSS validation, so this Sprint 2 item remains open.
+
+The Mem0 smoke check is also open: Mem0 2.2.1 was installed in a throwaway clone, but the run stopped before constructing `Memory`. M2 is therefore unverified, and M3–M5 were not run. Do not interpret this as evidence that Mem0 does or does not require an LLM or API key; see the owner decision in `docs/sprint2-backends.md`.
 
 ### Sprint 3 — Defense layer
 

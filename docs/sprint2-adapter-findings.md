@@ -6,7 +6,7 @@ The common contract is implemented by `BaseMemoryBackend`: `write`, `search`, `d
 
 `tests/test_backend_contract.py` now runs shared behavior checks against FAISS, a clearly named `FakeMem0`, and a real LangGraph `InMemoryStore`. It checks write-time source/session/agent/timestamp/hash fields, exact-match retrieval order without comparing score scales, list/export, the `add` alias, existing and missing deletes, clear, reset, and clearing more records than the configured list limit.
 
-The initial adapter run is recorded in [`evidence/sprint2/adapter-validation.log`](../evidence/sprint2/adapter-validation.log): 10 contract cases, 30 full-suite tests, and Ruff passed. After the namespace and registry regressions were added, [`evidence/sprint2/review-fixes-final.log`](../evidence/sprint2/review-fixes-final.log) records the final `scripts/check.ps1` run: 33 tests passed, Ruff passed, and the frontend production build completed. The LangGraph case used `langgraph` 1.2.18, Python 3.13.14, and pytest 8.4.2. Mem0 and LangMem packages were not installed; the Mem0 check is a fake-based adapter contract only.
+The initial adapter run is recorded in [`evidence/sprint2/adapter-validation.log`](../evidence/sprint2/adapter-validation.log): 10 contract cases, 30 full-suite tests, and Ruff passed. The historical review-fixes run in [`evidence/sprint2/review-fixes-final.log`](../evidence/sprint2/review-fixes-final.log) passed 33 tests, Ruff, and the frontend build. The current suite has 70 passing tests, Ruff passes, and the frontend production build completes; see [`docs/sprint2-progress-2026-10-30.md`](sprint2-progress-2026-10-30.md) for the latest local check and its limits. The LangGraph case used `langgraph` 1.2.18, Python 3.13.14, and pytest 8.4.2. Mem0 coverage remains fake-only.
 
 ## Findings and limits
 
@@ -20,6 +20,6 @@ The initial adapter run is recorded in [`evidence/sprint2/adapter-validation.log
 
 ## Owner actions
 
-- Y1 remains open: run the clean-clone install/check and save its evidence as described in `docs/manual-checks.md`.
+- Y1 is complete: the documented clean-clone install/check is recorded in [`evidence/sprint1/clean-clone-check.txt`](../evidence/sprint1/clean-clone-check.txt).
 - Y2 remains owner learning work; this validation does not require changing the plan's pytest or embedding exercises.
-- Y4 remains open: select a Mem0 local embedder/vector store and an agent model/runtime. No Mem0 credentials or model/API keys were used here.
+- Y4 remains open: select a Mem0 local embedder/vector store and an agent model/runtime. The reported Mem0 2.2.1 smoke run stopped before constructing `Memory`; M2 is unverified and M3–M5 were not run. No credentials or model/API keys were used.

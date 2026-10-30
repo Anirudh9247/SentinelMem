@@ -45,4 +45,4 @@ SQLite storage supports write provenance, an append-only audit event table with 
 
 ## Not yet implemented
 
-Real Mem0 and LangMem adapters, agent harnesses, faithful attack paths and success oracles, retrieval-time enforcement, a quarantine review/release workflow, adaptive attacks, matrix orchestration, repeated cross-backend evaluation, ablations, and confidence intervals remain on the project plan in [docs/carry-over.md](carry-over.md).
+The real Mem0 adapter has only fake-based contract coverage; a configured Mem0 OSS run is still open. The LangGraph store adapter has passed a local `InMemoryStore` contract run, but the Mem0 smoke check stopped before constructing `Memory` (M2 unverified; M3–M5 not run). Agent harnesses, faithful attack paths and success oracles, retrieval-time enforcement, quarantine review/release, adaptive attacks, matrix orchestration, repeated cross-backend evaluation, ablations, and confidence intervals remain open in [docs/carry-over.md](carry-over.md).
