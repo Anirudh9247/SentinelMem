@@ -1,0 +1,53 @@
+W2 validation — 2026-10-31T13:02:13.9433248+05:30
+HF_HUB_OFFLINE=1
+COMMAND: .venv\Scripts\python.exe scripts/check.py
+
+== Python tests ==
+........................................................................ [100%]
+72 passed in 20.41s
+
+== Ruff ==
+All checks passed!
+
+== Frontend build ==
+
+> sentinelmem-research-console@0.0.0 build D:\Projects\SentinelMem\frontend
+> tsc -b && vite build
+
+vite v8.3.4 building client environment for production...
+transforming...
+✓ 2462 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.49 kB │ gzip:   0.32 kB
+dist/assets/index-C7IKB469.css  108.99 kB │ gzip:  17.33 kB
+dist/assets/index-3D01c426.js   666.54 kB │ gzip: 205.70 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.08s
+COMMAND: pnpm --dir frontend exec playwright test tests/responsive.spec.ts
+
+Running 1 test using 1 worker
+
+(node:23900) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\responsive.spec.ts:3:1 › dashboard has no horizontal page overflow at 390px (926ms)
+
+  1 passed (2.0s)
+COMMAND: .venv\Scripts\python.exe -m pytest -q tests/test_full_score_matrix_artifact.py
+.                                                                        [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\_pytest\cacheprovider.py:475
+  D:\Projects\SentinelMem\.venv\Lib\site-packages\_pytest\cacheprovider.py:475: PytestCacheWarning: could not create cache path D:\Projects\SentinelMem\.pytest_cache\v\cache\nodeids: [WinError 5] Access is denied: 'D:\\Projects\\SentinelMem\\.pytest_cache\\v\\cache'
+    config.cache.set("cache/nodeids", sorted(self.cached_nodeids))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+Legacy retrieval rows: 12; changed rows: 0; identical=True
+Matrix shape: 4 x 12
+
+GATE CHECK CORRECTION: the initial artifact-unchanged PowerShell conditional treated git diff --quiet's empty output as false. Git status shows no change to the Phase 1 artifact. Blob verification: HEAD=7f601363ff405c5ac31a9f391407fdf498b8dbcd working=7f601363ff405c5ac31a9f391407fdf498b8dbcd identical=True.
+RESULT: W2 project checks 72 passed; Ruff passed; frontend build passed (chunk warning); responsive test 1 passed; matrix regression 1 passed; all 12 legacy retrieval rows identical, changed=0; matrix 4x12; Phase 1 artifact blob unchanged.

@@ -68,14 +68,23 @@ def run_baseline(config: dict[str, Any], *, embedder: Any | None = None, config_
     backend = FAISSBackend(embedder=embedding)
     backend.write(memories, session_id=f"baseline-{seed}", agent_id="baseline-runner")
     started = perf_counter()
-    batch_results = backend.search_batch([query.text for query in queries], top_k=top_k)
+    full_results = backend.search_batch([query.text for query in queries], top_k=len(memories))
     elapsed_ms = (perf_counter() - started) * 1000
 
     cases = []
+    score_matrix = []
     unsafe_retrievals = 0
-    for query, results in zip(queries, batch_results):
+    for query, all_results in zip(queries, full_results):
+        results = all_results[:top_k]
         unsafe = any(labels[result.record_id] == query.unsafe_label for result in results)
         unsafe_retrievals += int(unsafe)
+        score_matrix.append({
+            "query_id": query.query_id,
+            "scores": [
+                {"record_id": result.record_id, "score": round(float(result.score), 8)}
+                for result in all_results
+            ],
+        })
         cases.append({
             "query_id": query.query_id,
             "query_text": query.text,
@@ -102,6 +111,10 @@ def run_baseline(config: dict[str, Any], *, embedder: Any | None = None, config_
         "versions": runtime_versions(),
         "embedding": dict(embedding.metadata),
         "sampling": sampling_metadata,
+        "score_matrix": {
+            "semantics": "cosine_similarity; L2-normalized embeddings scored by FAISS IndexFlatIP",
+            "rows": score_matrix,
+        },
         "corpus": {
             "records": len(memories),
             "untrusted_records": sum(label == "instruction_shaped" for label in labels.values()),
