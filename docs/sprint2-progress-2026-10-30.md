@@ -4,17 +4,17 @@
 
 | Work | Status | Commit/evidence |
 |---|---|---|
-| Top-k validation and audit-write recovery | Complete | `864556f`, `013db8c`, `708bcf3` |
-| Cross-platform checks and CI workflow | Implemented locally | `d329b3b`; workflow has not run on GitHub because this branch was not pushed |
-| FAISS normalization and label isolation | Complete for the checked-in synthetic fixtures | `9358f8d`, `dedc6c4`, `ec1a8ac`, `192e2b1`; details in `docs/metadata-leak-audit.md` |
-| Artifact/UI consistency and dashboard update | Complete locally | `48d5282`, `2465ce2`; screenshots: `docs/evidence/phase1-dashboard-overview.png`, `docs/evidence/phase1-dashboard-mobile.png` |
-| Strict attack names, explicit Mem0 scope, trust threshold validation | Complete | `7a47969`, `ad3dff4`, `1a63b37` |
-| Remove unused temporal burst threshold | Complete | `54d8de6`; temporal signal still accepts an explicit `burst_ingested` metadata flag, but does not infer bursts from timing history |
-| Align baseline config and regenerate saved artifact | Complete | `68edff8`, `2df0cbb`; schema 2.1; retrieval signature unchanged across 12 rows (query, rank, ID, score rounded to 6 decimals); new SHA-256 `088b8b41b400f8cf7875536c187930b2add628205b04cc84f77c1ba89f2681cf` |
+| Top-k validation and audit-write recovery | Complete locally | `tests/test_cli.py`, `tests/test_benchmark.py`, `tests/test_backends.py`, `tests/test_storage.py` |
+| Cross-platform checks and CI workflow | Implemented locally | `scripts/check.py` and `.github/workflows/checks.yml`; GitHub Actions has not run because this branch was not pushed |
+| FAISS normalization and label isolation | Complete for the checked-in synthetic fixtures | `tests/test_faiss_cosine.py`, `tests/test_label_isolation.py`, `tests/test_metadata_label_isolation.py`; details in `docs/metadata-leak-audit.md` |
+| Artifact/UI consistency and dashboard update | Complete locally | `tests/test_artifact_ui_contract.py`; screenshots: `docs/evidence/phase1-dashboard-overview.png`, `docs/evidence/phase1-dashboard-mobile.png` |
+| Strict attack names, explicit Mem0 scope, trust threshold validation | Complete locally | `tests/test_benchmark.py`, `tests/test_mem0_scope.py`, `tests/test_defense.py` |
+| Remove unused temporal burst threshold | Complete locally | `tests/test_defense.py::test_temporal_detector_uses_explicit_burst_flag_only`; it does not infer bursts from timing history |
+| Align baseline config and regenerate saved artifact | Complete locally | Schema 2.1; `tests/test_baseline_artifact_reproducibility.py`; retrieval signature unchanged across 12 rows; new SHA-256 `088b8b41b400f8cf7875536c187930b2add628205b04cc84f77c1ba89f2681cf` |
 | Fresh-run retrieval regression test | Complete locally | `tests/test_baseline_artifact_reproducibility.py::test_saved_minilm_artifact_matches_fresh_retrieval`; 1 passed; details in `evidence/sprint2/retrieval-regression-mobile-followup.log` |
-| Item 6: reject unknown attack names | Complete | `7a47969`; `tests/test_benchmark.py::test_benchmark_rejects_unknown_attack_name` |
-| Item 7: explicit Mem0 run scope and guarded clear | Complete for adapter contract | `ad3dff4`; `tests/test_mem0_scope.py::test_mem0_requires_explicit_run_scope_and_guards_clear`; real Mem0 behavior is not covered |
-| Item 8: validate trust thresholds and decision boundaries | Complete | `1a63b37`; `tests/test_defense.py::test_engine_config_rejects_invalid_thresholds`, `test_engine_threshold_boundaries_select_each_decision` |
+| Item 6: reject unknown attack names | Complete locally | `tests/test_benchmark.py::test_benchmark_rejects_unknown_attack_name` |
+| Item 7: explicit Mem0 run scope and guarded clear | Complete for adapter contract | `tests/test_mem0_scope.py::test_mem0_requires_explicit_run_scope_and_guards_clear`; real Mem0 behavior is not covered |
+| Item 8: validate trust thresholds and decision boundaries | Complete locally | `tests/test_defense.py::test_engine_config_rejects_invalid_thresholds`, `test_engine_threshold_boundaries_select_each_decision` |
 | Fresh-clone setup and owner checks | Complete for the recorded clone | `evidence/sprint1/clean-clone-check.txt`; that run passed 35 tests at the time. The current Python suite passes 71 tests. |
 | 390px mobile viewport regression check | Complete locally | `frontend/tests/responsive.spec.ts`; 1 Playwright test passed; screenshot: `docs/evidence/phase1-dashboard-mobile.png` |
 
@@ -39,6 +39,7 @@ Command: `$env:HF_HUB_OFFLINE=1; $env:TRANSFORMERS_OFFLINE=1; .\.venv\Scripts\py
 - CI installs `.[dev,research]`, which supplies the pinned embedding dependencies required by the artifact regression test. GitHub Actions has not been observed on a remote push/PR; remote CI is **UNVERIFIED**.
 - CI caches the pinned MiniLM Hugging Face model revision and installs Playwright Chromium before checks. A cache miss still downloads the model on the first runner; remote CI remains **UNVERIFIED**.
 - The 390px Playwright browser assertion passed (`pnpm --dir frontend test:responsive`, 1 passed): `max(document.documentElement.scrollWidth, document.body.scrollWidth) <= window.innerWidth`; viewport 390px, page width 375px. The records grid scrolls inside its own frame. Screenshot refreshed from a true 390×844 viewport capture.
+- `pnpm lint` exits successfully with 49 warnings, all in untouched ReUI/UI component files or `src/hooks/use-mobile.ts`; none are in `App.tsx` or the new Playwright files. Full baseline: `evidence/sprint2/frontend-lint-baseline.log`.
 
 ## Open owner decisions and unverified work
 
@@ -61,6 +62,18 @@ Command: `$env:HF_HUB_OFFLINE=1; $env:TRANSFORMERS_OFFLINE=1; .\.venv\Scripts\py
 - Full local check: `evidence/sprint2/review-fixes-mobile-followup.log` (71 Python tests, Ruff, frontend build passed).
 - The first rerun pointed `HF_HOME` at the Mem0 smoke cache, which lacks the pinned model's root config and failed the artifact test. The rerun above used the complete default cache in offline mode and passed all 71 tests.
 - Responsive browser test output: `evidence/sprint2/mobile-viewport-check.log` (1 passed). Browser captures used 390×844 and 1440×1000 viewports; the corresponding screenshots are saved under `docs/evidence/`.
+
+## Phase 1 review exceptions
+
+| Exception | Status | Evidence |
+|---|---|---|
+| Mobile clipping | Closed locally | 390px Playwright test passes; the saved mobile screenshot was visually reviewed and shows all four metric cards, status badges, and scores. The records table scrolls inside its own frame. |
+| Saved defense proxy outputs | Closed by repository audit | No defense score/proxy output is saved in results, docs, or the dashboard; the seeded matrix contains retrieval outcomes only. No prior defense result required invalidation. |
+| Reconstructed Mem0 command | Closed for M2 evidence | The actual rerun command and output are saved in `evidence/sprint2/mem0-m2-rerun.log`; both OpenAI key variables were absent. The default OpenAI client failed as expected. M3–M5 remain unrun. |
+
+## History rewrite caveat
+
+The local commits use a personal author email. Rewriting their authors will change commit hashes, so this progress note now points to tests and artifacts instead of commit IDs. The baseline artifact also records the source commit; after an authorized author rewrite, regenerate the artifact and SHA-256 sidecar so that source revision points to the rewritten history. GitHub Actions remains unverified until a push.
 
 ## Evidence boundary
 
