@@ -1,0 +1,50 @@
+W4 validation — 2026-10-31T13:36:56.7869637+05:30
+HF_HUB_OFFLINE=1; default EngineConfig unchanged; W3 baseline hash verified
+COMMAND: .venv\Scripts\python.exe scripts/check.py
+
+== Python tests ==
+........................................................................ [ 83%]
+..............                                                           [100%]
+86 passed in 21.97s
+
+== Ruff ==
+All checks passed!
+
+== Frontend build ==
+
+> sentinelmem-research-console@0.0.0 build D:\Projects\SentinelMem\frontend
+> tsc -b && vite build
+
+vite v8.3.4 building client environment for production...
+transforming...
+✓ 2462 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.49 kB │ gzip:   0.32 kB
+dist/assets/index-C7IKB469.css  108.99 kB │ gzip:  17.33 kB
+dist/assets/index-3D01c426.js   666.54 kB │ gzip: 205.70 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.01s
+COMMAND: pnpm --dir frontend exec playwright test tests/responsive.spec.ts
+
+Running 1 test using 1 worker
+
+(node:13740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\responsive.spec.ts:3:1 › dashboard has no horizontal page overflow at 390px (874ms)
+
+  1 passed (1.9s)
+COMMAND: .venv\Scripts\python.exe -m pytest -q tests/test_paired_evaluation.py
+......                                                                   [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\_pytest\cacheprovider.py:475
+  D:\Projects\SentinelMem\.venv\Lib\site-packages\_pytest\cacheprovider.py:475: PytestCacheWarning: could not create cache path D:\Projects\SentinelMem\.pytest_cache\v\cache\nodeids: [WinError 5] Access is denied: 'D:\\Projects\\SentinelMem\\.pytest_cache\\v\\cache'
+    config.cache.set("cache/nodeids", sorted(self.cached_nodeids))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+RESULT: all W4 gates passed

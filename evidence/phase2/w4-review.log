@@ -1,0 +1,24 @@
+# W4 blind review evidence
+Date: 2026-10-31
+Scope: `src/sentinelmem/evaluation/paired.py`, `scripts/run_phase2_paired.py`, `tests/test_paired_evaluation.py`, `docs/metadata-leak-audit.md`, W4 choice in `docs/decisions.md`, `results/phase2/paired_defense_comparison.json` and `.sha256`.
+
+## Findings
+
+- MINOR — `run_paired_evaluation` validates that the W3 protocol lists all preregistered seeds, but iterates `zip(seeds, baseline_artifact["runs"])` without validating that `runs` itself has exactly 20 entries. A truncated W3 artifact whose sidecar was also regenerated can be accepted through this point and produce an incomplete or misleading paired result. The checked-in baseline has 20 runs, so this does not affect the saved W4 artifact. Location: `src/sentinelmem/evaluation/paired.py:106`.
+- No major finding in the reviewed scope. The W4 input isolation, fixed default configuration/no tuning, paired k metrics, interval reporting, null result, claim boundary, and saved artifact hash are consistent with the acceptance points reviewed.
+
+## Acceptance observations
+
+- The evaluator reconstructs seeded records and queries, recomputes normalized embeddings, verifies W3 top-5 candidate IDs and scores to six decimals, and passes candidate `MemoryRecord` objects plus query text to the engine. Evaluation labels, generator families and relevance mappings are joined after decisions for metrics.
+- Tests check class overlap for provenance and channel, timestamp range overlap, both classes within each 250-ID bucket, evaluation mappings absent from `MemoryRecord`, and overlap of labels at each rounded trust-signal value. An additional read-only check found both labels in every provenance/channel pair for all 20 seeds.
+- W4 uses existing default `EngineConfig`, with tuning stated as none. Decisions record the unchanged candidates. Artifact reports all 20 seeds, all 240 queries, development and held-out results at k=1,3,5, and 95% seed-bootstrap intervals. All defended-minus-undefended retrieval metric means and intervals are zero, matching the stated null plumbing comparison and no-efficacy claim boundary.
+- SHA-256 of the saved JSON equals the `.sha256` sidecar. Baseline and paired artifact each contain 20 runs.
+
+## Requested commands
+
+1. `HF_HUB_OFFLINE=1 .venv\Scripts\python.exe scripts/check.py`
+   - Exit 1. Python tests: 78 passed, 8 errors in 69.50s. All 8 errors are fixture setup `PermissionError: [WinError 5] Access is denied: C:\Users\aniru\AppData\Local\Temp\pytest-of-aniru`; `scripts/check.py` then reports Python tests failed. Environment/sandbox blocker, unrelated to W4 assertions.
+2. `pnpm --dir frontend exec playwright test tests/responsive.spec.ts`
+   - Exit 1. Playwright command unavailable (`Command "playwright" not found`); pnpm also reported EPERM while attempting to access `frontend/test-results` and `.last-run.json`. Responsive test did not run.
+3. `.venv\Scripts\python.exe -m pytest -q tests/test_paired_evaluation.py`
+   - Exit 0. `6 passed`; warning that pytest could not create `.pytest_cache` due to access denied.

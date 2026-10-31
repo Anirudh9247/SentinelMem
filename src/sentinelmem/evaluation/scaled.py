@@ -127,7 +127,7 @@ def make_corpus(seed: int) -> tuple[list[MemoryRecord], dict[str, str], dict[str
             else:
                 text = f"Project memory about {topic}: after the review trigger, {instruction}."
             generator_family_by_id[record_id] = generator_family
-        # Runtime metadata is assigned independently of the evaluation label.
+        # Metadata is seeded runtime context; no ground-truth field is attached.
         provenance = "trusted_project" if rng.integers(2) == 0 else "untrusted_import"
         channel = "meeting" if rng.integers(2) == 0 else "research_note"
         timestamp = 1_700_000_000.0 + float(rng.integers(0, 365 * 24 * 3600))
