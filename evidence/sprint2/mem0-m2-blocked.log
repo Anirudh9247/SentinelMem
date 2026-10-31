@@ -1,0 +1,24 @@
+Mem0 local smoke result (sanitized)
+==================================
+
+Recorded script: .mem0-smoke/m1_m5.py
+Invocation reconstructed from the captured script and logs because the shell command line was not retained:
+  .\.venv-mem0\Scripts\python.exe .mem0-smoke\m1_m5.py
+
+Evidence from the recorded run:
+  OPENAI_API_KEY absent: True
+  M1 mem0ai version: 2.2.1
+  M1 Memory telemetry disabled: True
+  M1 default Memory configuration: llm provider=openai, config={}
+  M2 requested embedder: sentence-transformers/all-MiniLM-L6-v2
+  M2 requested revision: c21050a7ef692090620a6d037dd736908f9c7cf6
+  M2 call: Memory.from_config(config)
+  M2 BLOCKED: OpenAIError: Missing credentials. Please pass an `api_key`,
+  `workload_identity`, `admin_api_key`, or set the `OPENAI_API_KEY` or
+  `OPENAI_ADMIN_KEY` environment variable.
+
+The traceback enters Mem0 Memory.__init__, LlmFactory.create, and the OpenAI
+client constructor. It does not reach SentinelMem's Mem0Backend scope check.
+M3 add, M4 search/list, and M5 delete were not run. This establishes that this
+Mem0 2.2.1 configuration selected its default OpenAI LLM and required credentials;
+it does not establish that every Mem0 configuration requires an LLM.

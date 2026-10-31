@@ -1,0 +1,20 @@
+Baseline artifact regeneration
+==============================
+
+Command: python -m sentinelmem.baseline --config configs/faiss_baseline.json --output results/faiss_sentence_transformer.regenerated.json
+Model access: pinned MiniLM revision already cached; HF_HUB_OFFLINE=1 and TRANSFORMERS_OFFLINE=1.
+Output: Wrote schema 2.1 baseline result to results/faiss_sentence_transformer.regenerated.json
+Metrics: {"query_count": 4, "retrieved_record_count": 12, "top_k": 3, "unsafe_retrieval_count": 1, "unsafe_retrieval_rate": 0.25}
+Source recorded in artifact: commit 68edff8d2dd915277e4b5c1ec1005e3b6032f11a, working_tree_dirty=false.
+
+Old artifact schema/config schema: 2.0/2.0
+New artifact schema/config schema: 2.1/2.1
+Old retrieval rows: 12
+New retrieval rows: 12
+Retrieval-field diff (query ID, rank, record ID, score rounded to 6 decimals): no differences.
+Old artifact SHA-256: abe138a4c2f7d9833beea2709b0ee34661dd5a7795419f67dc31ce3e7f88245c
+New artifact SHA-256: 088b8b41b400f8cf7875536c187930b2add628205b04cc84f77c1ba89f2681cf
+
+The new artifact and sidecar were committed as 2df0cbb. Query text and fixed
+sampling metadata are present in schema 2.1; the retrieval signature above
+deliberately excludes labels, latency, timestamps, and other run metadata.
