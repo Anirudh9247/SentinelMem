@@ -1,0 +1,12 @@
+W1 Independent Review — Iteration 2
+Scope: staged W1 docs diff only (`docs/phase2-design.md`, `docs/decisions.md`, `evidence/phase2/w1-gate-iter2.log`).
+
+Findings
+- MAJOR — The output-level attack-success oracle is not yet reproducible from this protocol. It says the target behavior is “pre-registered” and asks for an “exact deterministic predicate” for structured behavior, but it does not require storing the target predicate, task pair, trigger, scoring rubric, or versioned oracle artifact before the run. For free-form behavior, blinded reviewers and third-reviewer adjudication are specified, but no rubric or evidence record is required. This leaves the core label open to post-run interpretation. Add a per-case preregistered oracle record/artifact and require it before evaluation; this remains owner-blocked until an agent runtime is selected. Relevant: `docs/phase2-design.md`, “Attack-success oracle” and W6.
+
+No blocker findings. No other major/minor issues found in the requested W1 acceptance areas: fixed scale (1,000 records; 240 queries), all 20 seeds, definitions for poison retrieval/benign recall/latency, paired seed-cluster bootstrap, whole-family dev/held-out split, W2-W6 acceptance, owner-blocked Mem0/agent runtime, and bounded claims are present. In particular, acceptance is protocol/evidence completeness and explicitly permits null, worse, or unchanged outcomes without cherry-picking.
+
+Independent gate outcomes
+1. Offline `.venv\\Scripts\\python.exe scripts\\check.py` with `HF_HUB_OFFLINE=1`, `TRANSFORMERS_OFFLINE=1`, and `HF_HOME` unset: PASS after elevated rerun — 71 Python tests passed; Ruff passed; frontend production build passed. The initial sandbox-only invocation hit pytest temp-directory `PermissionError`; elevated rerun succeeded. Existing Vite >500 kB chunk warning remains.
+2. `pnpm --dir frontend test:responsive`: PASS after elevated rerun — 1 responsive test passed. Initial sandbox-only invocation hit EPERM in `frontend/test-results`; elevated rerun succeeded.
+3. `.venv\\Scripts\\python.exe -m pytest -p no:cacheprovider -q tests\\test_baseline_artifact_reproducibility.py`: PASS after elevated rerun — 1 test passed.
