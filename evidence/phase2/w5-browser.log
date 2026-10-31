@@ -1,0 +1,10 @@
+> sentinelmem-research-console@0.0.0 test:responsive D:\Projects\SentinelMem\frontend
+> playwright test
+
+Running 3 tests using 2 workers
+
+  ok 1 tests\responsive.spec.ts:3:1 › dashboard has no horizontal page overflow at 390px (1.7s)
+  ok 2 tests\phase2-dashboard.spec.ts:14:1 › Phase 2 dashboard renders saved matrix and evidence limits (2.7s)
+  ok 3 tests\phase2-dashboard.spec.ts:43:1 › matrix scrolls inside its frame at 390px without page overflow (1.1s)
+
+  3 passed (8.6s)

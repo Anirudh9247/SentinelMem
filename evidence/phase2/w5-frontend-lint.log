@@ -1,0 +1,8 @@
+> sentinelmem-research-console@0.0.0 lint D:\Projects\SentinelMem\frontend
+> oxlint
+
+Found 49 warnings and 0 errors.
+Finished in 613ms on 34 files with 116 rules using 8 threads.
+src/App.tsx: 0 warnings, 0 errors.
+All 49 warnings are pre-existing component warnings in untouched UI components, matching evidence/sprint2/frontend-lint-baseline.log exactly.
+The set-state-in-effect warning reported in earlier W5 drafts is eliminated by deriving matrixState during render and avoiding synchronous setState inside useEffect.
