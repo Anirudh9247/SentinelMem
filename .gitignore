@@ -31,3 +31,5 @@ Thumbs.db
 .pip-temp-*/
 .pytest-temp-*/
 *.tsbuildinfo
+frontend/test-results/
+frontend/playwright-report/

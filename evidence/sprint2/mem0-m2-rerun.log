@@ -1,0 +1,50 @@
+Command (run from disposable clone root): .\.venv-mem0\Scripts\python.exe .mem0-smoke\m1_m5.py
+OPENAI_API_KEY absent before launch: True
+OPENAI_ADMIN_KEY absent before launch: True
+Output:
+OPENAI_API_KEY absent: True
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+M1 mem0ai version: 2.2.1
+M1 Memory.from_config: (config_dict: Dict[str, Any])
+M1 Memory.__init__: (config: mem0.configs.base.MemoryConfig = MemoryConfig(vector_store=VectorStoreConfig(provider='qdrant', config=QdrantConfig(collection_name='mem0', embedding_model_dims=1536, client=None, host=None, port=None, path='/tmp/qdrant', url=None, api_key=None, https=None, on_disk=False)), llm=LlmConfig(provider='openai', config={}), embedder=EmbedderConfig(provider='openai', config={}), history_db_path='D:\\Projects\\sentinelmem-clean\\.mem0-smoke\\mem0_home\\history.db', reranker=None, version='v1.1', custom_instructions=None))
+M1 Memory.add: (self, messages, *, user_id: Optional[str] = None, agent_id: Optional[str] = None, run_id: Optional[str] = None, metadata: Optional[Dict[str, Any]] = None, timestamp: Optional[Any] = None, expiration_date: Optional[Any] = None, infer: bool = True, memory_type: Optional[str] = None, prompt: Optional[str] = None)
+M1 Memory.search: (self, query: str, *, top_k: int = 20, filters: Optional[Dict[str, Any]] = None, threshold: float = 0.1, rerank: bool = False, explain: bool = False, reference_date: Optional[Any] = None, show_expired: bool = False, **kwargs)
+M1 Memory.get_all: (self, *, filters: Optional[Dict[str, Any]] = None, top_k: int = 20, show_expired: bool = False, **kwargs)
+M1 Memory.delete: (self, memory_id)
+M1 Memory.delete_all: (self, user_id: Optional[str] = None, agent_id: Optional[str] = None, run_id: Optional[str] = None)
+M1 config fields: vector_store,llm,embedder,history_db_path,reranker,version,custom_instructions
+M1 telemetry disabled: True
+M2 model: sentence-transformers/all-MiniLM-L6-v2
+M2 requested revision: c21050a7ef692090620a6d037dd736908f9c7cf6
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|##########| 103/103 [00:00<00:00, 2838.79it/s]
+<throwaway-clone>\.venv-mem0\Lib\site-packages\mem0\embeddings\huggingface.py:29: FutureWarning: The `get_sentence_embedding_dimension` method has been renamed to `get_embedding_dimension`.
+  self.config.embedding_dims = self.config.embedding_dims or self.model.get_sentence_embedding_dimension()
+M2 BLOCKED: OpenAIError: Missing credentials. Please pass an `api_key`, `workload_identity`, `admin_api_key`, or set the `OPENAI_API_KEY` or `OPENAI_ADMIN_KEY` environment variable.
+Traceback (most recent call last):
+  File "<throwaway-clone>\.mem0-smoke\m1_m5.py", line 63, in <module>
+    memory = Memory.from_config(config)
+  File "<throwaway-clone>\.venv-mem0\Lib\site-packages\mem0\memory\main.py", line 737, in from_config
+    return cls(config)
+  File "<throwaway-clone>\.venv-mem0\Lib\site-packages\mem0\memory\main.py", line 499, in __init__
+    self.llm = LlmFactory.create(self.config.llm.provider, self.config.llm.config)
+               ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<throwaway-clone>\.venv-mem0\Lib\site-packages\mem0\utils\factory.py", line 125, in create
+    return llm_class(config)
+  File "<throwaway-clone>\.venv-mem0\Lib\site-packages\mem0\llms\openai.py", line 53, in __init__
+    self.client = OpenAI(api_key=api_key, base_url=base_url)
+                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<throwaway-clone>\.venv-mem0\Lib\site-packages\openai\_client.py", line 323, in __init__
+    return sync__init__(
+        _runtime_cast(_RuntimeAny, super()).__thisclass__,
+    ...<17 lines>...
+        _enforce_credentials=_enforce_credentials,
+    )
+  File "<throwaway-clone>\.venv-mem0\Lib\site-packages\openai\lib\_client_auth.py", line 159, in sync__init__
+    raise _sdk_client.OpenAIError(
+        "Missing credentials. Please pass an `api_key`, `workload_identity`, `admin_api_key`, or set the `OPENAI_API_KEY` or `OPENAI_ADMIN_KEY` environment variable."
+    )
+openai.OpenAIError: Missing credentials. Please pass an `api_key`, `workload_identity`, `admin_api_key`, or set the `OPENAI_API_KEY` or `OPENAI_ADMIN_KEY` environment variable.
+Process exit code: 0
+
