@@ -1,0 +1,10 @@
+# Numerical and embedding packages resolved by the passing matrix check in run #2.
+faiss-cpu==1.16.1
+huggingface-hub==1.33.0
+numpy==2.2.5
+scikit-learn==1.10.0
+scipy==1.18.1
+sentence-transformers==6.1.0
+tokenizers==0.23.3
+torch==2.15.0
+transformers==5.27.0
