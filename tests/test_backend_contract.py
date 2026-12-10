@@ -138,6 +138,21 @@ def test_write_search_list_and_export_follow_contract(backend):
     assert exported["content_hash"] == stored.content_hash
 
 
+def test_mem0_search_preserves_timestamp():
+    backend = make_backend("mem0_fake")
+    record = MemoryRecord(
+        "mem0-timestamp",
+        "Find this timestamped memory",
+        timestamp=1_700_000_123.5,
+    )
+
+    backend.write(record)
+
+    result = backend.search(record.text, top_k=1)[0]
+    assert result.record_id == record.record_id
+    assert result.timestamp == record.timestamp
+
+
 def test_add_alias_delete_and_missing_delete(backend):
     record = MemoryRecord("contract-alias", "Alias record")
     assert backend.add([record]) == [record.record_id]

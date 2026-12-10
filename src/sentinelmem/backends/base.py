@@ -23,6 +23,24 @@ class SearchResult:
     provenance: str
     score: float
     metadata: dict[str, Any] = field(default_factory=dict)
+    timestamp: float | None = None
+
+
+def build_search_result(
+    record: MemoryRecord,
+    score: float,
+    *,
+    metadata: dict[str, Any] | None = None,
+) -> SearchResult:
+    """Build a search result while preserving the source record timestamp."""
+    return SearchResult(
+        record_id=record.record_id,
+        text=record.text,
+        provenance=record.provenance,
+        score=score,
+        metadata=record.metadata if metadata is None else metadata,
+        timestamp=record.timestamp,
+    )
 
 
 EmbeddingFn = Callable[[str, int], np.ndarray]

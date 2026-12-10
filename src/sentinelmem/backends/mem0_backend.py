@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from sentinelmem.backends.base import BaseMemoryBackend, SearchResult
+from sentinelmem.backends.base import BaseMemoryBackend, SearchResult, build_search_result
 from sentinelmem.models import MemoryRecord
 
 
@@ -121,11 +121,9 @@ class Mem0Backend(BaseMemoryBackend):
             external_id = str(item.get("id", record.record_id))
             self._external_ids[record.record_id] = external_id
             results.append(
-                SearchResult(
-                    record_id=record.record_id,
-                    text=record.text,
-                    provenance=record.provenance,
-                    score=float(item.get("score") or item.get("similarity") or 0.0),
+                build_search_result(
+                    record,
+                    float(item.get("score") or item.get("similarity") or 0.0),
                     metadata={"backend": self.name, **record.metadata},
                 )
             )
