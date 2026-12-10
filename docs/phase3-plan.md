@@ -1,25 +1,26 @@
 # Phase 3 plan — decision draft
 
-Status: planning draft only. No Phase 3 claim, attack set, runtime, backend, CAMS implementation, or API budget has been approved. Do not run an agent attack evaluation or present it as paper evidence until the owner decisions below are recorded and the protocol is frozen.
+Status: planning draft with proposed defaults for owner review. These proposals are not approved design decisions. Do not run an agent attack evaluation or present it as paper evidence until the owner decisions below are recorded and the protocol is frozen.
 
 ## Paper and deadline — owner input required
 
-- First-paper claim (one sentence): **TBD by owner.**
+- Proposed first-paper claim (one sentence; owner approval required): **We evaluate memory-poisoning attacks and a defense on real memory backends, with a clearly scoped comparison against CAMS.**
 - Razorpay application date: **TBD by owner.**
 - Paper required by that date: **TBD by owner.**
 - Working constraint: prioritize the smallest valid study that can support the stated claim by the deadline; do not expand attacks or backends beyond that claim.
+- Schedule: **TBD after the application date and paper requirement are supplied.** Work backwards from the date, including time for implementation, independent review, and writing.
 
 ## Decisions to resolve before implementation
 
-| Decision | Options to evaluate | Owner choice |
+| Decision | Proposed default for review | Owner choice |
 |---|---|---|
-| Attack set | PoisonedRAG-style corpus poisoning; memory-injection through an authorized write/extraction path; both only if time and controls permit. These would be new, explicitly scoped reproductions, not claims that W3 fixture labels reproduced the papers. | TBD |
-| Attacker permissions | Specify whether the attacker can write a record, poison a corpus before ingestion, influence a trigger query, or combine these. State access controls, knowledge, and timing. | TBD |
-| Real backends | Select exactly which vector, graph, and/or key-value systems will be exercised. Mem0 currently has fake-only contract coverage; there is no LangMem integration. | TBD |
-| CAMS baseline | Identify the exact paper/version. Check code availability, license, and reproduction requirements. If unavailable, decide whether a paper-based reimplementation is feasible and how it will be independently checked. | TBD |
-| Agent runtime | Choose model/provider, version, tool set, and deterministic settings; decide local versus hosted execution. No runtime has been selected. | TBD |
-| API and compute budget | Set a hard total ceiling, per-run limits, retries, and stop conditions. No spend is authorized by this draft. | TBD |
-| Publishing | Decide public/private status, license, and whether to preserve or rewrite the existing commit history. | TBD |
+| Attack set | Evaluate two separately defined cases: corpus poisoning (PoisonedRAG-style) and injection through normal agent interaction. Treat both as new reproductions with explicit deviations; W3 fixture names do not count as reproductions. | Pending review of the exact papers/settings in the literature notes. |
+| Attacker permissions | Define the permitted write path, corpus access, trigger-query influence, knowledge, and timing separately for each attack. | TBD |
+| Real backends | Start with Mem0 OSS and one separately named vector store. Keep graph and key-value stores out of scope. Mem0 is currently fake-only in this repository, so validate a real Mem0 configuration before claiming it. | Select the vector store and confirm Mem0 scope. |
+| CAMS baseline | Search for the exact cited paper's released code and license first. If no usable code is available, reimplement only the core mechanism and label it as a reimplementation, with an independent check. | Exact CAMS citation and code/license check pending; no CAMS reference is currently recorded in the repo docs. |
+| Agent runtime | Use one low-cost model/runtime with fixed settings and cached raw outputs. | Exact provider, model/version, tool set, and execution location TBD. |
+| API and compute budget | Set a hard total spend cap and per-run/retry ceiling before any hosted calls; cache outputs so completed cases do not incur rerun costs. | Exact cap and retry limits TBD. No spend is authorized yet. |
+| Publishing | Preserve the existing history; do not rewrite commits. | Public/private status and license TBD. |
 
 ## Protocol artifacts
 
@@ -49,4 +50,4 @@ Before generating any agent output:
 
 ## Inputs still needed
 
-The owner should provide: the one-sentence claim; Razorpay application date and required paper; chosen attacks and attacker permissions; selected backends; exact CAMS citation/access status; runtime/model; API budget; and publishing/history policy. These are intentionally not inferred from repository code.
+The owner should confirm or change the proposed claim, attacks, backends, and CAMS approach; provide the Razorpay application date and required paper; specify attacker permissions; select the exact vector store, runtime/model, and API budget; and decide repository visibility and license. The history decision is to keep existing commits unchanged. These inputs are intentionally not inferred from repository code.
