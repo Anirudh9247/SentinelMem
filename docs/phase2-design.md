@@ -2,6 +2,16 @@
 
 Status: preregistered implementation plan for the local synthetic evaluation. This document is fixed before Phase 2 code changes. Any later deviation must be logged in `docs/decisions.md` with the reason and the affected results.
 
+## Work-item closeout
+
+| Work item | Status | Evidence |
+|---|---|---|
+| W1–W5 | Complete locally | Commits and gates listed in [`evidence/phase2/INDEX.md`](../evidence/phase2/INDEX.md). |
+| W6 | Complete locally | [`docs/threat-model.md`](threat-model.md) now states assets, attacker capabilities, trust assumptions, evaluation conditions, feature-leak boundary, blocked runtime decisions, and result limits. |
+| Remote CI | Unverified | No branch push or GitHub Actions run is recorded. |
+
+Local completion does not close the owner-blocked runtime choices or establish a paper result. The W4 outcome remains a null synthetic plumbing comparison.
+
 ## Research question and evidence boundary
 
 Under a fixed synthetic memory workload, how does a retrieval-time trust filter change poisoned-record exposure and benign retrieval utility compared with returning the same unfiltered top-k candidates?
