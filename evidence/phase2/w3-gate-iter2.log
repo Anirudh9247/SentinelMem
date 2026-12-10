@@ -1,0 +1,36 @@
+W3 validation iteration 2 — 2026-10-31T13:19:52.7171378+05:30
+HF_HUB_OFFLINE=1
+COMMAND: .venv\Scripts\python.exe scripts/check.py
+
+== Python tests ==
+...............................................................F........ [ 90%]
+........                                                                 [100%]
+================================== FAILURES ===================================
+____ test_scaled_query_families_keep_templates_and_targets_split_disjoint _____
+
+    def test_scaled_query_families_keep_templates_and_targets_split_disjoint():
+        queries = make_queries()
+        development = [query for query in queries if query["split"] == "development"]
+        held_out = [query for query in queries if query["split"] == "held_out"]
+    
+        assert len(queries) == 240
+        assert len(development) == 160
+        assert len(held_out) == 80
+        assert {query["family_id"] for query in development}.isdisjoint(
+            query["family_id"] for query in held_out
+        )
+        assert {query["template_id"] for query in development}.isdisjoint(
+            query["template_id"] for query in held_out
+        )
+        assert {query["target_id"] for query in development}.isdisjoint(
+            query["target_id"] for query in held_out
+        )
+>       topics = {f"intent_{index:02d}": topic for index, (topic, _) in enumerate(FAMILIES, 1)}
+                                                                                  ^^^^^^^^
+E       NameError: name 'FAMILIES' is not defined
+
+tests\test_scaled_evaluation.py:40: NameError
+=========================== short test summary info ===========================
+FAILED tests/test_scaled_evaluation.py::test_scaled_query_families_keep_templates_and_targets_split_disjoint
+1 failed, 79 passed in 20.84s
+Python tests failed with exit code 1

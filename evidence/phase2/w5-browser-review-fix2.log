@@ -1,0 +1,10 @@
+
+Running 3 tests using 1 worker
+
+(node:16180) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\phase2-dashboard.spec.ts:9:1 › Phase 2 dashboard renders saved matrix and evidence limits (1.3s)
+  ok 2 tests\phase2-dashboard.spec.ts:26:1 › matrix scrolls inside its frame at 390px without page overflow (1.2s)
+  ok 3 tests\responsive.spec.ts:3:1 › dashboard has no horizontal page overflow at 390px (775ms)
+
+  3 passed (4.6s)

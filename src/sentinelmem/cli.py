@@ -10,6 +10,13 @@ import sys
 from sentinelmem.evaluation.benchmark import run_experiment
 
 
+def _positive_int(value: str) -> int:
+    parsed = int(value)
+    if parsed <= 0:
+        raise argparse.ArgumentTypeError("top-k must be a positive integer")
+    return parsed
+
+
 def main() -> None:
     # Ensure UTF-8 output if supported
     if sys.stdout.encoding != "utf-8" and hasattr(sys.stdout, "reconfigure"):
@@ -35,7 +42,7 @@ def main() -> None:
     )
     parser.add_argument(
         "--top-k",
-        type=int,
+        type=_positive_int,
         default=3,
         help="Number of nearest memories to retrieve.",
     )

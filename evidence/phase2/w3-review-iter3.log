@@ -1,0 +1,24 @@
+W3 final blind review iter3
+Date: 2026-10-31
+Scope: src/sentinelmem/evaluation/scaled.py; scripts/run_phase2_scaled.py; tests/test_scaled_evaluation.py; corrected artifact and SHA-256; invalidation note; docs/phase2-design.md W3 criteria.
+
+Review checks
+- Preregistration: 20 ordered seeds 20261031–20261050; each run has 1,000 records (800 benign, 200 poisoned; families benign 800, direct_write 67, minja_shaped 67, sleeper_shaped 66); 240 queries/results; 160 development and 80 held_out; k=1/3/5; p50/p95; 10,000-replicate 95% percentile bootstrap with seed 20261101. Source and tests implement/check these requirements.
+- Split isolation: intent families, template IDs, normalized query templates, and target IDs are disjoint by split. Target mappings are topic-specific and are not passed into the embedder/index; labels are used for post-retrieval metrics and family counts only.
+- Embeddings are checked for finite values, expected dimension, and unit norm. Query/retrieval text has no evaluation labels. No held-out tuning/calibration code found; claim boundary accurately limits result to synthetic retrieval exposure and benign recall proxies.
+- Hand fixture checks poison presence rate 1/2, macro recall 0.75 with known relevant sets, p50/p95 on [1,2,3,4,5], and a deterministic bootstrap interval. Artifact contains all five retrieved rows per query.
+- Corrected artifact SHA-256: d2f85cbfeb060bf234606254ea066a9bd11fc61cc5f1bedbe24f7541e0c8fe64; sidecar matches. The prior artifact is retained and hashes to 2c5452e899d18546694496baa6ce6f582c18cce9f5dce1437f4f6f2971cdbb19, matching the invalidation note; note explicitly says do not cite/use it.
+
+Commands and outcomes (HF_HUB_OFFLINE=1 set for the requested checks)
+1. .venv\Scripts\python.exe scripts/check.py
+   Failed (exit 1): 72 passed, 8 errors in 22.98s. All 8 were fixture setup PermissionError: access denied scanning <USER_PROFILES>\aniru\AppData\Local\Temp\pytest-of-aniru; failures were in tests/test_check_script.py and tests/test_storage.py.
+2. pnpm --dir frontend exec playwright test tests/responsive.spec.ts
+   Failed (exit 1): `playwright` command not found. Playwright also emitted EPERM accessing/removing frontend/test-results.
+3. .venv\Scripts\python.exe -m pytest -q tests/test_scaled_evaluation.py
+   Passed: 8 passed. Warning: pytest could not create .pytest_cache due WinError 5.
+4. Independent artifact invariant/hash script (inline Python): passed all checks stated above; corrected sidecar matches; preliminary artifact hash matches note.
+
+Findings
+- Blocker: none identified in W3 scope.
+- Major: none identified in W3 scope.
+- Minor: The requested repository-wide check and responsive Playwright check are not verified in this environment due Temp directory access denial and missing Playwright executable / EPERM cleanup. The focused W3 test passes.

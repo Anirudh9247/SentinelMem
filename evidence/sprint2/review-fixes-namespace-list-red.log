@@ -1,0 +1,21 @@
+F2 red case: parent namespace listing includes a nested run namespace.
+F                                                                        [100%]
+================================== FAILURES ===================================
+______________ test_parent_namespace_does_not_list_child_records ______________
+
+    def test_parent_namespace_does_not_list_child_records():
+        store = make_langgraph_store()
+        parent = LangGraphStoreBackend(store, namespace=("sentinelmem",))
+        child = LangGraphStoreBackend(store, namespace=("sentinelmem", "run1"))
+        child.write(MemoryRecord("child-record", "Child run memory"))
+
+>       assert parent.list() == []
+E       AssertionError: assert [MemoryRecord...5d6d064cb59')] == []
+E
+E         Left contains one more item: MemoryRecord(record_id='child-record', text='Child run memory', label='benign', provenance='trusted_profile', timestam...elmem', written_at=1793360398.6500022, content_hash='0e9057bccb65c71d55616fe9c8487a13f09f450edc8a0b98967bb5d6d064cb59')
+E         Use -v to get more diff
+
+tests\test_backend_contract.py:158: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_backend_contract.py::test_parent_namespace_does_not_list_child_records
+pytest exit code: 1

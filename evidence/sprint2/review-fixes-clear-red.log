@@ -1,0 +1,20 @@
+Red case: old clear() delegates to bounded list() with list_limit=2 and should leave records behind.
+F                                                                        [100%]
+================================== FAILURES ===================================
+___________ test_langgraph_clear_removes_records_beyond_list_limit ____________
+
+    def test_langgraph_clear_removes_records_beyond_list_limit():
+        backend = make_backend("langgraph_inmemory", list_limit=2)
+        backend.write([MemoryRecord(f"large-{i}", f"record number {i}") for i in range(5)])
+
+        backend.clear()
+
+>       assert backend.count() == 0
+E       assert 2 == 0
+E        +  where 2 = count()
+E        +    where count = <sentinelmem.backends.langgraph_store_backend.LangGraphStoreBackend object at 0x00000191474ECC20>.count
+
+tests\test_backend_contract.py:146: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_backend_contract.py::test_langgraph_clear_removes_records_beyond_list_limit
+pytest exit code: 1

@@ -1,0 +1,19 @@
+W2 blind review
+Date: 2026-10-31
+
+Command: HF_HUB_OFFLINE=1 .venv\Scripts\python.exe scripts/check.py
+Result: 64 passed, 8 errors in 26.45s; exit code was not surfaced by the command wrapper.
+Finding: 8 test setup errors from PermissionError (WinError 5) scanning <USER_PROFILES>\aniru\AppData\Local\Temp\pytest-of-aniru.
+
+Command: pnpm --dir frontend exec playwright test tests/responsive.spec.ts
+Result: exit 1. EPERM removing/opening frontend/test-results; Playwright command not found in frontend workspace.
+
+Command: .venv\Scripts\python.exe -m pytest -q tests/test_full_score_matrix_artifact.py
+Result: wrapper returned after 30s without output or surfaced exit code; no test result captured.
+
+Artifact checks:
+- Legacy file matches HEAD (git diff --quiet exit 0); SHA256 for both is 088b8b41b400f8cf7875536c187930b2add628205b04cc84f77c1ba89f2681cf.
+- Matrix sidecar SHA256 equals matrix bytes: 601fea5b30f06a6da73fb7ec6893996a56679ec6f25b56a6a60fc77868d04cfa.
+- Matrix contains query_id and record_id/score pairs, no labels. Semantics state cosine similarity over L2-normalized embeddings using FAISS IndexFlatIP.
+- Test checks fresh/saved matrix and legacy retrieval signatures rounded to six decimals, plus row count and unique record count. It does not assert exact expected query IDs or exact corpus record ID set per query; uniqueness plus count permits a wrong 12-record set. Order relies on fresh FAISS ranking determinism.
+- W2 commit not verified: HEAD is 3228547; changes remain uncommitted.

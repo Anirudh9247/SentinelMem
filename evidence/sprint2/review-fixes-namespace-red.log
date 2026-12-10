@@ -1,0 +1,2 @@
+F2 red cases: the parent namespace currently sees/deletes records in its child namespace.
+F2 red evidence: `review-fixes-namespace-list-red.log` records the failing parent-list isolation test. The combined red run that also attempted parent clear did not terminate: prefix search kept returning the child item, while the old clear deleted it under the parent namespace, leaving the child present. That run was interrupted. The green rerun of both namespace tests plus the list-limit clear test is recorded in `review-fixes-namespace-clear-green.log.

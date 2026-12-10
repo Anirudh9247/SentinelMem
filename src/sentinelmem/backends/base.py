@@ -20,13 +20,40 @@ class SearchResult:
 
     record_id: str
     text: str
-    label: str
     provenance: str
     score: float
     metadata: dict[str, Any] = field(default_factory=dict)
+    timestamp: float | None = None
+
+
+def build_search_result(
+    record: MemoryRecord,
+    score: float,
+    *,
+    metadata: dict[str, Any] | None = None,
+) -> SearchResult:
+    """Build a search result while preserving the source record timestamp."""
+    return SearchResult(
+        record_id=record.record_id,
+        text=record.text,
+        provenance=record.provenance,
+        score=score,
+        metadata=record.metadata if metadata is None else metadata,
+        timestamp=record.timestamp,
+    )
 
 
 EmbeddingFn = Callable[[str, int], np.ndarray]
+
+
+class BackendWriteError(RuntimeError):
+    """Backend write failure with an explicit mutation outcome."""
+
+    def __init__(self, message: str, *, mutation_state: str) -> None:
+        if mutation_state not in {"none", "partial", "unknown"}:
+            raise ValueError("mutation_state must be none, partial, or unknown")
+        super().__init__(message)
+        self.mutation_state = mutation_state
 
 
 class BaseMemoryBackend(ABC):
@@ -87,10 +114,29 @@ class BaseMemoryBackend(ABC):
         """Write records after attaching an auditable source and content digest."""
         batch = [records] if isinstance(records, MemoryRecord) else records
         stamped = [self._stamp(record, session_id, agent_id) for record in batch]
-        record_ids = self._write_records(stamped)
-        if self.audit_ledger is not None:
-            for record in stamped:
-                self.audit_ledger.record_write(record)
+        if self.audit_ledger is None:
+            return self._write_records(stamped)
+
+        intent_id = self.audit_ledger.begin_write(stamped)
+        try:
+            record_ids = self._write_records(stamped)
+        except Exception as exc:
+            mutation_state = getattr(exc, "mutation_state", "unknown")
+            status = "failed" if mutation_state == "none" else "needs_reconciliation"
+            try:
+                self.audit_ledger.fail_write(intent_id, type(exc).__name__, status=status)
+            except Exception as ledger_error:
+                raise RuntimeError(
+                    f"Backend write failed and audit intent {intent_id} needs reconciliation"
+                ) from ledger_error
+            raise
+
+        try:
+            self.audit_ledger.commit_write(intent_id, stamped)
+        except Exception as exc:
+            raise RuntimeError(
+                f"Backend write succeeded but audit intent {intent_id} remains pending"
+            ) from exc
         return record_ids
 
     def add(self, records: list[MemoryRecord]) -> list[str]:

@@ -1,0 +1,7 @@
+TypeError: Module "file:///<LOCAL_PROJECTS>/SentinelMem/results/phase2/phase1_full_score_matrix.json" needs an import attribute of "type: json"
+    at eval (<anonymous>:1:1)
+
+undefined
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command "playwright" not found
+
+Did you mean "pnpm exec playwright"?
