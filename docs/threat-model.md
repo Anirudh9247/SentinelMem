@@ -14,6 +14,10 @@ In the current synthetic W3/W4 workload, fixture code controls generated record 
 
 ## Trusted assumptions and boundaries
 
+### Owner decision required: provenance authority
+
+**Open question for the owner:** Who assigns `MemoryRecord.provenance` in a real deployment, and what should the system do if an attacker can set or spoof that value? The current defense assigns trust scores directly from this field; this repository does not establish who controls it in a real deployment. This question is intentionally unanswered pending the owner's threat-model decision.
+
 - The checked-in synthetic generator, pinned local embedding configuration, fixed seeds, evaluation code, and stored artifacts are treated as experimental inputs. This is a reproducibility assumption, not a claim that those components are secure.
 - The W3/W4 evaluation label and generator-family mappings remain outside `MemoryRecord`, the embedder, backend, and defense calls. Tests and [the metadata audit](metadata-leak-audit.md) check the current field boundary and mapping isolation.
 - The Phase 2 dashboard reads stored JSON only. It does not connect to a live memory service or enforce a policy.
