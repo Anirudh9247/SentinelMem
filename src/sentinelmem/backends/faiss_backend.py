@@ -6,7 +6,13 @@ from typing import Any
 
 import numpy as np
 
-from sentinelmem.backends.base import BackendWriteError, BaseMemoryBackend, EmbeddingFn, SearchResult
+from sentinelmem.backends.base import (
+    BackendWriteError,
+    BaseMemoryBackend,
+    EmbeddingFn,
+    SearchResult,
+    build_search_result,
+)
 from sentinelmem.embeddings import Embedder
 from sentinelmem.models import MemoryRecord
 
@@ -86,9 +92,7 @@ class FAISSBackend(BaseMemoryBackend):
         for position, score in zip(indices[0], scores[0]):
             if 0 <= position < len(self._records):
                 record = self._records[int(position)]
-                results.append(SearchResult(
-                    record.record_id, record.text, record.provenance, round(float(score), 8), record.metadata
-                ))
+                results.append(build_search_result(record, round(float(score), 8)))
         return results
 
     def delete(self, record_id: str) -> bool:

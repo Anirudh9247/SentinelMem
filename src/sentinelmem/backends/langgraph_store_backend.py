@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from sentinelmem.backends.base import BaseMemoryBackend, SearchResult
+from sentinelmem.backends.base import BaseMemoryBackend, SearchResult, build_search_result
 from sentinelmem.models import MemoryRecord
 
 
@@ -87,11 +87,9 @@ class LangGraphStoreBackend(BaseMemoryBackend):
             record = self._value_to_record(item)
             score = getattr(item, "score", None)
             results.append(
-                SearchResult(
-                    record_id=record.record_id,
-                    text=record.text,
-                    provenance=record.provenance,
-                    score=float(score or 0.0),
+                build_search_result(
+                    record,
+                    float(score or 0.0),
                     metadata={"backend": self.name, **record.metadata},
                 )
             )

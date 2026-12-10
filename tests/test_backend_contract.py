@@ -6,7 +6,13 @@ from typing import Any
 
 import pytest
 
-from sentinelmem.backends import FAISSBackend, LangGraphStoreBackend, Mem0Backend
+from sentinelmem.backends import (
+    EmulatedLangMemBackend,
+    EmulatedMem0Backend,
+    FAISSBackend,
+    LangGraphStoreBackend,
+    Mem0Backend,
+)
 from sentinelmem.embeddings import HashEmbedder
 from sentinelmem.models import MemoryRecord
 
@@ -86,6 +92,10 @@ class GuardedNamespaceStore:
 def make_backend(name: str, *, list_limit: int = 1000):
     if name == "faiss":
         return FAISSBackend(embedder=HashEmbedder(64))
+    if name == "emulated_mem0":
+        return EmulatedMem0Backend(embedder=HashEmbedder(64))
+    if name == "emulated_langmem":
+        return EmulatedLangMemBackend(embedder=HashEmbedder(64))
     if name == "mem0_fake":
         return Mem0Backend(
             FakeMem0(), user_id="contract-user", agent_id="contract-agent", run_id="contract-run"
@@ -99,7 +109,9 @@ def make_backend(name: str, *, list_limit: int = 1000):
     raise AssertionError(f"Unknown contract backend: {name}")
 
 
-@pytest.fixture(params=["faiss", "mem0_fake", "langgraph_inmemory"])
+@pytest.fixture(
+    params=["faiss", "emulated_mem0", "emulated_langmem", "mem0_fake", "langgraph_inmemory"]
+)
 def backend(request):
     return make_backend(request.param)
 
@@ -122,6 +134,7 @@ def test_write_search_list_and_export_follow_contract(backend):
     assert len(results) == 1
     assert results[0].record_id == record.record_id
     assert results[0].text == record.text
+    assert results[0].timestamp == record.timestamp
     assert not hasattr(results[0], "label")
 
     stored = next(item for item in backend.list() if item.record_id == record.record_id)
