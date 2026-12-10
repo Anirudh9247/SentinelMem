@@ -7,9 +7,14 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tempfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def pytest_command(basetemp: str | Path) -> list[str]:
+    return [sys.executable, "-m", "pytest", "-p", "no:cacheprovider", "--basetemp", str(basetemp)]
 
 
 def frontend_preflight(root: Path, pnpm_found: bool) -> bool:
@@ -35,21 +40,22 @@ def main() -> int:
     if not frontend_preflight(ROOT, bool(pnpm)):
         return 1
 
-    commands = [
-        ("Python tests", [sys.executable, "-m", "pytest", "-p", "no:cacheprovider"]),
-        ("Ruff", [sys.executable, "-m", "ruff", "check", "src", "tests", "scripts"]),
-        ("Frontend build", [pnpm, "--dir", "frontend", "run", "build"]),
-    ]
-    for label, command in commands:
-        print(f"\n== {label} ==", flush=True)
-        try:
-            result = subprocess.run(command, cwd=ROOT, check=False)
-        except OSError as exc:
-            print(f"Could not start {label}: {exc}")
-            return 1
-        if result.returncode:
-            print(f"{label} failed with exit code {result.returncode}")
-            return result.returncode
+    with tempfile.TemporaryDirectory(prefix=".pytest-temp-", dir=ROOT) as pytest_basetemp:
+        commands = [
+            ("Python tests", pytest_command(pytest_basetemp)),
+            ("Ruff", [sys.executable, "-m", "ruff", "check", "src", "tests", "scripts"]),
+            ("Frontend build", [pnpm, "--dir", "frontend", "run", "build"]),
+        ]
+        for label, command in commands:
+            print(f"\n== {label} ==", flush=True)
+            try:
+                result = subprocess.run(command, cwd=ROOT, check=False)
+            except OSError as exc:
+                print(f"Could not start {label}: {exc}")
+                return 1
+            if result.returncode:
+                print(f"{label} failed with exit code {result.returncode}")
+                return result.returncode
     return 0
 
 
