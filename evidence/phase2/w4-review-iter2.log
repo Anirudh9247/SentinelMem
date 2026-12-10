@@ -9,7 +9,7 @@ Findings
 - The artifact has 20 seeds, all split/k metric summaries, paired-by-seed intervals, and latency summaries. Defaults are frozen with no tuning; claims boundary explicitly disclaims defense efficacy and agent attack success. Defended/undefended retrieval metrics are equal in this workload. Artifact SHA256 matches sidecar: b7309a6fcb04d70f4ad8fc8feca8a09f53cfa92ddb3838b25a299bd120a45dfd.
 
 Requested checks (executed in this review)
-1. HF_HUB_OFFLINE=1 .venv\Scripts\python.exe scripts/check.py — FAILED in this environment: 78 passed, 8 errors. Errors are pytest tmp_path setup PermissionError (WinError 5) scanning C:\Users\aniru\AppData\Local\Temp\pytest-of-aniru; script stopped before Ruff/frontend build. Existing evidence/phase2/w4-gate-iter2.log records a previous successful run (86 Python tests, Ruff, frontend build, Playwright and paired pytest).
+1. HF_HUB_OFFLINE=1 .venv\Scripts\python.exe scripts/check.py — FAILED in this environment: 78 passed, 8 errors. Errors are pytest tmp_path setup PermissionError (WinError 5) scanning <USER_PROFILES>\aniru\AppData\Local\Temp\pytest-of-aniru; script stopped before Ruff/frontend build. Existing evidence/phase2/w4-gate-iter2.log records a previous successful run (86 Python tests, Ruff, frontend build, Playwright and paired pytest).
 2. pnpm --dir frontend exec playwright test tests/responsive.spec.ts — FAILED before test execution: EPERM removing/opening frontend/test-results and pnpm reports playwright command not found. Existing prior gate evidence reports 1 passed.
 3. .venv\Scripts\python.exe -m pytest -q tests/test_paired_evaluation.py — PASSED, 6 passed. Warning: pytest cache write denied under workspace .pytest_cache.
 

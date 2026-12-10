@@ -1,5 +1,5 @@
 
-> sentinelmem-research-console@0.0.0 test:responsive D:\Projects\SentinelMem\frontend
+> sentinelmem-research-console@0.0.0 test:responsive <LOCAL_PROJECTS>\SentinelMem\frontend
 > playwright test
 
 

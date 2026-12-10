@@ -12,10 +12,10 @@ Minor review note: the oracle paragraph says reviewers are blinded to “conditi
 Commands (actual results)
 =========================
 1) `.venv\Scripts\python.exe scripts/check.py`
-FAIL, exit 1. Output: `== Python tests ==`, then 63 passed and 8 errors in 79.54s. Errors are setup-time PermissionError (WinError 5) scanning `C:\Users\aniru\AppData\Local\Temp\pytest-of-aniru`; listed tests: `tests/test_check_script.py::test_check_reports_missing_pnpm_dependencies` and seven `tests/test_storage.py` cases (write provenance/reopen, quarantine/reopen, ledger intent failure, ledger commit failure, backend failure, known no-write failure, partial write). This is environment temp-directory access, not a documented-design failure.
+FAIL, exit 1. Output: `== Python tests ==`, then 63 passed and 8 errors in 79.54s. Errors are setup-time PermissionError (WinError 5) scanning `<USER_PROFILES>\aniru\AppData\Local\Temp\pytest-of-aniru`; listed tests: `tests/test_check_script.py::test_check_reports_missing_pnpm_dependencies` and seven `tests/test_storage.py` cases (write provenance/reopen, quarantine/reopen, ledger intent failure, ledger commit failure, backend failure, known no-write failure, partial write). This is environment temp-directory access, not a documented-design failure.
 
 2) `pnpm --dir frontend exec playwright test tests/responsive.spec.ts`
-FAIL, exit 1 before tests. Output: `Error: EPERM: operation not permitted, rmdir 'D:\Projects\SentinelMem\frontend\test-results'`; `Error: EPERM: operation not permitted, open 'D:\Projects\SentinelMem\frontend\test-results\.last-run.json'`; `Command "playwright" not found` / `Did you mean "pnpm exec playwright"?`. No responsive test result.
+FAIL, exit 1 before tests. Output: `Error: EPERM: operation not permitted, rmdir '<LOCAL_PROJECTS>\SentinelMem\frontend\test-results'`; `Error: EPERM: operation not permitted, open '<LOCAL_PROJECTS>\SentinelMem\frontend\test-results\.last-run.json'`; `Command "playwright" not found` / `Did you mean "pnpm exec playwright"?`. No responsive test result.
 
 3) `.venv\Scripts\python.exe -m pytest -q tests/test_baseline_artifact_reproducibility.py::test_saved_minilm_artifact_matches_fresh_retrieval`
 PASS, exit 0: 1 passed. Pytest emitted a cache warning because it could not create `.pytest_cache\v\cache\nodeids` (WinError 5).

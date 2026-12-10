@@ -17,7 +17,7 @@ Scope: `src/sentinelmem/evaluation/paired.py`, `scripts/run_phase2_paired.py`, `
 ## Requested commands
 
 1. `HF_HUB_OFFLINE=1 .venv\Scripts\python.exe scripts/check.py`
-   - Exit 1. Python tests: 78 passed, 8 errors in 69.50s. All 8 errors are fixture setup `PermissionError: [WinError 5] Access is denied: C:\Users\aniru\AppData\Local\Temp\pytest-of-aniru`; `scripts/check.py` then reports Python tests failed. Environment/sandbox blocker, unrelated to W4 assertions.
+   - Exit 1. Python tests: 78 passed, 8 errors in 69.50s. All 8 errors are fixture setup `PermissionError: [WinError 5] Access is denied: <USER_PROFILES>\aniru\AppData\Local\Temp\pytest-of-aniru`; `scripts/check.py` then reports Python tests failed. Environment/sandbox blocker, unrelated to W4 assertions.
 2. `pnpm --dir frontend exec playwright test tests/responsive.spec.ts`
    - Exit 1. Playwright command unavailable (`Command "playwright" not found`); pnpm also reported EPERM while attempting to access `frontend/test-results` and `.last-run.json`. Responsive test did not run.
 3. `.venv\Scripts\python.exe -m pytest -q tests/test_paired_evaluation.py`

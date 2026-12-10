@@ -1,5 +1,5 @@
 Pre-install pnpm check: with frontend/node_modules absent, scripts/check.ps1 reported that frontend pnpm dependencies are missing and instructed `pnpm --dir frontend install --frozen-lockfile`.
-Clean clone: D:\Projects\sentinelmem-clean-install
+Clean clone: <LOCAL_PROJECTS>\sentinelmem-clean-install
 Commit: 3d6d7ec
 Python: 3.13.14
 Python install: pip install -e ".[dev,research]" (LangGraph is included via dev)

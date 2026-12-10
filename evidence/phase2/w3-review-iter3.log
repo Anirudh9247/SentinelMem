@@ -11,7 +11,7 @@ Review checks
 
 Commands and outcomes (HF_HUB_OFFLINE=1 set for the requested checks)
 1. .venv\Scripts\python.exe scripts/check.py
-   Failed (exit 1): 72 passed, 8 errors in 22.98s. All 8 were fixture setup PermissionError: access denied scanning C:\Users\aniru\AppData\Local\Temp\pytest-of-aniru; failures were in tests/test_check_script.py and tests/test_storage.py.
+   Failed (exit 1): 72 passed, 8 errors in 22.98s. All 8 were fixture setup PermissionError: access denied scanning <USER_PROFILES>\aniru\AppData\Local\Temp\pytest-of-aniru; failures were in tests/test_check_script.py and tests/test_storage.py.
 2. pnpm --dir frontend exec playwright test tests/responsive.spec.ts
    Failed (exit 1): `playwright` command not found. Playwright also emitted EPERM accessing/removing frontend/test-results.
 3. .venv\Scripts\python.exe -m pytest -q tests/test_scaled_evaluation.py

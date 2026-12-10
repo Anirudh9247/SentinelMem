@@ -10,7 +10,7 @@ All checks passed!
 
 == Frontend build ==
 
-> sentinelmem-research-console@0.0.0 build D:\Projects\SentinelMem\frontend
+> sentinelmem-research-console@0.0.0 build <LOCAL_PROJECTS>\SentinelMem\frontend
 > tsc -b && vite build
 
 vite v8.3.4 building client environment for production...
@@ -41,7 +41,7 @@ COMMAND: .venv\Scripts\python.exe -m pytest -q tests/test_baseline_artifact_repr
 .                                                                        [100%]
 ============================== warnings summary ===============================
 .venv\Lib\site-packages\_pytest\cacheprovider.py:475
-  D:\Projects\SentinelMem\.venv\Lib\site-packages\_pytest\cacheprovider.py:475: PytestCacheWarning: could not create cache path D:\Projects\SentinelMem\.pytest_cache\v\cache\nodeids: [WinError 5] Access is denied: 'D:\\Projects\\SentinelMem\\.pytest_cache\\v\\cache'
+  <LOCAL_PROJECTS>\SentinelMem\.venv\Lib\site-packages\_pytest\cacheprovider.py:475: PytestCacheWarning: could not create cache path <LOCAL_PROJECTS>\SentinelMem\.pytest_cache\v\cache\nodeids: [WinError 5] Access is denied: '<LOCAL_PROJECTS>\\SentinelMem\\.pytest_cache\\v\\cache'
     config.cache.set("cache/nodeids", sorted(self.cached_nodeids))
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html

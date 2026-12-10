@@ -1,4 +1,4 @@
-> sentinelmem-research-console@0.0.0 lint D:\Projects\SentinelMem\frontend
+> sentinelmem-research-console@0.0.0 lint <LOCAL_PROJECTS>\SentinelMem\frontend
 > oxlint
 
 Found 49 warnings and 0 errors.

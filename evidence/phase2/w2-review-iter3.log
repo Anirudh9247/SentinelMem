@@ -19,7 +19,7 @@ Acceptance checks
 
 Exact command outcomes
 1. $env:HF_HUB_OFFLINE='1'; .venv\Scripts\python.exe scripts/check.py
-   FAIL (exit 1): 64 passed, 8 errors. All 8 errors occurred while pytest attempted to enumerate/create temp directories under C:\Users\aniru\AppData\Local\Temp\pytest-of-aniru and got WinError 5 Access denied. This includes test_check_script and storage tests. Not a test assertion failure.
+   FAIL (exit 1): 64 passed, 8 errors. All 8 errors occurred while pytest attempted to enumerate/create temp directories under <USER_PROFILES>\aniru\AppData\Local\Temp\pytest-of-aniru and got WinError 5 Access denied. This includes test_check_script and storage tests. Not a test assertion failure.
 2. pnpm --dir frontend exec playwright test tests/responsive.spec.ts
    FAIL before test execution: Error EPERM while removing/opening frontend/test-results; pnpm then reported playwright command not found. No responsive tests ran.
 3. $env:HF_HUB_OFFLINE='1'; .venv\Scripts\python.exe -m pytest -q tests/test_full_score_matrix_artifact.py

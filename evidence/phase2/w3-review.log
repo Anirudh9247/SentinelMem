@@ -3,7 +3,7 @@ Date: 2026-10-31
 Scope: src/sentinelmem/evaluation/scaled.py; scripts/run_phase2_scaled.py; tests/test_scaled_evaluation.py; results/phase2/scaled_synthetic_seeded.json and results/phase2/scaled_synthetic_seeded.sha256; W3 acceptance in docs/phase2-design.md.
 
 Requested commands and results (HF_HUB_OFFLINE=1):
-1. `.venv\Scripts\python.exe scripts/check.py` — exit 1; 72 passed, 8 errors in 23.57s. Pytest failed scanning `C:\Users\aniru\AppData\Local\Temp\pytest-of-aniru`: PermissionError WinError 5, access denied. Script reports Python tests failed, exit 1.
+1. `.venv\Scripts\python.exe scripts/check.py` — exit 1; 72 passed, 8 errors in 23.57s. Pytest failed scanning `<USER_PROFILES>\aniru\AppData\Local\Temp\pytest-of-aniru`: PermissionError WinError 5, access denied. Script reports Python tests failed, exit 1.
 2. `pnpm --dir frontend exec playwright test tests/responsive.spec.ts` — exit 1; Playwright command not found (pnpm suggested `pnpm exec playwright`). Also EPERM removing `frontend/test-results` and opening `.last-run.json`.
 3. `.venv\Scripts\python.exe -m pytest -q tests/test_scaled_evaluation.py` — exit 0; 8 passed. PytestCacheWarning: access denied creating `.pytest_cache/v/cache/nodeids`.
 

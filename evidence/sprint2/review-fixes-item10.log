@@ -8,7 +8,7 @@ All checks passed!
 
 == Frontend build ==
 
-> sentinelmem-research-console@0.0.0 build D:\Projects\SentinelMem\frontend
+> sentinelmem-research-console@0.0.0 build <LOCAL_PROJECTS>\SentinelMem\frontend
 > tsc -b && vite build
 
 vite v8.3.4 building client environment for production...

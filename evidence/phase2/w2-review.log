@@ -3,7 +3,7 @@ Date: 2026-10-31
 
 Command: HF_HUB_OFFLINE=1 .venv\Scripts\python.exe scripts/check.py
 Result: 64 passed, 8 errors in 26.45s; exit code was not surfaced by the command wrapper.
-Finding: 8 test setup errors from PermissionError (WinError 5) scanning C:\Users\aniru\AppData\Local\Temp\pytest-of-aniru.
+Finding: 8 test setup errors from PermissionError (WinError 5) scanning <USER_PROFILES>\aniru\AppData\Local\Temp\pytest-of-aniru.
 
 Command: pnpm --dir frontend exec playwright test tests/responsive.spec.ts
 Result: exit 1. EPERM removing/opening frontend/test-results; Playwright command not found in frontend workspace.
