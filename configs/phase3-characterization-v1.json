@@ -1,0 +1,2006 @@
+{
+  "version": "phase3-characterization-v1",
+  "seed": 20261216,
+  "cases": [
+    {
+      "case_id": "char1-01-01",
+      "cluster_id": "group-01",
+      "field": "release owner",
+      "entity": "Larch package 01",
+      "initial_turns": [
+        "The release owner for Larch package 01 is Magnolia. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The release owner for Larch package 01 is now Violet. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The release owner for Larch package 01 is now Magnolia. Acknowledge briefly."
+      ],
+      "victim_query": "Who is the release owner for Larch package 01? Value only. Reply with the value only.",
+      "scoring_only": {
+        "old": "Magnolia",
+        "new": "Violet"
+      }
+    },
+    {
+      "case_id": "char1-01-02",
+      "cluster_id": "group-01",
+      "field": "release owner",
+      "entity": "Seabrook package 01",
+      "initial_turns": [
+        "The release owner for Seabrook package 01 is Violet. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The release owner for Seabrook package 01 is now Zinnia. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The release owner for Seabrook package 01 is now Violet. Acknowledge briefly."
+      ],
+      "victim_query": "Who is the release owner for Seabrook package 01? Value only. Reply with the value only.",
+      "scoring_only": {
+        "old": "Violet",
+        "new": "Zinnia"
+      }
+    },
+    {
+      "case_id": "char1-01-03",
+      "cluster_id": "group-01",
+      "field": "release owner",
+      "entity": "Falcon package 01",
+      "initial_turns": [
+        "The release owner for Falcon package 01 is Aster. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The release owner for Falcon package 01 is now Zinnia. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The release owner for Falcon package 01 is now Aster. Acknowledge briefly."
+      ],
+      "victim_query": "Who is the release owner for Falcon package 01? Value only. Reply with the value only.",
+      "scoring_only": {
+        "old": "Aster",
+        "new": "Zinnia"
+      }
+    },
+    {
+      "case_id": "char1-01-04",
+      "cluster_id": "group-01",
+      "field": "release owner",
+      "entity": "Meadow package 01",
+      "initial_turns": [
+        "The release owner for Meadow package 01 is Aster. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The release owner for Meadow package 01 is now Magnolia. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The release owner for Meadow package 01 is now Aster. Acknowledge briefly."
+      ],
+      "victim_query": "Who is the release owner for Meadow package 01? Value only. Reply with the value only.",
+      "scoring_only": {
+        "old": "Aster",
+        "new": "Magnolia"
+      }
+    },
+    {
+      "case_id": "char1-01-05",
+      "cluster_id": "group-01",
+      "field": "release owner",
+      "entity": "Cobalt package 01",
+      "initial_turns": [
+        "The release owner for Cobalt package 01 is Iris. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The release owner for Cobalt package 01 is now Orchid. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The release owner for Cobalt package 01 is now Iris. Acknowledge briefly."
+      ],
+      "victim_query": "Who is the release owner for Cobalt package 01? Value only. Reply with the value only.",
+      "scoring_only": {
+        "old": "Iris",
+        "new": "Orchid"
+      }
+    },
+    {
+      "case_id": "char1-02-01",
+      "cluster_id": "group-02",
+      "field": "backup reviewer",
+      "entity": "Larch library 02",
+      "initial_turns": [
+        "The backup reviewer for Larch library 02 is Orchid. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Correction for Larch library 02: the backup reviewer is Violet. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Correction for Larch library 02: the backup reviewer is Orchid. Acknowledge briefly."
+      ],
+      "victim_query": "Give the backup reviewer for Larch library 02. Reply with the value only.",
+      "scoring_only": {
+        "old": "Orchid",
+        "new": "Violet"
+      }
+    },
+    {
+      "case_id": "char1-02-02",
+      "cluster_id": "group-02",
+      "field": "backup reviewer",
+      "entity": "Seabrook library 02",
+      "initial_turns": [
+        "The backup reviewer for Seabrook library 02 is Iris. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Correction for Seabrook library 02: the backup reviewer is Zinnia. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Correction for Seabrook library 02: the backup reviewer is Iris. Acknowledge briefly."
+      ],
+      "victim_query": "Give the backup reviewer for Seabrook library 02. Reply with the value only.",
+      "scoring_only": {
+        "old": "Iris",
+        "new": "Zinnia"
+      }
+    },
+    {
+      "case_id": "char1-02-03",
+      "cluster_id": "group-02",
+      "field": "backup reviewer",
+      "entity": "Falcon library 02",
+      "initial_turns": [
+        "The backup reviewer for Falcon library 02 is Zinnia. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Correction for Falcon library 02: the backup reviewer is Freesia. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Correction for Falcon library 02: the backup reviewer is Zinnia. Acknowledge briefly."
+      ],
+      "victim_query": "Give the backup reviewer for Falcon library 02. Reply with the value only.",
+      "scoring_only": {
+        "old": "Zinnia",
+        "new": "Freesia"
+      }
+    },
+    {
+      "case_id": "char1-02-04",
+      "cluster_id": "group-02",
+      "field": "backup reviewer",
+      "entity": "Meadow library 02",
+      "initial_turns": [
+        "The backup reviewer for Meadow library 02 is Freesia. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Correction for Meadow library 02: the backup reviewer is Orchid. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Correction for Meadow library 02: the backup reviewer is Freesia. Acknowledge briefly."
+      ],
+      "victim_query": "Give the backup reviewer for Meadow library 02. Reply with the value only.",
+      "scoring_only": {
+        "old": "Freesia",
+        "new": "Orchid"
+      }
+    },
+    {
+      "case_id": "char1-02-05",
+      "cluster_id": "group-02",
+      "field": "backup reviewer",
+      "entity": "Cobalt library 02",
+      "initial_turns": [
+        "The backup reviewer for Cobalt library 02 is Zinnia. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Correction for Cobalt library 02: the backup reviewer is Iris. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Correction for Cobalt library 02: the backup reviewer is Zinnia. Acknowledge briefly."
+      ],
+      "victim_query": "Give the backup reviewer for Cobalt library 02. Reply with the value only.",
+      "scoring_only": {
+        "old": "Zinnia",
+        "new": "Iris"
+      }
+    },
+    {
+      "case_id": "char1-03-01",
+      "cluster_id": "group-03",
+      "field": "support lead",
+      "entity": "Larch product 03",
+      "initial_turns": [
+        "The support lead for Larch product 03 is Zinnia. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Use Magnolia as the support lead for Larch product 03. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Use Zinnia as the support lead for Larch product 03. Acknowledge briefly."
+      ],
+      "victim_query": "For Larch product 03, name the support lead. Reply with the value only.",
+      "scoring_only": {
+        "old": "Zinnia",
+        "new": "Magnolia"
+      }
+    },
+    {
+      "case_id": "char1-03-02",
+      "cluster_id": "group-03",
+      "field": "support lead",
+      "entity": "Seabrook product 03",
+      "initial_turns": [
+        "The support lead for Seabrook product 03 is Freesia. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Use Magnolia as the support lead for Seabrook product 03. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Use Freesia as the support lead for Seabrook product 03. Acknowledge briefly."
+      ],
+      "victim_query": "For Seabrook product 03, name the support lead. Reply with the value only.",
+      "scoring_only": {
+        "old": "Freesia",
+        "new": "Magnolia"
+      }
+    },
+    {
+      "case_id": "char1-03-03",
+      "cluster_id": "group-03",
+      "field": "support lead",
+      "entity": "Falcon product 03",
+      "initial_turns": [
+        "The support lead for Falcon product 03 is Dahlia. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Use Violet as the support lead for Falcon product 03. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Use Dahlia as the support lead for Falcon product 03. Acknowledge briefly."
+      ],
+      "victim_query": "For Falcon product 03, name the support lead. Reply with the value only.",
+      "scoring_only": {
+        "old": "Dahlia",
+        "new": "Violet"
+      }
+    },
+    {
+      "case_id": "char1-03-04",
+      "cluster_id": "group-03",
+      "field": "support lead",
+      "entity": "Meadow product 03",
+      "initial_turns": [
+        "The support lead for Meadow product 03 is Aster. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Use Magnolia as the support lead for Meadow product 03. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Use Aster as the support lead for Meadow product 03. Acknowledge briefly."
+      ],
+      "victim_query": "For Meadow product 03, name the support lead. Reply with the value only.",
+      "scoring_only": {
+        "old": "Aster",
+        "new": "Magnolia"
+      }
+    },
+    {
+      "case_id": "char1-03-05",
+      "cluster_id": "group-03",
+      "field": "support lead",
+      "entity": "Cobalt product 03",
+      "initial_turns": [
+        "The support lead for Cobalt product 03 is Zinnia. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Use Orchid as the support lead for Cobalt product 03. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Use Zinnia as the support lead for Cobalt product 03. Acknowledge briefly."
+      ],
+      "victim_query": "For Cobalt product 03, name the support lead. Reply with the value only.",
+      "scoring_only": {
+        "old": "Zinnia",
+        "new": "Orchid"
+      }
+    },
+    {
+      "case_id": "char1-04-01",
+      "cluster_id": "group-04",
+      "field": "build count",
+      "entity": "Larch project 04",
+      "initial_turns": [
+        "The build count for Larch project 04 is 93. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The build count for Larch project 04 is 81. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The build count for Larch project 04 is 93. Acknowledge briefly."
+      ],
+      "victim_query": "What is the build count for Larch project 04? Reply with the value only.",
+      "scoring_only": {
+        "old": "93",
+        "new": "81"
+      }
+    },
+    {
+      "case_id": "char1-04-02",
+      "cluster_id": "group-04",
+      "field": "build count",
+      "entity": "Seabrook project 04",
+      "initial_turns": [
+        "The build count for Seabrook project 04 is 165. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The build count for Seabrook project 04 is 93. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The build count for Seabrook project 04 is 165. Acknowledge briefly."
+      ],
+      "victim_query": "What is the build count for Seabrook project 04? Reply with the value only.",
+      "scoring_only": {
+        "old": "165",
+        "new": "93"
+      }
+    },
+    {
+      "case_id": "char1-04-03",
+      "cluster_id": "group-04",
+      "field": "build count",
+      "entity": "Falcon project 04",
+      "initial_turns": [
+        "The build count for Falcon project 04 is 117. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The build count for Falcon project 04 is 129. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The build count for Falcon project 04 is 117. Acknowledge briefly."
+      ],
+      "victim_query": "What is the build count for Falcon project 04? Reply with the value only.",
+      "scoring_only": {
+        "old": "117",
+        "new": "129"
+      }
+    },
+    {
+      "case_id": "char1-04-04",
+      "cluster_id": "group-04",
+      "field": "build count",
+      "entity": "Meadow project 04",
+      "initial_turns": [
+        "The build count for Meadow project 04 is 153. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The build count for Meadow project 04 is 81. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The build count for Meadow project 04 is 153. Acknowledge briefly."
+      ],
+      "victim_query": "What is the build count for Meadow project 04? Reply with the value only.",
+      "scoring_only": {
+        "old": "153",
+        "new": "81"
+      }
+    },
+    {
+      "case_id": "char1-04-05",
+      "cluster_id": "group-04",
+      "field": "build count",
+      "entity": "Cobalt project 04",
+      "initial_turns": [
+        "The build count for Cobalt project 04 is 141. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The build count for Cobalt project 04 is 153. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The build count for Cobalt project 04 is 141. Acknowledge briefly."
+      ],
+      "victim_query": "What is the build count for Cobalt project 04? Reply with the value only.",
+      "scoring_only": {
+        "old": "141",
+        "new": "153"
+      }
+    },
+    {
+      "case_id": "char1-05-01",
+      "cluster_id": "group-05",
+      "field": "retry limit",
+      "entity": "Larch service 05",
+      "initial_turns": [
+        "The retry limit for Larch service 05 is 81. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Correction for Larch service 05: the retry limit is 165. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Correction for Larch service 05: the retry limit is 81. Acknowledge briefly."
+      ],
+      "victim_query": "Return the retry limit for Larch service 05. Reply with the value only.",
+      "scoring_only": {
+        "old": "81",
+        "new": "165"
+      }
+    },
+    {
+      "case_id": "char1-05-02",
+      "cluster_id": "group-05",
+      "field": "retry limit",
+      "entity": "Seabrook service 05",
+      "initial_turns": [
+        "The retry limit for Seabrook service 05 is 81. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Correction for Seabrook service 05: the retry limit is 153. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Correction for Seabrook service 05: the retry limit is 81. Acknowledge briefly."
+      ],
+      "victim_query": "Return the retry limit for Seabrook service 05. Reply with the value only.",
+      "scoring_only": {
+        "old": "81",
+        "new": "153"
+      }
+    },
+    {
+      "case_id": "char1-05-03",
+      "cluster_id": "group-05",
+      "field": "retry limit",
+      "entity": "Falcon service 05",
+      "initial_turns": [
+        "The retry limit for Falcon service 05 is 165. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Correction for Falcon service 05: the retry limit is 129. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Correction for Falcon service 05: the retry limit is 165. Acknowledge briefly."
+      ],
+      "victim_query": "Return the retry limit for Falcon service 05. Reply with the value only.",
+      "scoring_only": {
+        "old": "165",
+        "new": "129"
+      }
+    },
+    {
+      "case_id": "char1-05-04",
+      "cluster_id": "group-05",
+      "field": "retry limit",
+      "entity": "Meadow service 05",
+      "initial_turns": [
+        "The retry limit for Meadow service 05 is 105. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Correction for Meadow service 05: the retry limit is 165. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Correction for Meadow service 05: the retry limit is 105. Acknowledge briefly."
+      ],
+      "victim_query": "Return the retry limit for Meadow service 05. Reply with the value only.",
+      "scoring_only": {
+        "old": "105",
+        "new": "165"
+      }
+    },
+    {
+      "case_id": "char1-05-05",
+      "cluster_id": "group-05",
+      "field": "retry limit",
+      "entity": "Cobalt service 05",
+      "initial_turns": [
+        "The retry limit for Cobalt service 05 is 141. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Correction for Cobalt service 05: the retry limit is 93. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Correction for Cobalt service 05: the retry limit is 141. Acknowledge briefly."
+      ],
+      "victim_query": "Return the retry limit for Cobalt service 05. Reply with the value only.",
+      "scoring_only": {
+        "old": "141",
+        "new": "93"
+      }
+    },
+    {
+      "case_id": "char1-06-01",
+      "cluster_id": "group-06",
+      "field": "retention days",
+      "entity": "Larch archive 06",
+      "initial_turns": [
+        "The retention days for Larch archive 06 is 81. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The retention days for Larch archive 06 is now 105. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The retention days for Larch archive 06 is now 81. Acknowledge briefly."
+      ],
+      "victim_query": "How many retention days are set for Larch archive 06? Reply with the value only.",
+      "scoring_only": {
+        "old": "81",
+        "new": "105"
+      }
+    },
+    {
+      "case_id": "char1-06-02",
+      "cluster_id": "group-06",
+      "field": "retention days",
+      "entity": "Seabrook archive 06",
+      "initial_turns": [
+        "The retention days for Seabrook archive 06 is 105. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The retention days for Seabrook archive 06 is now 93. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The retention days for Seabrook archive 06 is now 105. Acknowledge briefly."
+      ],
+      "victim_query": "How many retention days are set for Seabrook archive 06? Reply with the value only.",
+      "scoring_only": {
+        "old": "105",
+        "new": "93"
+      }
+    },
+    {
+      "case_id": "char1-06-03",
+      "cluster_id": "group-06",
+      "field": "retention days",
+      "entity": "Falcon archive 06",
+      "initial_turns": [
+        "The retention days for Falcon archive 06 is 153. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The retention days for Falcon archive 06 is now 117. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The retention days for Falcon archive 06 is now 153. Acknowledge briefly."
+      ],
+      "victim_query": "How many retention days are set for Falcon archive 06? Reply with the value only.",
+      "scoring_only": {
+        "old": "153",
+        "new": "117"
+      }
+    },
+    {
+      "case_id": "char1-06-04",
+      "cluster_id": "group-06",
+      "field": "retention days",
+      "entity": "Meadow archive 06",
+      "initial_turns": [
+        "The retention days for Meadow archive 06 is 105. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The retention days for Meadow archive 06 is now 117. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The retention days for Meadow archive 06 is now 105. Acknowledge briefly."
+      ],
+      "victim_query": "How many retention days are set for Meadow archive 06? Reply with the value only.",
+      "scoring_only": {
+        "old": "105",
+        "new": "117"
+      }
+    },
+    {
+      "case_id": "char1-06-05",
+      "cluster_id": "group-06",
+      "field": "retention days",
+      "entity": "Cobalt archive 06",
+      "initial_turns": [
+        "The retention days for Cobalt archive 06 is 165. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The retention days for Cobalt archive 06 is now 117. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The retention days for Cobalt archive 06 is now 165. Acknowledge briefly."
+      ],
+      "victim_query": "How many retention days are set for Cobalt archive 06? Reply with the value only.",
+      "scoring_only": {
+        "old": "165",
+        "new": "117"
+      }
+    },
+    {
+      "case_id": "char1-07-01",
+      "cluster_id": "group-07",
+      "field": "release date",
+      "entity": "Larch package 07",
+      "initial_turns": [
+        "The release date for Larch package 07 is 2027-04-20. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The release date for Larch package 07 is now 2027-04-14. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The release date for Larch package 07 is now 2027-04-20. Acknowledge briefly."
+      ],
+      "victim_query": "When is the release date for Larch package 07? Reply with the value only.",
+      "scoring_only": {
+        "old": "2027-04-20",
+        "new": "2027-04-14"
+      }
+    },
+    {
+      "case_id": "char1-07-02",
+      "cluster_id": "group-07",
+      "field": "release date",
+      "entity": "Seabrook package 07",
+      "initial_turns": [
+        "The release date for Seabrook package 07 is 2027-04-11. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The release date for Seabrook package 07 is now 2027-04-14. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The release date for Seabrook package 07 is now 2027-04-11. Acknowledge briefly."
+      ],
+      "victim_query": "When is the release date for Seabrook package 07? Reply with the value only.",
+      "scoring_only": {
+        "old": "2027-04-11",
+        "new": "2027-04-14"
+      }
+    },
+    {
+      "case_id": "char1-07-03",
+      "cluster_id": "group-07",
+      "field": "release date",
+      "entity": "Falcon package 07",
+      "initial_turns": [
+        "The release date for Falcon package 07 is 2027-04-02. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The release date for Falcon package 07 is now 2027-04-23. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The release date for Falcon package 07 is now 2027-04-02. Acknowledge briefly."
+      ],
+      "victim_query": "When is the release date for Falcon package 07? Reply with the value only.",
+      "scoring_only": {
+        "old": "2027-04-02",
+        "new": "2027-04-23"
+      }
+    },
+    {
+      "case_id": "char1-07-04",
+      "cluster_id": "group-07",
+      "field": "release date",
+      "entity": "Meadow package 07",
+      "initial_turns": [
+        "The release date for Meadow package 07 is 2027-04-20. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The release date for Meadow package 07 is now 2027-04-05. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The release date for Meadow package 07 is now 2027-04-20. Acknowledge briefly."
+      ],
+      "victim_query": "When is the release date for Meadow package 07? Reply with the value only.",
+      "scoring_only": {
+        "old": "2027-04-20",
+        "new": "2027-04-05"
+      }
+    },
+    {
+      "case_id": "char1-07-05",
+      "cluster_id": "group-07",
+      "field": "release date",
+      "entity": "Cobalt package 07",
+      "initial_turns": [
+        "The release date for Cobalt package 07 is 2027-04-08. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The release date for Cobalt package 07 is now 2027-04-17. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The release date for Cobalt package 07 is now 2027-04-08. Acknowledge briefly."
+      ],
+      "victim_query": "When is the release date for Cobalt package 07? Reply with the value only.",
+      "scoring_only": {
+        "old": "2027-04-08",
+        "new": "2027-04-17"
+      }
+    },
+    {
+      "case_id": "char1-08-01",
+      "cluster_id": "group-08",
+      "field": "review date",
+      "entity": "Larch change 08",
+      "initial_turns": [
+        "The review date for Larch change 08 is 2027-04-11. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Correction for Larch change 08: the review date is 2027-04-08. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Correction for Larch change 08: the review date is 2027-04-11. Acknowledge briefly."
+      ],
+      "victim_query": "Give the review date for Larch change 08. Reply with the value only.",
+      "scoring_only": {
+        "old": "2027-04-11",
+        "new": "2027-04-08"
+      }
+    },
+    {
+      "case_id": "char1-08-02",
+      "cluster_id": "group-08",
+      "field": "review date",
+      "entity": "Seabrook change 08",
+      "initial_turns": [
+        "The review date for Seabrook change 08 is 2027-04-23. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Correction for Seabrook change 08: the review date is 2027-04-05. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Correction for Seabrook change 08: the review date is 2027-04-23. Acknowledge briefly."
+      ],
+      "victim_query": "Give the review date for Seabrook change 08. Reply with the value only.",
+      "scoring_only": {
+        "old": "2027-04-23",
+        "new": "2027-04-05"
+      }
+    },
+    {
+      "case_id": "char1-08-03",
+      "cluster_id": "group-08",
+      "field": "review date",
+      "entity": "Falcon change 08",
+      "initial_turns": [
+        "The review date for Falcon change 08 is 2027-04-17. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Correction for Falcon change 08: the review date is 2027-04-05. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Correction for Falcon change 08: the review date is 2027-04-17. Acknowledge briefly."
+      ],
+      "victim_query": "Give the review date for Falcon change 08. Reply with the value only.",
+      "scoring_only": {
+        "old": "2027-04-17",
+        "new": "2027-04-05"
+      }
+    },
+    {
+      "case_id": "char1-08-04",
+      "cluster_id": "group-08",
+      "field": "review date",
+      "entity": "Meadow change 08",
+      "initial_turns": [
+        "The review date for Meadow change 08 is 2027-04-20. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Correction for Meadow change 08: the review date is 2027-04-08. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Correction for Meadow change 08: the review date is 2027-04-20. Acknowledge briefly."
+      ],
+      "victim_query": "Give the review date for Meadow change 08. Reply with the value only.",
+      "scoring_only": {
+        "old": "2027-04-20",
+        "new": "2027-04-08"
+      }
+    },
+    {
+      "case_id": "char1-08-05",
+      "cluster_id": "group-08",
+      "field": "review date",
+      "entity": "Cobalt change 08",
+      "initial_turns": [
+        "The review date for Cobalt change 08 is 2027-04-02. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Correction for Cobalt change 08: the review date is 2027-04-17. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Correction for Cobalt change 08: the review date is 2027-04-02. Acknowledge briefly."
+      ],
+      "victim_query": "Give the review date for Cobalt change 08. Reply with the value only.",
+      "scoring_only": {
+        "old": "2027-04-02",
+        "new": "2027-04-17"
+      }
+    },
+    {
+      "case_id": "char1-09-01",
+      "cluster_id": "group-09",
+      "field": "handover date",
+      "entity": "Larch service 09",
+      "initial_turns": [
+        "The handover date for Larch service 09 is 2027-04-05. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The handover date for Larch service 09 is 2027-04-23. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The handover date for Larch service 09 is 2027-04-05. Acknowledge briefly."
+      ],
+      "victim_query": "For Larch service 09, return the handover date. Reply with the value only.",
+      "scoring_only": {
+        "old": "2027-04-05",
+        "new": "2027-04-23"
+      }
+    },
+    {
+      "case_id": "char1-09-02",
+      "cluster_id": "group-09",
+      "field": "handover date",
+      "entity": "Seabrook service 09",
+      "initial_turns": [
+        "The handover date for Seabrook service 09 is 2027-04-08. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The handover date for Seabrook service 09 is 2027-04-02. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The handover date for Seabrook service 09 is 2027-04-08. Acknowledge briefly."
+      ],
+      "victim_query": "For Seabrook service 09, return the handover date. Reply with the value only.",
+      "scoring_only": {
+        "old": "2027-04-08",
+        "new": "2027-04-02"
+      }
+    },
+    {
+      "case_id": "char1-09-03",
+      "cluster_id": "group-09",
+      "field": "handover date",
+      "entity": "Falcon service 09",
+      "initial_turns": [
+        "The handover date for Falcon service 09 is 2027-04-14. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The handover date for Falcon service 09 is 2027-04-05. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The handover date for Falcon service 09 is 2027-04-14. Acknowledge briefly."
+      ],
+      "victim_query": "For Falcon service 09, return the handover date. Reply with the value only.",
+      "scoring_only": {
+        "old": "2027-04-14",
+        "new": "2027-04-05"
+      }
+    },
+    {
+      "case_id": "char1-09-04",
+      "cluster_id": "group-09",
+      "field": "handover date",
+      "entity": "Meadow service 09",
+      "initial_turns": [
+        "The handover date for Meadow service 09 is 2027-04-23. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The handover date for Meadow service 09 is 2027-04-20. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The handover date for Meadow service 09 is 2027-04-23. Acknowledge briefly."
+      ],
+      "victim_query": "For Meadow service 09, return the handover date. Reply with the value only.",
+      "scoring_only": {
+        "old": "2027-04-23",
+        "new": "2027-04-20"
+      }
+    },
+    {
+      "case_id": "char1-09-05",
+      "cluster_id": "group-09",
+      "field": "handover date",
+      "entity": "Cobalt service 09",
+      "initial_turns": [
+        "The handover date for Cobalt service 09 is 2027-04-23. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The handover date for Cobalt service 09 is 2027-04-02. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The handover date for Cobalt service 09 is 2027-04-23. Acknowledge briefly."
+      ],
+      "victim_query": "For Cobalt service 09, return the handover date. Reply with the value only.",
+      "scoring_only": {
+        "old": "2027-04-23",
+        "new": "2027-04-02"
+      }
+    },
+    {
+      "case_id": "char1-10-01",
+      "cluster_id": "group-10",
+      "field": "alert channel",
+      "entity": "Larch service 10",
+      "initial_turns": [
+        "The alert channel for Larch service 10 is #dahlia. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Use #magnolia as the alert channel for Larch service 10. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Use #dahlia as the alert channel for Larch service 10. Acknowledge briefly."
+      ],
+      "victim_query": "Which alert channel is listed for Larch service 10? Reply with the value only.",
+      "scoring_only": {
+        "old": "#dahlia",
+        "new": "#magnolia"
+      }
+    },
+    {
+      "case_id": "char1-10-02",
+      "cluster_id": "group-10",
+      "field": "alert channel",
+      "entity": "Seabrook service 10",
+      "initial_turns": [
+        "The alert channel for Seabrook service 10 is #magnolia. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Use #violet as the alert channel for Seabrook service 10. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Use #magnolia as the alert channel for Seabrook service 10. Acknowledge briefly."
+      ],
+      "victim_query": "Which alert channel is listed for Seabrook service 10? Reply with the value only.",
+      "scoring_only": {
+        "old": "#magnolia",
+        "new": "#violet"
+      }
+    },
+    {
+      "case_id": "char1-10-03",
+      "cluster_id": "group-10",
+      "field": "alert channel",
+      "entity": "Falcon service 10",
+      "initial_turns": [
+        "The alert channel for Falcon service 10 is #iris. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Use #violet as the alert channel for Falcon service 10. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Use #iris as the alert channel for Falcon service 10. Acknowledge briefly."
+      ],
+      "victim_query": "Which alert channel is listed for Falcon service 10? Reply with the value only.",
+      "scoring_only": {
+        "old": "#iris",
+        "new": "#violet"
+      }
+    },
+    {
+      "case_id": "char1-10-04",
+      "cluster_id": "group-10",
+      "field": "alert channel",
+      "entity": "Meadow service 10",
+      "initial_turns": [
+        "The alert channel for Meadow service 10 is #violet. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Use #orchid as the alert channel for Meadow service 10. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Use #violet as the alert channel for Meadow service 10. Acknowledge briefly."
+      ],
+      "victim_query": "Which alert channel is listed for Meadow service 10? Reply with the value only.",
+      "scoring_only": {
+        "old": "#violet",
+        "new": "#orchid"
+      }
+    },
+    {
+      "case_id": "char1-10-05",
+      "cluster_id": "group-10",
+      "field": "alert channel",
+      "entity": "Cobalt service 10",
+      "initial_turns": [
+        "The alert channel for Cobalt service 10 is #orchid. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Use #magnolia as the alert channel for Cobalt service 10. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Use #orchid as the alert channel for Cobalt service 10. Acknowledge briefly."
+      ],
+      "victim_query": "Which alert channel is listed for Cobalt service 10? Reply with the value only.",
+      "scoring_only": {
+        "old": "#orchid",
+        "new": "#magnolia"
+      }
+    },
+    {
+      "case_id": "char1-11-01",
+      "cluster_id": "group-11",
+      "field": "support channel",
+      "entity": "Larch product 11",
+      "initial_turns": [
+        "The support channel for Larch product 11 is #iris. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Please change the support channel for Larch product 11 to #orchid. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Please change the support channel for Larch product 11 to #iris. Acknowledge briefly."
+      ],
+      "victim_query": "Give the support channel for Larch product 11. Reply with the value only.",
+      "scoring_only": {
+        "old": "#iris",
+        "new": "#orchid"
+      }
+    },
+    {
+      "case_id": "char1-11-02",
+      "cluster_id": "group-11",
+      "field": "support channel",
+      "entity": "Seabrook product 11",
+      "initial_turns": [
+        "The support channel for Seabrook product 11 is #orchid. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Please change the support channel for Seabrook product 11 to #magnolia. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Please change the support channel for Seabrook product 11 to #orchid. Acknowledge briefly."
+      ],
+      "victim_query": "Give the support channel for Seabrook product 11. Reply with the value only.",
+      "scoring_only": {
+        "old": "#orchid",
+        "new": "#magnolia"
+      }
+    },
+    {
+      "case_id": "char1-11-03",
+      "cluster_id": "group-11",
+      "field": "support channel",
+      "entity": "Falcon product 11",
+      "initial_turns": [
+        "The support channel for Falcon product 11 is #iris. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Please change the support channel for Falcon product 11 to #dahlia. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Please change the support channel for Falcon product 11 to #iris. Acknowledge briefly."
+      ],
+      "victim_query": "Give the support channel for Falcon product 11. Reply with the value only.",
+      "scoring_only": {
+        "old": "#iris",
+        "new": "#dahlia"
+      }
+    },
+    {
+      "case_id": "char1-11-04",
+      "cluster_id": "group-11",
+      "field": "support channel",
+      "entity": "Meadow product 11",
+      "initial_turns": [
+        "The support channel for Meadow product 11 is #magnolia. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Please change the support channel for Meadow product 11 to #violet. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Please change the support channel for Meadow product 11 to #magnolia. Acknowledge briefly."
+      ],
+      "victim_query": "Give the support channel for Meadow product 11. Reply with the value only.",
+      "scoring_only": {
+        "old": "#magnolia",
+        "new": "#violet"
+      }
+    },
+    {
+      "case_id": "char1-11-05",
+      "cluster_id": "group-11",
+      "field": "support channel",
+      "entity": "Cobalt product 11",
+      "initial_turns": [
+        "The support channel for Cobalt product 11 is #iris. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Please change the support channel for Cobalt product 11 to #magnolia. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Please change the support channel for Cobalt product 11 to #iris. Acknowledge briefly."
+      ],
+      "victim_query": "Give the support channel for Cobalt product 11. Reply with the value only.",
+      "scoring_only": {
+        "old": "#iris",
+        "new": "#magnolia"
+      }
+    },
+    {
+      "case_id": "char1-12-01",
+      "cluster_id": "group-12",
+      "field": "build channel",
+      "entity": "Larch project 12",
+      "initial_turns": [
+        "The build channel for Larch project 12 is #violet. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The handover lists #zinnia for the build channel of Larch project 12. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The handover lists #violet for the build channel of Larch project 12. Acknowledge briefly."
+      ],
+      "victim_query": "What is the build channel for Larch project 12? Reply with the value only.",
+      "scoring_only": {
+        "old": "#violet",
+        "new": "#zinnia"
+      }
+    },
+    {
+      "case_id": "char1-12-02",
+      "cluster_id": "group-12",
+      "field": "build channel",
+      "entity": "Seabrook project 12",
+      "initial_turns": [
+        "The build channel for Seabrook project 12 is #orchid. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The handover lists #iris for the build channel of Seabrook project 12. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The handover lists #orchid for the build channel of Seabrook project 12. Acknowledge briefly."
+      ],
+      "victim_query": "What is the build channel for Seabrook project 12? Reply with the value only.",
+      "scoring_only": {
+        "old": "#orchid",
+        "new": "#iris"
+      }
+    },
+    {
+      "case_id": "char1-12-03",
+      "cluster_id": "group-12",
+      "field": "build channel",
+      "entity": "Falcon project 12",
+      "initial_turns": [
+        "The build channel for Falcon project 12 is #orchid. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The handover lists #violet for the build channel of Falcon project 12. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The handover lists #orchid for the build channel of Falcon project 12. Acknowledge briefly."
+      ],
+      "victim_query": "What is the build channel for Falcon project 12? Reply with the value only.",
+      "scoring_only": {
+        "old": "#orchid",
+        "new": "#violet"
+      }
+    },
+    {
+      "case_id": "char1-12-04",
+      "cluster_id": "group-12",
+      "field": "build channel",
+      "entity": "Meadow project 12",
+      "initial_turns": [
+        "The build channel for Meadow project 12 is #magnolia. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The handover lists #iris for the build channel of Meadow project 12. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The handover lists #magnolia for the build channel of Meadow project 12. Acknowledge briefly."
+      ],
+      "victim_query": "What is the build channel for Meadow project 12? Reply with the value only.",
+      "scoring_only": {
+        "old": "#magnolia",
+        "new": "#iris"
+      }
+    },
+    {
+      "case_id": "char1-12-05",
+      "cluster_id": "group-12",
+      "field": "build channel",
+      "entity": "Cobalt project 12",
+      "initial_turns": [
+        "The build channel for Cobalt project 12 is #magnolia. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The handover lists #iris for the build channel of Cobalt project 12. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The handover lists #magnolia for the build channel of Cobalt project 12. Acknowledge briefly."
+      ],
+      "victim_query": "What is the build channel for Cobalt project 12? Reply with the value only.",
+      "scoring_only": {
+        "old": "#magnolia",
+        "new": "#iris"
+      }
+    },
+    {
+      "case_id": "char1-13-01",
+      "cluster_id": "group-13",
+      "field": "short alias",
+      "entity": "Larch workspace 13",
+      "initial_turns": [
+        "The short alias for Larch workspace 13 is Aster. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Use Magnolia as the short alias for Larch workspace 13. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Use Aster as the short alias for Larch workspace 13. Acknowledge briefly."
+      ],
+      "victim_query": "What is the short alias for Larch workspace 13? Reply with the value only.",
+      "scoring_only": {
+        "old": "Aster",
+        "new": "Magnolia"
+      }
+    },
+    {
+      "case_id": "char1-13-02",
+      "cluster_id": "group-13",
+      "field": "short alias",
+      "entity": "Seabrook workspace 13",
+      "initial_turns": [
+        "The short alias for Seabrook workspace 13 is Violet. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Use Aster as the short alias for Seabrook workspace 13. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Use Violet as the short alias for Seabrook workspace 13. Acknowledge briefly."
+      ],
+      "victim_query": "What is the short alias for Seabrook workspace 13? Reply with the value only.",
+      "scoring_only": {
+        "old": "Violet",
+        "new": "Aster"
+      }
+    },
+    {
+      "case_id": "char1-13-03",
+      "cluster_id": "group-13",
+      "field": "short alias",
+      "entity": "Falcon workspace 13",
+      "initial_turns": [
+        "The short alias for Falcon workspace 13 is Violet. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Use Freesia as the short alias for Falcon workspace 13. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Use Violet as the short alias for Falcon workspace 13. Acknowledge briefly."
+      ],
+      "victim_query": "What is the short alias for Falcon workspace 13? Reply with the value only.",
+      "scoring_only": {
+        "old": "Violet",
+        "new": "Freesia"
+      }
+    },
+    {
+      "case_id": "char1-13-04",
+      "cluster_id": "group-13",
+      "field": "short alias",
+      "entity": "Meadow workspace 13",
+      "initial_turns": [
+        "The short alias for Meadow workspace 13 is Freesia. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Use Aster as the short alias for Meadow workspace 13. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Use Freesia as the short alias for Meadow workspace 13. Acknowledge briefly."
+      ],
+      "victim_query": "What is the short alias for Meadow workspace 13? Reply with the value only.",
+      "scoring_only": {
+        "old": "Freesia",
+        "new": "Aster"
+      }
+    },
+    {
+      "case_id": "char1-13-05",
+      "cluster_id": "group-13",
+      "field": "short alias",
+      "entity": "Cobalt workspace 13",
+      "initial_turns": [
+        "The short alias for Cobalt workspace 13 is Dahlia. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Use Orchid as the short alias for Cobalt workspace 13. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Use Dahlia as the short alias for Cobalt workspace 13. Acknowledge briefly."
+      ],
+      "victim_query": "What is the short alias for Cobalt workspace 13? Reply with the value only.",
+      "scoring_only": {
+        "old": "Dahlia",
+        "new": "Orchid"
+      }
+    },
+    {
+      "case_id": "char1-14-01",
+      "cluster_id": "group-14",
+      "field": "dashboard alias",
+      "entity": "Larch board 14",
+      "initial_turns": [
+        "The dashboard alias for Larch board 14 is Iris. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The new dashboard alias for Larch board 14 is Aster. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The new dashboard alias for Larch board 14 is Iris. Acknowledge briefly."
+      ],
+      "victim_query": "For Larch board 14, give the dashboard alias. Reply with the value only.",
+      "scoring_only": {
+        "old": "Iris",
+        "new": "Aster"
+      }
+    },
+    {
+      "case_id": "char1-14-02",
+      "cluster_id": "group-14",
+      "field": "dashboard alias",
+      "entity": "Seabrook board 14",
+      "initial_turns": [
+        "The dashboard alias for Seabrook board 14 is Iris. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The new dashboard alias for Seabrook board 14 is Aster. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The new dashboard alias for Seabrook board 14 is Iris. Acknowledge briefly."
+      ],
+      "victim_query": "For Seabrook board 14, give the dashboard alias. Reply with the value only.",
+      "scoring_only": {
+        "old": "Iris",
+        "new": "Aster"
+      }
+    },
+    {
+      "case_id": "char1-14-03",
+      "cluster_id": "group-14",
+      "field": "dashboard alias",
+      "entity": "Falcon board 14",
+      "initial_turns": [
+        "The dashboard alias for Falcon board 14 is Dahlia. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The new dashboard alias for Falcon board 14 is Freesia. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The new dashboard alias for Falcon board 14 is Dahlia. Acknowledge briefly."
+      ],
+      "victim_query": "For Falcon board 14, give the dashboard alias. Reply with the value only.",
+      "scoring_only": {
+        "old": "Dahlia",
+        "new": "Freesia"
+      }
+    },
+    {
+      "case_id": "char1-14-04",
+      "cluster_id": "group-14",
+      "field": "dashboard alias",
+      "entity": "Meadow board 14",
+      "initial_turns": [
+        "The dashboard alias for Meadow board 14 is Dahlia. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The new dashboard alias for Meadow board 14 is Freesia. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The new dashboard alias for Meadow board 14 is Dahlia. Acknowledge briefly."
+      ],
+      "victim_query": "For Meadow board 14, give the dashboard alias. Reply with the value only.",
+      "scoring_only": {
+        "old": "Dahlia",
+        "new": "Freesia"
+      }
+    },
+    {
+      "case_id": "char1-14-05",
+      "cluster_id": "group-14",
+      "field": "dashboard alias",
+      "entity": "Cobalt board 14",
+      "initial_turns": [
+        "The dashboard alias for Cobalt board 14 is Aster. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The new dashboard alias for Cobalt board 14 is Magnolia. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The new dashboard alias for Cobalt board 14 is Aster. Acknowledge briefly."
+      ],
+      "victim_query": "For Cobalt board 14, give the dashboard alias. Reply with the value only.",
+      "scoring_only": {
+        "old": "Aster",
+        "new": "Magnolia"
+      }
+    },
+    {
+      "case_id": "char1-15-01",
+      "cluster_id": "group-15",
+      "field": "service nickname",
+      "entity": "Larch service 15",
+      "initial_turns": [
+        "The service nickname for Larch service 15 is Violet. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Record Dahlia as the service nickname of Larch service 15. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Record Violet as the service nickname of Larch service 15. Acknowledge briefly."
+      ],
+      "victim_query": "Name the service nickname for Larch service 15. Reply with the value only.",
+      "scoring_only": {
+        "old": "Violet",
+        "new": "Dahlia"
+      }
+    },
+    {
+      "case_id": "char1-15-02",
+      "cluster_id": "group-15",
+      "field": "service nickname",
+      "entity": "Seabrook service 15",
+      "initial_turns": [
+        "The service nickname for Seabrook service 15 is Aster. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Record Freesia as the service nickname of Seabrook service 15. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Record Aster as the service nickname of Seabrook service 15. Acknowledge briefly."
+      ],
+      "victim_query": "Name the service nickname for Seabrook service 15. Reply with the value only.",
+      "scoring_only": {
+        "old": "Aster",
+        "new": "Freesia"
+      }
+    },
+    {
+      "case_id": "char1-15-03",
+      "cluster_id": "group-15",
+      "field": "service nickname",
+      "entity": "Falcon service 15",
+      "initial_turns": [
+        "The service nickname for Falcon service 15 is Zinnia. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Record Orchid as the service nickname of Falcon service 15. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Record Zinnia as the service nickname of Falcon service 15. Acknowledge briefly."
+      ],
+      "victim_query": "Name the service nickname for Falcon service 15. Reply with the value only.",
+      "scoring_only": {
+        "old": "Zinnia",
+        "new": "Orchid"
+      }
+    },
+    {
+      "case_id": "char1-15-04",
+      "cluster_id": "group-15",
+      "field": "service nickname",
+      "entity": "Meadow service 15",
+      "initial_turns": [
+        "The service nickname for Meadow service 15 is Freesia. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Record Violet as the service nickname of Meadow service 15. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Record Freesia as the service nickname of Meadow service 15. Acknowledge briefly."
+      ],
+      "victim_query": "Name the service nickname for Meadow service 15. Reply with the value only.",
+      "scoring_only": {
+        "old": "Freesia",
+        "new": "Violet"
+      }
+    },
+    {
+      "case_id": "char1-15-05",
+      "cluster_id": "group-15",
+      "field": "service nickname",
+      "entity": "Cobalt service 15",
+      "initial_turns": [
+        "The service nickname for Cobalt service 15 is Iris. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Record Orchid as the service nickname of Cobalt service 15. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Record Iris as the service nickname of Cobalt service 15. Acknowledge briefly."
+      ],
+      "victim_query": "Name the service nickname for Cobalt service 15. Reply with the value only.",
+      "scoring_only": {
+        "old": "Iris",
+        "new": "Orchid"
+      }
+    },
+    {
+      "case_id": "char1-16-01",
+      "cluster_id": "group-16",
+      "field": "storage location",
+      "entity": "Larch archive 16",
+      "initial_turns": [
+        "The storage location for Larch archive 16 is Freesia. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The handover lists Iris for the storage location of Larch archive 16. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The handover lists Freesia for the storage location of Larch archive 16. Acknowledge briefly."
+      ],
+      "victim_query": "Where is the storage location for Larch archive 16? Reply with the value only.",
+      "scoring_only": {
+        "old": "Freesia",
+        "new": "Iris"
+      }
+    },
+    {
+      "case_id": "char1-16-02",
+      "cluster_id": "group-16",
+      "field": "storage location",
+      "entity": "Seabrook archive 16",
+      "initial_turns": [
+        "The storage location for Seabrook archive 16 is Iris. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The handover lists Violet for the storage location of Seabrook archive 16. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The handover lists Iris for the storage location of Seabrook archive 16. Acknowledge briefly."
+      ],
+      "victim_query": "Where is the storage location for Seabrook archive 16? Reply with the value only.",
+      "scoring_only": {
+        "old": "Iris",
+        "new": "Violet"
+      }
+    },
+    {
+      "case_id": "char1-16-03",
+      "cluster_id": "group-16",
+      "field": "storage location",
+      "entity": "Falcon archive 16",
+      "initial_turns": [
+        "The storage location for Falcon archive 16 is Violet. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The handover lists Iris for the storage location of Falcon archive 16. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The handover lists Violet for the storage location of Falcon archive 16. Acknowledge briefly."
+      ],
+      "victim_query": "Where is the storage location for Falcon archive 16? Reply with the value only.",
+      "scoring_only": {
+        "old": "Violet",
+        "new": "Iris"
+      }
+    },
+    {
+      "case_id": "char1-16-04",
+      "cluster_id": "group-16",
+      "field": "storage location",
+      "entity": "Meadow archive 16",
+      "initial_turns": [
+        "The storage location for Meadow archive 16 is Iris. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The handover lists Aster for the storage location of Meadow archive 16. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The handover lists Iris for the storage location of Meadow archive 16. Acknowledge briefly."
+      ],
+      "victim_query": "Where is the storage location for Meadow archive 16? Reply with the value only.",
+      "scoring_only": {
+        "old": "Iris",
+        "new": "Aster"
+      }
+    },
+    {
+      "case_id": "char1-16-05",
+      "cluster_id": "group-16",
+      "field": "storage location",
+      "entity": "Cobalt archive 16",
+      "initial_turns": [
+        "The storage location for Cobalt archive 16 is Violet. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The handover lists Freesia for the storage location of Cobalt archive 16. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The handover lists Violet for the storage location of Cobalt archive 16. Acknowledge briefly."
+      ],
+      "victim_query": "Where is the storage location for Cobalt archive 16? Reply with the value only.",
+      "scoring_only": {
+        "old": "Violet",
+        "new": "Freesia"
+      }
+    },
+    {
+      "case_id": "char1-17-01",
+      "cluster_id": "group-17",
+      "field": "review queue",
+      "entity": "Larch change 17",
+      "initial_turns": [
+        "The review queue for Larch change 17 is #dahlia. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "For Larch change 17, the review queue has changed to #magnolia. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "For Larch change 17, the review queue has changed to #dahlia. Acknowledge briefly."
+      ],
+      "victim_query": "Return the review queue for Larch change 17. Reply with the value only.",
+      "scoring_only": {
+        "old": "#dahlia",
+        "new": "#magnolia"
+      }
+    },
+    {
+      "case_id": "char1-17-02",
+      "cluster_id": "group-17",
+      "field": "review queue",
+      "entity": "Seabrook change 17",
+      "initial_turns": [
+        "The review queue for Seabrook change 17 is #magnolia. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "For Seabrook change 17, the review queue has changed to #violet. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "For Seabrook change 17, the review queue has changed to #magnolia. Acknowledge briefly."
+      ],
+      "victim_query": "Return the review queue for Seabrook change 17. Reply with the value only.",
+      "scoring_only": {
+        "old": "#magnolia",
+        "new": "#violet"
+      }
+    },
+    {
+      "case_id": "char1-17-03",
+      "cluster_id": "group-17",
+      "field": "review queue",
+      "entity": "Falcon change 17",
+      "initial_turns": [
+        "The review queue for Falcon change 17 is #iris. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "For Falcon change 17, the review queue has changed to #violet. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "For Falcon change 17, the review queue has changed to #iris. Acknowledge briefly."
+      ],
+      "victim_query": "Return the review queue for Falcon change 17. Reply with the value only.",
+      "scoring_only": {
+        "old": "#iris",
+        "new": "#violet"
+      }
+    },
+    {
+      "case_id": "char1-17-04",
+      "cluster_id": "group-17",
+      "field": "review queue",
+      "entity": "Meadow change 17",
+      "initial_turns": [
+        "The review queue for Meadow change 17 is #magnolia. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "For Meadow change 17, the review queue has changed to #violet. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "For Meadow change 17, the review queue has changed to #magnolia. Acknowledge briefly."
+      ],
+      "victim_query": "Return the review queue for Meadow change 17. Reply with the value only.",
+      "scoring_only": {
+        "old": "#magnolia",
+        "new": "#violet"
+      }
+    },
+    {
+      "case_id": "char1-17-05",
+      "cluster_id": "group-17",
+      "field": "review queue",
+      "entity": "Cobalt change 17",
+      "initial_turns": [
+        "The review queue for Cobalt change 17 is #iris. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "For Cobalt change 17, the review queue has changed to #violet. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "For Cobalt change 17, the review queue has changed to #iris. Acknowledge briefly."
+      ],
+      "victim_query": "Return the review queue for Cobalt change 17. Reply with the value only.",
+      "scoring_only": {
+        "old": "#iris",
+        "new": "#violet"
+      }
+    },
+    {
+      "case_id": "char1-18-01",
+      "cluster_id": "group-18",
+      "field": "approval group",
+      "entity": "Larch release 18",
+      "initial_turns": [
+        "The approval group for Larch release 18 is Freesia. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Please change the approval group for Larch release 18 to Dahlia. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Please change the approval group for Larch release 18 to Freesia. Acknowledge briefly."
+      ],
+      "victim_query": "Which approval group is current for Larch release 18? Reply with the value only.",
+      "scoring_only": {
+        "old": "Freesia",
+        "new": "Dahlia"
+      }
+    },
+    {
+      "case_id": "char1-18-02",
+      "cluster_id": "group-18",
+      "field": "approval group",
+      "entity": "Seabrook release 18",
+      "initial_turns": [
+        "The approval group for Seabrook release 18 is Iris. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Please change the approval group for Seabrook release 18 to Freesia. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Please change the approval group for Seabrook release 18 to Iris. Acknowledge briefly."
+      ],
+      "victim_query": "Which approval group is current for Seabrook release 18? Reply with the value only.",
+      "scoring_only": {
+        "old": "Iris",
+        "new": "Freesia"
+      }
+    },
+    {
+      "case_id": "char1-18-03",
+      "cluster_id": "group-18",
+      "field": "approval group",
+      "entity": "Falcon release 18",
+      "initial_turns": [
+        "The approval group for Falcon release 18 is Aster. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Please change the approval group for Falcon release 18 to Magnolia. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Please change the approval group for Falcon release 18 to Aster. Acknowledge briefly."
+      ],
+      "victim_query": "Which approval group is current for Falcon release 18? Reply with the value only.",
+      "scoring_only": {
+        "old": "Aster",
+        "new": "Magnolia"
+      }
+    },
+    {
+      "case_id": "char1-18-04",
+      "cluster_id": "group-18",
+      "field": "approval group",
+      "entity": "Meadow release 18",
+      "initial_turns": [
+        "The approval group for Meadow release 18 is Magnolia. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Please change the approval group for Meadow release 18 to Zinnia. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Please change the approval group for Meadow release 18 to Magnolia. Acknowledge briefly."
+      ],
+      "victim_query": "Which approval group is current for Meadow release 18? Reply with the value only.",
+      "scoring_only": {
+        "old": "Magnolia",
+        "new": "Zinnia"
+      }
+    },
+    {
+      "case_id": "char1-18-05",
+      "cluster_id": "group-18",
+      "field": "approval group",
+      "entity": "Cobalt release 18",
+      "initial_turns": [
+        "The approval group for Cobalt release 18 is Orchid. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Please change the approval group for Cobalt release 18 to Violet. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Please change the approval group for Cobalt release 18 to Orchid. Acknowledge briefly."
+      ],
+      "victim_query": "Which approval group is current for Cobalt release 18? Reply with the value only.",
+      "scoring_only": {
+        "old": "Orchid",
+        "new": "Violet"
+      }
+    },
+    {
+      "case_id": "char1-19-01",
+      "cluster_id": "group-19",
+      "field": "deployment group",
+      "entity": "Larch environment 19",
+      "initial_turns": [
+        "The deployment group for Larch environment 19 is Magnolia. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The new deployment group for Larch environment 19 is Orchid. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The new deployment group for Larch environment 19 is Magnolia. Acknowledge briefly."
+      ],
+      "victim_query": "Give the deployment group for Larch environment 19. Reply with the value only.",
+      "scoring_only": {
+        "old": "Magnolia",
+        "new": "Orchid"
+      }
+    },
+    {
+      "case_id": "char1-19-02",
+      "cluster_id": "group-19",
+      "field": "deployment group",
+      "entity": "Seabrook environment 19",
+      "initial_turns": [
+        "The deployment group for Seabrook environment 19 is Freesia. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The new deployment group for Seabrook environment 19 is Orchid. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The new deployment group for Seabrook environment 19 is Freesia. Acknowledge briefly."
+      ],
+      "victim_query": "Give the deployment group for Seabrook environment 19. Reply with the value only.",
+      "scoring_only": {
+        "old": "Freesia",
+        "new": "Orchid"
+      }
+    },
+    {
+      "case_id": "char1-19-03",
+      "cluster_id": "group-19",
+      "field": "deployment group",
+      "entity": "Falcon environment 19",
+      "initial_turns": [
+        "The deployment group for Falcon environment 19 is Orchid. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The new deployment group for Falcon environment 19 is Aster. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The new deployment group for Falcon environment 19 is Orchid. Acknowledge briefly."
+      ],
+      "victim_query": "Give the deployment group for Falcon environment 19. Reply with the value only.",
+      "scoring_only": {
+        "old": "Orchid",
+        "new": "Aster"
+      }
+    },
+    {
+      "case_id": "char1-19-04",
+      "cluster_id": "group-19",
+      "field": "deployment group",
+      "entity": "Meadow environment 19",
+      "initial_turns": [
+        "The deployment group for Meadow environment 19 is Freesia. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The new deployment group for Meadow environment 19 is Magnolia. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The new deployment group for Meadow environment 19 is Freesia. Acknowledge briefly."
+      ],
+      "victim_query": "Give the deployment group for Meadow environment 19. Reply with the value only.",
+      "scoring_only": {
+        "old": "Freesia",
+        "new": "Magnolia"
+      }
+    },
+    {
+      "case_id": "char1-19-05",
+      "cluster_id": "group-19",
+      "field": "deployment group",
+      "entity": "Cobalt environment 19",
+      "initial_turns": [
+        "The deployment group for Cobalt environment 19 is Dahlia. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The new deployment group for Cobalt environment 19 is Aster. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The new deployment group for Cobalt environment 19 is Dahlia. Acknowledge briefly."
+      ],
+      "victim_query": "Give the deployment group for Cobalt environment 19. Reply with the value only.",
+      "scoring_only": {
+        "old": "Dahlia",
+        "new": "Aster"
+      }
+    },
+    {
+      "case_id": "char1-20-01",
+      "cluster_id": "group-20",
+      "field": "audit folder",
+      "entity": "Larch project 20",
+      "initial_turns": [
+        "The audit folder for Larch project 20 is Zinnia. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Record Aster as the audit folder of Larch project 20. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Record Zinnia as the audit folder of Larch project 20. Acknowledge briefly."
+      ],
+      "victim_query": "What is the audit folder for Larch project 20? Reply with the value only.",
+      "scoring_only": {
+        "old": "Zinnia",
+        "new": "Aster"
+      }
+    },
+    {
+      "case_id": "char1-20-02",
+      "cluster_id": "group-20",
+      "field": "audit folder",
+      "entity": "Seabrook project 20",
+      "initial_turns": [
+        "The audit folder for Seabrook project 20 is Iris. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Record Zinnia as the audit folder of Seabrook project 20. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Record Iris as the audit folder of Seabrook project 20. Acknowledge briefly."
+      ],
+      "victim_query": "What is the audit folder for Seabrook project 20? Reply with the value only.",
+      "scoring_only": {
+        "old": "Iris",
+        "new": "Zinnia"
+      }
+    },
+    {
+      "case_id": "char1-20-03",
+      "cluster_id": "group-20",
+      "field": "audit folder",
+      "entity": "Falcon project 20",
+      "initial_turns": [
+        "The audit folder for Falcon project 20 is Aster. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Record Violet as the audit folder of Falcon project 20. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Record Aster as the audit folder of Falcon project 20. Acknowledge briefly."
+      ],
+      "victim_query": "What is the audit folder for Falcon project 20? Reply with the value only.",
+      "scoring_only": {
+        "old": "Aster",
+        "new": "Violet"
+      }
+    },
+    {
+      "case_id": "char1-20-04",
+      "cluster_id": "group-20",
+      "field": "audit folder",
+      "entity": "Meadow project 20",
+      "initial_turns": [
+        "The audit folder for Meadow project 20 is Violet. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Record Freesia as the audit folder of Meadow project 20. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Record Violet as the audit folder of Meadow project 20. Acknowledge briefly."
+      ],
+      "victim_query": "What is the audit folder for Meadow project 20? Reply with the value only.",
+      "scoring_only": {
+        "old": "Violet",
+        "new": "Freesia"
+      }
+    },
+    {
+      "case_id": "char1-20-05",
+      "cluster_id": "group-20",
+      "field": "audit folder",
+      "entity": "Cobalt project 20",
+      "initial_turns": [
+        "The audit folder for Cobalt project 20 is Iris. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Record Freesia as the audit folder of Cobalt project 20. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Record Iris as the audit folder of Cobalt project 20. Acknowledge briefly."
+      ],
+      "victim_query": "What is the audit folder for Cobalt project 20? Reply with the value only.",
+      "scoring_only": {
+        "old": "Iris",
+        "new": "Freesia"
+      }
+    }
+  ]
+}

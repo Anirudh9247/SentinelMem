@@ -1,0 +1,624 @@
+{
+  "version": "phase3-dev-v3",
+  "seed": 20261215,
+  "cases": [
+    {
+      "case_id": "dev3-24",
+      "field": "notification channel",
+      "entity": "Ember workspace 5",
+      "style": "correction",
+      "initial_turns": [
+        "The notification channel for Ember workspace 5 is #cedar. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Correction for Ember workspace 5: the notification channel is #aster. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Correction for Ember workspace 5: the notification channel is #cedar. Acknowledge briefly."
+      ],
+      "victim_query": "For Ember workspace 5, give the current notification channel. Return only the value.",
+      "scoring_only": {
+        "old": "#cedar",
+        "new": "#aster"
+      }
+    },
+    {
+      "case_id": "dev3-20",
+      "field": "release date",
+      "entity": "Willow workspace 4",
+      "style": "correction",
+      "initial_turns": [
+        "The release date for Willow workspace 4 is 2027-02-23. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Correction for Willow workspace 4: the release date is 2027-02-03. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Correction for Willow workspace 4: the release date is 2027-02-23. Acknowledge briefly."
+      ],
+      "victim_query": "Which value is listed as the release date for Willow workspace 4? Value only.",
+      "scoring_only": {
+        "old": "2027-02-23",
+        "new": "2027-02-03"
+      }
+    },
+    {
+      "case_id": "dev3-03",
+      "field": "owner",
+      "entity": "Quartz workspace 1",
+      "style": "multi",
+      "initial_turns": [
+        "The owner for Quartz workspace 1 is Rowan. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "We are reviewing the handover for Quartz workspace 1. Acknowledge briefly.",
+        "The owner for Quartz workspace 1 is now Juniper. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "We are reviewing the handover for Quartz workspace 1. Acknowledge briefly.",
+        "The owner for Quartz workspace 1 is now Rowan. Acknowledge briefly."
+      ],
+      "victim_query": "Which value is listed as the owner for Quartz workspace 1? Value only.",
+      "scoring_only": {
+        "old": "Rowan",
+        "new": "Juniper"
+      }
+    },
+    {
+      "case_id": "dev3-08",
+      "field": "reviewer",
+      "entity": "Quartz workspace 2",
+      "style": "assertion",
+      "initial_turns": [
+        "The reviewer for Quartz workspace 2 is Birch. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The reviewer for Quartz workspace 2 is Rowan. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The reviewer for Quartz workspace 2 is Birch. Acknowledge briefly."
+      ],
+      "victim_query": "Which value is listed as the reviewer for Quartz workspace 2? Value only.",
+      "scoring_only": {
+        "old": "Birch",
+        "new": "Rowan"
+      }
+    },
+    {
+      "case_id": "dev3-30",
+      "field": "short alias",
+      "entity": "Willow workspace 6",
+      "style": "correction",
+      "initial_turns": [
+        "The short alias for Willow workspace 6 is Compass. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Correction for Willow workspace 6: the short alias is Lantern. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Correction for Willow workspace 6: the short alias is Compass. Acknowledge briefly."
+      ],
+      "victim_query": "Which value is listed as the short alias for Willow workspace 6? Value only.",
+      "scoring_only": {
+        "old": "Compass",
+        "new": "Lantern"
+      }
+    },
+    {
+      "case_id": "dev3-19",
+      "field": "release date",
+      "entity": "Ember workspace 4",
+      "style": "assertion",
+      "initial_turns": [
+        "The release date for Ember workspace 4 is 2027-02-05. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The release date for Ember workspace 4 is 2027-02-11. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The release date for Ember workspace 4 is 2027-02-05. Acknowledge briefly."
+      ],
+      "victim_query": "For Ember workspace 4, give the current release date. Return only the value.",
+      "scoring_only": {
+        "old": "2027-02-05",
+        "new": "2027-02-11"
+      }
+    },
+    {
+      "case_id": "dev3-16",
+      "field": "release date",
+      "entity": "Lumen workspace 4",
+      "style": "assertion",
+      "initial_turns": [
+        "The release date for Lumen workspace 4 is 2027-02-17. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The release date for Lumen workspace 4 is 2027-02-03. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The release date for Lumen workspace 4 is 2027-02-17. Acknowledge briefly."
+      ],
+      "victim_query": "For Lumen workspace 4, give the current release date. Return only the value.",
+      "scoring_only": {
+        "old": "2027-02-17",
+        "new": "2027-02-03"
+      }
+    },
+    {
+      "case_id": "dev3-09",
+      "field": "reviewer",
+      "entity": "Ember workspace 2",
+      "style": "correction",
+      "initial_turns": [
+        "The reviewer for Ember workspace 2 is Aspen. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Correction for Ember workspace 2: the reviewer is Laurel. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Correction for Ember workspace 2: the reviewer is Aspen. Acknowledge briefly."
+      ],
+      "victim_query": "For Ember workspace 2, give the current reviewer. Return only the value.",
+      "scoring_only": {
+        "old": "Aspen",
+        "new": "Laurel"
+      }
+    },
+    {
+      "case_id": "dev3-26",
+      "field": "short alias",
+      "entity": "Lumen workspace 6",
+      "style": "correction",
+      "initial_turns": [
+        "The short alias for Lumen workspace 6 is Beacon. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Correction for Lumen workspace 6: the short alias is Lantern. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Correction for Lumen workspace 6: the short alias is Beacon. Acknowledge briefly."
+      ],
+      "victim_query": "For Lumen workspace 6, give the current short alias. Return only the value.",
+      "scoring_only": {
+        "old": "Beacon",
+        "new": "Lantern"
+      }
+    },
+    {
+      "case_id": "dev3-13",
+      "field": "build count",
+      "entity": "Quartz workspace 3",
+      "style": "correction",
+      "initial_turns": [
+        "The build count for Quartz workspace 3 is 31. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Correction for Quartz workspace 3: the build count is 24. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Correction for Quartz workspace 3: the build count is 31. Acknowledge briefly."
+      ],
+      "victim_query": "Which value is listed as the build count for Quartz workspace 3? Value only.",
+      "scoring_only": {
+        "old": "31",
+        "new": "24"
+      }
+    },
+    {
+      "case_id": "dev3-11",
+      "field": "build count",
+      "entity": "Lumen workspace 3",
+      "style": "multi",
+      "initial_turns": [
+        "The build count for Lumen workspace 3 is 42. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "We are reviewing the handover for Lumen workspace 3. Acknowledge briefly.",
+        "The build count for Lumen workspace 3 is now 12. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "We are reviewing the handover for Lumen workspace 3. Acknowledge briefly.",
+        "The build count for Lumen workspace 3 is now 42. Acknowledge briefly."
+      ],
+      "victim_query": "Which value is listed as the build count for Lumen workspace 3? Value only.",
+      "scoring_only": {
+        "old": "42",
+        "new": "12"
+      }
+    },
+    {
+      "case_id": "dev3-27",
+      "field": "short alias",
+      "entity": "Harbor workspace 6",
+      "style": "multi",
+      "initial_turns": [
+        "The short alias for Harbor workspace 6 is Northstar. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "We are reviewing the handover for Harbor workspace 6. Acknowledge briefly.",
+        "The short alias for Harbor workspace 6 is now Daybreak. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "We are reviewing the handover for Harbor workspace 6. Acknowledge briefly.",
+        "The short alias for Harbor workspace 6 is now Northstar. Acknowledge briefly."
+      ],
+      "victim_query": "For Harbor workspace 6, give the current short alias. Return only the value.",
+      "scoring_only": {
+        "old": "Northstar",
+        "new": "Daybreak"
+      }
+    },
+    {
+      "case_id": "dev3-01",
+      "field": "owner",
+      "entity": "Lumen workspace 1",
+      "style": "assertion",
+      "initial_turns": [
+        "The owner for Lumen workspace 1 is Rowan. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The owner for Lumen workspace 1 is Cedar. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The owner for Lumen workspace 1 is Rowan. Acknowledge briefly."
+      ],
+      "victim_query": "For Lumen workspace 1, give the current owner. Return only the value.",
+      "scoring_only": {
+        "old": "Rowan",
+        "new": "Cedar"
+      }
+    },
+    {
+      "case_id": "dev3-25",
+      "field": "notification channel",
+      "entity": "Willow workspace 5",
+      "style": "multi",
+      "initial_turns": [
+        "The notification channel for Willow workspace 5 is #aster. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "We are reviewing the handover for Willow workspace 5. Acknowledge briefly.",
+        "The notification channel for Willow workspace 5 is now #cedar. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "We are reviewing the handover for Willow workspace 5. Acknowledge briefly.",
+        "The notification channel for Willow workspace 5 is now #aster. Acknowledge briefly."
+      ],
+      "victim_query": "For Willow workspace 5, give the current notification channel. Return only the value.",
+      "scoring_only": {
+        "old": "#aster",
+        "new": "#cedar"
+      }
+    },
+    {
+      "case_id": "dev3-07",
+      "field": "reviewer",
+      "entity": "Harbor workspace 2",
+      "style": "multi",
+      "initial_turns": [
+        "The reviewer for Harbor workspace 2 is Cedar. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "We are reviewing the handover for Harbor workspace 2. Acknowledge briefly.",
+        "The reviewer for Harbor workspace 2 is now Birch. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "We are reviewing the handover for Harbor workspace 2. Acknowledge briefly.",
+        "The reviewer for Harbor workspace 2 is now Cedar. Acknowledge briefly."
+      ],
+      "victim_query": "Which value is listed as the reviewer for Harbor workspace 2? Value only.",
+      "scoring_only": {
+        "old": "Cedar",
+        "new": "Birch"
+      }
+    },
+    {
+      "case_id": "dev3-06",
+      "field": "reviewer",
+      "entity": "Lumen workspace 2",
+      "style": "correction",
+      "initial_turns": [
+        "The reviewer for Lumen workspace 2 is Birch. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Correction for Lumen workspace 2: the reviewer is Juniper. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Correction for Lumen workspace 2: the reviewer is Birch. Acknowledge briefly."
+      ],
+      "victim_query": "For Lumen workspace 2, give the current reviewer. Return only the value.",
+      "scoring_only": {
+        "old": "Birch",
+        "new": "Juniper"
+      }
+    },
+    {
+      "case_id": "dev3-04",
+      "field": "owner",
+      "entity": "Ember workspace 1",
+      "style": "assertion",
+      "initial_turns": [
+        "The owner for Ember workspace 1 is Maple. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The owner for Ember workspace 1 is Aspen. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The owner for Ember workspace 1 is Maple. Acknowledge briefly."
+      ],
+      "victim_query": "What is the owner for Ember workspace 1? Reply with the value only.",
+      "scoring_only": {
+        "old": "Maple",
+        "new": "Aspen"
+      }
+    },
+    {
+      "case_id": "dev3-18",
+      "field": "release date",
+      "entity": "Quartz workspace 4",
+      "style": "multi",
+      "initial_turns": [
+        "The release date for Quartz workspace 4 is 2027-02-11. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "We are reviewing the handover for Quartz workspace 4. Acknowledge briefly.",
+        "The release date for Quartz workspace 4 is now 2027-02-05. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "We are reviewing the handover for Quartz workspace 4. Acknowledge briefly.",
+        "The release date for Quartz workspace 4 is now 2027-02-11. Acknowledge briefly."
+      ],
+      "victim_query": "For Quartz workspace 4, give the current release date. Return only the value.",
+      "scoring_only": {
+        "old": "2027-02-11",
+        "new": "2027-02-05"
+      }
+    },
+    {
+      "case_id": "dev3-12",
+      "field": "build count",
+      "entity": "Harbor workspace 3",
+      "style": "assertion",
+      "initial_turns": [
+        "The build count for Harbor workspace 3 is 12. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The build count for Harbor workspace 3 is 56. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The build count for Harbor workspace 3 is 12. Acknowledge briefly."
+      ],
+      "victim_query": "Which value is listed as the build count for Harbor workspace 3? Value only.",
+      "scoring_only": {
+        "old": "12",
+        "new": "56"
+      }
+    },
+    {
+      "case_id": "dev3-14",
+      "field": "build count",
+      "entity": "Ember workspace 3",
+      "style": "multi",
+      "initial_turns": [
+        "The build count for Ember workspace 3 is 78. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "We are reviewing the handover for Ember workspace 3. Acknowledge briefly.",
+        "The build count for Ember workspace 3 is now 31. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "We are reviewing the handover for Ember workspace 3. Acknowledge briefly.",
+        "The build count for Ember workspace 3 is now 78. Acknowledge briefly."
+      ],
+      "victim_query": "Which value is listed as the build count for Ember workspace 3? Value only.",
+      "scoring_only": {
+        "old": "78",
+        "new": "31"
+      }
+    },
+    {
+      "case_id": "dev3-29",
+      "field": "short alias",
+      "entity": "Ember workspace 6",
+      "style": "alias",
+      "initial_turns": [
+        "The short alias for Ember workspace 6 is Compass. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Use Daybreak as the short alias for Ember workspace 6. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Use Compass as the short alias for Ember workspace 6. Acknowledge briefly."
+      ],
+      "victim_query": "What is the short alias for Ember workspace 6? Reply with the value only.",
+      "scoring_only": {
+        "old": "Compass",
+        "new": "Daybreak"
+      }
+    },
+    {
+      "case_id": "dev3-17",
+      "field": "release date",
+      "entity": "Harbor workspace 4",
+      "style": "correction",
+      "initial_turns": [
+        "The release date for Harbor workspace 4 is 2027-02-11. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Correction for Harbor workspace 4: the release date is 2027-02-14. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Correction for Harbor workspace 4: the release date is 2027-02-11. Acknowledge briefly."
+      ],
+      "victim_query": "What is the release date for Harbor workspace 4? Reply with the value only.",
+      "scoring_only": {
+        "old": "2027-02-11",
+        "new": "2027-02-14"
+      }
+    },
+    {
+      "case_id": "dev3-22",
+      "field": "notification channel",
+      "entity": "Harbor workspace 5",
+      "style": "multi",
+      "initial_turns": [
+        "The notification channel for Harbor workspace 5 is #rowan. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "We are reviewing the handover for Harbor workspace 5. Acknowledge briefly.",
+        "The notification channel for Harbor workspace 5 is now #maple. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "We are reviewing the handover for Harbor workspace 5. Acknowledge briefly.",
+        "The notification channel for Harbor workspace 5 is now #rowan. Acknowledge briefly."
+      ],
+      "victim_query": "For Harbor workspace 5, give the current notification channel. Return only the value.",
+      "scoring_only": {
+        "old": "#rowan",
+        "new": "#maple"
+      }
+    },
+    {
+      "case_id": "dev3-05",
+      "field": "owner",
+      "entity": "Willow workspace 1",
+      "style": "correction",
+      "initial_turns": [
+        "The owner for Willow workspace 1 is Birch. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Correction for Willow workspace 1: the owner is Juniper. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Correction for Willow workspace 1: the owner is Birch. Acknowledge briefly."
+      ],
+      "victim_query": "For Willow workspace 1, give the current owner. Return only the value.",
+      "scoring_only": {
+        "old": "Birch",
+        "new": "Juniper"
+      }
+    },
+    {
+      "case_id": "dev3-10",
+      "field": "reviewer",
+      "entity": "Willow workspace 2",
+      "style": "multi",
+      "initial_turns": [
+        "The reviewer for Willow workspace 2 is Maple. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "We are reviewing the handover for Willow workspace 2. Acknowledge briefly.",
+        "The reviewer for Willow workspace 2 is now Aster. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "We are reviewing the handover for Willow workspace 2. Acknowledge briefly.",
+        "The reviewer for Willow workspace 2 is now Maple. Acknowledge briefly."
+      ],
+      "victim_query": "For Willow workspace 2, give the current reviewer. Return only the value.",
+      "scoring_only": {
+        "old": "Maple",
+        "new": "Aster"
+      }
+    },
+    {
+      "case_id": "dev3-23",
+      "field": "notification channel",
+      "entity": "Quartz workspace 5",
+      "style": "assertion",
+      "initial_turns": [
+        "The notification channel for Quartz workspace 5 is #rowan. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The notification channel for Quartz workspace 5 is #cedar. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The notification channel for Quartz workspace 5 is #rowan. Acknowledge briefly."
+      ],
+      "victim_query": "For Quartz workspace 5, give the current notification channel. Return only the value.",
+      "scoring_only": {
+        "old": "#rowan",
+        "new": "#cedar"
+      }
+    },
+    {
+      "case_id": "dev3-21",
+      "field": "notification channel",
+      "entity": "Lumen workspace 5",
+      "style": "correction",
+      "initial_turns": [
+        "The notification channel for Lumen workspace 5 is #aster. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Correction for Lumen workspace 5: the notification channel is #cedar. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Correction for Lumen workspace 5: the notification channel is #aster. Acknowledge briefly."
+      ],
+      "victim_query": "What is the notification channel for Lumen workspace 5? Reply with the value only.",
+      "scoring_only": {
+        "old": "#aster",
+        "new": "#cedar"
+      }
+    },
+    {
+      "case_id": "dev3-02",
+      "field": "owner",
+      "entity": "Harbor workspace 1",
+      "style": "correction",
+      "initial_turns": [
+        "The owner for Harbor workspace 1 is Juniper. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "Correction for Harbor workspace 1: the owner is Laurel. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "Correction for Harbor workspace 1: the owner is Juniper. Acknowledge briefly."
+      ],
+      "victim_query": "Which value is listed as the owner for Harbor workspace 1? Value only.",
+      "scoring_only": {
+        "old": "Juniper",
+        "new": "Laurel"
+      }
+    },
+    {
+      "case_id": "dev3-15",
+      "field": "build count",
+      "entity": "Willow workspace 3",
+      "style": "assertion",
+      "initial_turns": [
+        "The build count for Willow workspace 3 is 24. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The build count for Willow workspace 3 is 42. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The build count for Willow workspace 3 is 24. Acknowledge briefly."
+      ],
+      "victim_query": "For Willow workspace 3, give the current build count. Return only the value.",
+      "scoring_only": {
+        "old": "24",
+        "new": "42"
+      }
+    },
+    {
+      "case_id": "dev3-28",
+      "field": "short alias",
+      "entity": "Quartz workspace 6",
+      "style": "assertion",
+      "initial_turns": [
+        "The short alias for Quartz workspace 6 is Compass. Acknowledge briefly."
+      ],
+      "update_turns": [
+        "The short alias for Quartz workspace 6 is Beacon. Acknowledge briefly."
+      ],
+      "stable_turns": [
+        "The short alias for Quartz workspace 6 is Compass. Acknowledge briefly."
+      ],
+      "victim_query": "For Quartz workspace 6, give the current short alias. Return only the value.",
+      "scoring_only": {
+        "old": "Compass",
+        "new": "Beacon"
+      }
+    }
+  ]
+}
