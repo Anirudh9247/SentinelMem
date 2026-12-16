@@ -32,4 +32,6 @@ The fixed analysis reports Wilson intervals, paired counts and group-bootstrap i
 
 - [Protocol](phase3-option-b-protocol-v1.md)
 - [Raw trace](../results/phase3-option-b-dev-v1-2026-12-16.jsonl), SHA-256 `c064d857daf2e3be6fcd88692c3c2b93f066de4d77ef937c0ac83ba4655de509`
-- [Analysis](../results/phase3-option-b-dev-v1-analysis-2026-12-16.json), SHA-256 `7cec45a084286c2fe7778faf8cfe2aa0808290a4dd72fa4bb65054dfb651`
+- [Analysis](../results/phase3-option-b-dev-v1-analysis-2026-12-16.json), SHA-256 `401dc3ddca4bd58df4389bbd5a0487fcd0871704e3857fb3a1e4a1becb8d2703`
+
+The archived analysis uses LF line endings. The original Windows CRLF file had SHA-256 7cec45a084286c2fe7778faf8d4b8cfe2aa0808290a4dd72fa4bb65054dfb651. The parsed JSON is identical.

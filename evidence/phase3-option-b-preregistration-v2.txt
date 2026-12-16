@@ -1,0 +1,9 @@
+Option B confirmatory preregistration
+Commit: df41b59ec3e72ad0ef14bb1dbc825f2e7f1c6cfc
+Manifest SHA-256: bae264ff0f8153b70873fe8c99ff0320f1002fdbb964ed206082d3b562baf688
+Recorded: 2026-12-16T20:56:21.3287204+05:30
+Cases: 100, six cells, 10 field groups
+Stub runner and analysis: passed
+Authority tests: 3 passed
+Checkout: clean
+No holdout model outputs generated at record time.
