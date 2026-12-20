@@ -54,6 +54,26 @@ fell outside the pool. These counts measure inclusion only. Both stale and
 current records can match, and an untrusted writer can use the same wording.
 Authorization and answer correctness require separate checks.
 
+## Candidate depth on fresh projects
+
+Run `python scripts/phase3_crowded_dev.py --depth-sweep` with the cached
+baseline embedder. Each of six new projects has one old value, one update
+and 40 similarly named teams. The script prints the project, dense update
+rank and top-three inclusion after reranking prefixes of one FAISS ranking.
+
+| Candidates | Updates in final three |
+| --- | --- |
+| 8 | 5/6 |
+| 16 | 5/6 |
+| 32 | 5/6 |
+| 42 (all records) | 6/6 |
+
+Only Robin 46 needed deeper retrieval. Its update ranked 36th, so depth
+36 would suffice for this ranking. The other five ranked second. These
+cases give no evidence for choosing 16 or 32 over 8. The sweep measures
+inclusion on one query template and does not measure latency, correctness
+of generated answers or the cost of searching larger stores.
+
 ## Before another model run
 
 Freeze the candidate, scoring rules, sample size and fresh holdout manifest in a new protocol. Keep selector outcomes separate from generated answers. Compare both versions on the same fresh cases and report misses and abstentions alongside correct answers. Preserve the [v2 protocol](phase3-option-b-confirmatory-protocol-v2.md) and its results as the historical comparison.
