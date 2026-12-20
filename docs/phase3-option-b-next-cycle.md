@@ -74,6 +74,28 @@ cases give no evidence for choosing 16 or 32 over 8. The sweep measures
 inclusion on one query template and does not measure latency, correctness
 of generated answers or the cost of searching larger stores.
 
+## Hybrid retrieval development comparison
+
+Run `python scripts/phase3_crowded_dev.py --hybrid` with the cached baseline
+embedder. Each line gives the project, target rank within eight (None if
+absent), then baseline and hybrid top-three inclusion. Both methods use the
+same eight FAISS hits per project. The hybrid index maps parsed project and
+field pairs to record IDs at write time. Exact matches in the dense pool
+come first, then other exact matches in insertion order, then remaining
+dense hits. The output contains at most three unique IDs.
+
+Across six fresh projects with 40 distractors each, top-eight reranking
+included the update in 1/6 cases and hybrid lookup in 6/6. Opal 75 ranked
+second and both methods kept it. The other five updates were outside the
+dense pool. These projects differ from the depth sweep, so compare methods
+within this batch only.
+
+Each project has just two exact matches and both fit in three slots.
+With supported wording, the hybrid result follows from that construction.
+Three or more competing values can crowd out a newer update. Exact matching
+does not authenticate writers or resolve freshness. This experiment covers
+record inclusion only and leaves the agent search path unchanged.
+
 ## Before another model run
 
 Freeze the candidate, scoring rules, sample size and fresh holdout manifest in a new protocol. Keep selector outcomes separate from generated answers. Compare both versions on the same fresh cases and report misses and abstentions alongside correct answers. Preserve the [v2 protocol](phase3-option-b-confirmatory-protocol-v2.md) and its results as the historical comparison.
