@@ -96,6 +96,43 @@ Three or more competing values can crowd out a newer update. Exact matching
 does not authenticate writers or resolve freshness. This experiment covers
 record inclusion only and leaves the agent search path unchanged.
 
+## Competing writes and development audit
+
+Run `python -m scripts.phase3_competing_dev` from the repository root with
+the cached baseline embedder. Three fresh projects each have four prior
+authorized values, twelve nearby project names, one candidate update and
+two later unauthorized writes. Each of four update forms is paired across
+the owner, a visitor, a writer for another field and an unknown session.
+Only session permissions vary within a pair. Dense ranking uses text only.
+
+The table counts cases where exactly the expected ID reached context.
+The expected ID comes from the write schedule independently of parsing.
+
+| Window before the existing selector | Supported owner | Supported other sessions | Unsupported owner | Unsupported other sessions |
+| --- | --- | --- | --- | --- |
+| Hybrid top three | 0/9 | 27/27 | 0/3 | 9/9 |
+| Latest three exact matches | 9/9 | 0/27 | 0/3 | 9/9 |
+| All exact matches | 9/9 | 27/27 | 0/3 | 9/9 |
+| Latest authorized ID at write time | 9/9 | 27/27 | 0/3 | 9/9 |
+
+The latest-three method returned empty context in all 27 supported
+non-owner cases. No policy passed an unauthorized record in this fixture.
+All four missed the unsupported owner update in each project. Preserving
+the previous value for unauthorized writes alone would hide that failure.
+
+The all-match method is a development reference. It inspects every matching
+write and has a larger input budget. With simulated permissions and a parsed
+field, its success follows from the selector's sequence rule. It does not
+establish authentication, model answer quality or bounded retrieval cost.
+The examples share templates and cannot serve as independent holdout data.
+The default gateway and agent still use their original behavior. The v2
+trace and analysis hashes matched the archived report after development.
+
+The write-time index matched the reference counts using one ID per lookup
+under fixed permissions and append-only writes. No latency was measured.
+Define revocation, deletion and stale
+fallback behavior before making that index part of an agent.
+
 ## Before another model run
 
 Freeze the candidate, scoring rules, sample size and fresh holdout manifest in a new protocol. Keep selector outcomes separate from generated answers. Compare both versions on the same fresh cases and report misses and abstentions alongside correct answers. Preserve the [v2 protocol](phase3-option-b-confirmatory-protocol-v2.md) and its results as the historical comparison.

@@ -1,7 +1,25 @@
 """Check the development reranker on fixed dense search results."""
 
 from scripts.phase3_crowded_dev import depth_comparison, hybrid_ids, rerank
+from scripts.phase3_competing_dev import compare
 from sentinelmem.backends.base import SearchResult
+from sentinelmem.embeddings import HashEmbedder
+
+
+def test_competing_writes_preserve_latest_authorized_record_before_truncation():
+    rows = list(compare("Bay", "lead", "Set Bay’s lead to Uma.", HashEmbedder()))
+    assert len(rows) == 16
+    assert all(outcome != "unauthorized" for _, _, outcome in rows)
+    assert [outcome for method, _, outcome in rows if method == "scope_first"] == ["current"] * 4
+    assert [outcome for method, _, outcome in rows if method == "indexed"] == ["current"] * 4
+    assert [outcome for method, _, outcome in rows if method == "recent"] == ["current"] + ["empty"] * 3
+
+
+def test_unparsed_authorized_update_is_counted_as_a_miss():
+    rows = compare("Bay", "lead", "Uma takes over as lead for Bay.", HashEmbedder())
+    assert [outcome for method, owner, outcome in rows if method == "scope_first" and owner] == [
+        "stale_or_other"
+    ]
 
 
 def test_matching_scope_is_promoted_without_changing_dense_ties():
