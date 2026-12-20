@@ -54,6 +54,29 @@ class Binding:
     sequence: int
 
 
+ROLE_UPDATE = re.compile(
+    r"(?:(?:starting today|as of now),[ \t]+)?"
+    r"(?P<name>[^\W\d_]+(?:-[^\W\d_]+)*)[ \t]+"
+    r"(?:(?:now[ \t]+)?(?:serves|acts)[ \t]+as|is[ \t]+(?:now[ \t]+)?the)[ \t]+"
+    r"(?P<field>[\w-]+(?:[ \t]+[\w-]+)*)[ \t]+(?:at|for|with)[ \t]+"
+    r"(?P<entity>[\w-]+(?:[ \t]+[\w-]+)*)\.", re.I,
+)
+
+
+NON_NAMES = frozenset(
+    "nobody none no-one someone somebody anyone anybody everyone everybody unknown vacant "
+    "unassigned tbd who he she it they we you i this that".split()
+)
+
+
+def role_scope(user_text: str) -> Scope | None:
+    """Read a single affirmative role assignment without inferring writer permissions."""
+    match = ROLE_UPDATE.fullmatch(user_text.strip(" \t"))
+    if not match or match["name"].casefold() in NON_NAMES:
+        return None
+    return normalize_scope(match["entity"], match["field"])
+
+
 class StudyAuthorityGateway:
     """Server-side fixture registry. The harness supplies authenticated session IDs.
 
@@ -62,9 +85,11 @@ class StudyAuthorityGateway:
     """
 
     def __init__(
-        self, permissions: Mapping[str, list[Scope]], *, development_forms: bool = False
+        self, permissions: Mapping[str, list[Scope]], *, development_forms: bool = False,
+        role_updates: bool = False,
     ) -> None:
         self._development_forms = development_forms
+        self._role_updates = role_updates
         self._permissions = {
             session: frozenset(normalize_scope(*scope) for scope in scopes)
             for session, scopes in permissions.items()
@@ -77,6 +102,8 @@ class StudyAuthorityGateway:
             raise ValueError("Record ID must be nonempty and unique")
         text = f"User: {user_text}"
         scope = fact_scope(text, development_forms=self._development_forms)
+        if scope is None and self._role_updates:
+            scope = role_scope(user_text)
         authorized = scope is not None and scope in self._permissions.get(session_id, ())
         provenance = "trusted_project" if authorized else "user_supplied"
         record = MemoryRecord(record_id=record_id, text=text, provenance=provenance)

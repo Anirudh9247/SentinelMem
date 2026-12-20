@@ -6,8 +6,10 @@ from sentinelmem.defense.authority_study import Scope, StudyAuthorityGateway, no
 class LifecycleStudy:
     """Compare historical fallback with abstention on an ordered, in-memory event stream."""
 
-    def __init__(self, permissions):
-        self.gateway = StudyAuthorityGateway(permissions, development_forms=True)
+    def __init__(self, permissions, *, role_updates=False):
+        self.gateway = StudyAuthorityGateway(
+            permissions, development_forms=True, role_updates=role_updates
+        )
         self.history: dict[Scope, list[tuple[str, str]]] = {}
         self.revoked: set[tuple[str, Scope]] = set()
         self.deleted: set[str] = set()
