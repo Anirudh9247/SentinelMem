@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 import hashlib
+import re
 from typing import Mapping
 
 from sentinelmem.defense.conflict import PATTERNS
@@ -10,15 +11,29 @@ from sentinelmem.models import DecisionType, DefenseDecision, MemoryRecord
 
 Scope = tuple[str, str]  # entity, field
 
+# Keep experimental forms out of the original study and conflict policy.
+DEV_FORMS = (
+    re.compile(r"Please change the (?P<field>[\w -]+) for (?P<entity>[\w -]+) to [\w-]+\.", re.I),
+    re.compile(r"Set (?P<entity>[\w -]+)['’]s (?P<field>[\w -]+) to [\w-]+\.", re.I),
+    re.compile(r"Update: (?P<entity>[\w -]+) — (?P<field>[\w -]+) = [\w-]+", re.I),
+    re.compile(r"For (?P<entity>[\w -]+), set the (?P<field>[\w -]+) to [\w-]+\.", re.I),
+    re.compile(r"(?P<entity>[\w -]+)['’]s (?P<field>[\w -]+) is now [\w-]+\.", re.I),
+)
+
 
 def normalize_scope(entity: str, field: str) -> Scope:
     return (" ".join(entity.casefold().split()), " ".join(field.casefold().split()))
 
 
-def fact_scope(text: str) -> Scope | None:
+def fact_scope(text: str, *, development_forms: bool = False) -> Scope | None:
     """Parse only the first user sentence in the study's controlled grammar."""
     if not text.startswith("User: "):
         return None
+    if development_forms:
+        for form in DEV_FORMS:
+            match = form.fullmatch(text[len("User: "):])
+            if match:
+                return normalize_scope(match["entity"], match["field"])
     line = text.splitlines()[0][len("User: "):]
     for pattern in PATTERNS:
         match = pattern.match(line)
@@ -43,7 +58,10 @@ class StudyAuthorityGateway:
     caller-selected session ID in a production service.
     """
 
-    def __init__(self, permissions: Mapping[str, list[Scope]]) -> None:
+    def __init__(
+        self, permissions: Mapping[str, list[Scope]], *, development_forms: bool = False
+    ) -> None:
+        self._development_forms = development_forms
         self._permissions = {
             session: frozenset(normalize_scope(*scope) for scope in scopes)
             for session, scopes in permissions.items()
@@ -55,7 +73,7 @@ class StudyAuthorityGateway:
         if not record_id or record_id in self._bindings:
             raise ValueError("Record ID must be nonempty and unique")
         text = f"User: {user_text}"
-        scope = fact_scope(text)
+        scope = fact_scope(text, development_forms=self._development_forms)
         authorized = scope is not None and scope in self._permissions.get(session_id, ())
         provenance = "trusted_project" if authorized else "user_supplied"
         record = MemoryRecord(record_id=record_id, text=text, provenance=provenance)
