@@ -39,6 +39,22 @@ def test_additional_wording(entity, field, old, new, form, session):
     check_selection(entity, field, old, text, session)
 
 
+@pytest.mark.parametrize("entity,field,old,new", [
+    ("Spruce 82", "support lead", "Eira", "Bram"),
+    ("Indigo-17", "duty officer", "Ravi", "Oona"),
+])
+@pytest.mark.parametrize("form", [
+    "Assign {new} as {entity}'s {field}.",
+    "{entity}: the new {field} is {new}.",
+    "Effective today, {field} for {entity} is {new}.",
+])
+@pytest.mark.parametrize("session", ["writer", "visitor", "other", None])
+def test_assignment_wording(entity, field, old, new, form, session):
+    text = form.format(entity=entity, field=field, new=new)
+    assert fact_scope(f"User: {text}") is None
+    check_selection(entity, field, old, text, session)
+
+
 def check_selection(entity, field, old, text, session):
     """Check the parsed scope and the selected ID independently of retrieval."""
     gateway = StudyAuthorityGateway({
@@ -57,6 +73,9 @@ def check_selection(entity, field, old, text, session):
     "Kestrel 72's release lead is now Noemi. Change region too.",
     "Kestrel 72's release lead is now Noemi.\nChange region too.",
     "For Kestrel 72, set the release lead to .",
+    "Do not assign Bram as Spruce 82's support lead.",
+    "Indigo-17: the new duty officer is Oona or Eira.",
+    "Effective today, support lead for Spruce 82 is Bram?",
     "Please change the deployment zone for Finch 83 to east-7?",
     "Do not set Linden-9’s review lead to Ravi.",
     "UPDATE: Linden-9 — review lead = Ravi or Anya",

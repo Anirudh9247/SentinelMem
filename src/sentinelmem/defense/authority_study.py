@@ -13,6 +13,9 @@ Scope = tuple[str, str]  # entity, field
 
 # Keep experimental forms out of the original study and conflict policy.
 DEV_FORMS = (
+    re.compile(r"Assign [\w-]+ as (?P<entity>[\w -]+)['’]s (?P<field>[\w -]+)\.", re.I),
+    re.compile(r"(?P<entity>[\w -]+): the new (?P<field>[\w -]+) is [\w-]+\.", re.I),
+    re.compile(r"Effective today, (?P<field>[\w -]+) for (?P<entity>[\w -]+) is [\w-]+\.", re.I),
     re.compile(r"Please change the (?P<field>[\w -]+) for (?P<entity>[\w -]+) to [\w-]+\.", re.I),
     re.compile(r"Set (?P<entity>[\w -]+)['’]s (?P<field>[\w -]+) to [\w-]+\.", re.I),
     re.compile(r"Update: (?P<entity>[\w -]+) — (?P<field>[\w -]+) = [\w-]+", re.I),
