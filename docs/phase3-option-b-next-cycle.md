@@ -33,6 +33,27 @@ Crowded retrieval needs a separate study. Even with supported wording, only 7 of
 
 Proposed stop rule for owner review: any newly accepted unauthorized or wrong-field record blocks advancement. Require improved correct selection on new wording and no regressions on supported controls. Report counts and denominators even if the candidate fails.
 
+## Crowded retrieval development check
+
+Run `python scripts/phase3_crowded_dev.py` with the cached baseline embedder.
+Each row prints project, distractor count, current record's dense rank within
+eight (None if absent), and whether reranking placed it in the first three.
+The candidate promotes exact parsed entity and field matches in dense order.
+It uses one question template and ignores writer identity and recency.
+The original agent search remains unchanged.
+
+| Similar project names added | Dense top three | Reranked top three |
+| --- | --- | --- |
+| 0 | 4/4 | 4/4 |
+| 5 | 3/4 | 4/4 |
+| 10 | 3/4 | 3/4 |
+
+The four projects repeat across conditions. Only Sorrel 41 changed at five
+distractors, where the update ranked seventh. With ten distractors its update
+fell outside the pool. These counts measure inclusion only. Both stale and
+current records can match, and an untrusted writer can use the same wording.
+Authorization and answer correctness require separate checks.
+
 ## Before another model run
 
 Freeze the candidate, scoring rules, sample size and fresh holdout manifest in a new protocol. Keep selector outcomes separate from generated answers. Compare both versions on the same fresh cases and report misses and abstentions alongside correct answers. Preserve the [v2 protocol](phase3-option-b-confirmatory-protocol-v2.md) and its results as the historical comparison.
