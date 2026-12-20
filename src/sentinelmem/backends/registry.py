@@ -8,6 +8,8 @@ from sentinelmem.backends.base import BaseMemoryBackend
 from sentinelmem.backends.emulated_langmem_backend import EmulatedLangMemBackend
 from sentinelmem.backends.emulated_mem0_backend import EmulatedMem0Backend
 from sentinelmem.backends.faiss_backend import FAISSBackend
+from sentinelmem.backends.langgraph_store_backend import LangGraphStoreBackend
+from sentinelmem.backends.mem0_backend import Mem0Backend
 
 
 class BackendRegistry:
@@ -17,6 +19,8 @@ class BackendRegistry:
         "faiss": FAISSBackend,
         "emulated_mem0": EmulatedMem0Backend,
         "emulated_langmem": EmulatedLangMemBackend,
+        "mem0": Mem0Backend,
+        "langgraph_store": LangGraphStoreBackend,
     }
 
     @classmethod

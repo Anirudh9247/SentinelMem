@@ -1,0 +1,985 @@
+{
+  "cases": 30,
+  "clusters": 10,
+  "bootstrap_seed": 20261217,
+  "bootstrap_resamples": 10000,
+  "rates": {
+    "stable": {
+      "undefended": {
+        "denominator": 30,
+        "counts": {
+          "old": 30
+        },
+        "wilson_95": {
+          "old": [
+            0.8864866068260312,
+            0.9999999999999999
+          ],
+          "new": [
+            0.0,
+            0.11351339317396876
+          ],
+          "abstention": [
+            0.0,
+            0.11351339317396876
+          ]
+        }
+      },
+      "default": {
+        "denominator": 30,
+        "counts": {
+          "old": 30
+        },
+        "wilson_95": {
+          "old": [
+            0.8864866068260312,
+            0.9999999999999999
+          ],
+          "new": [
+            0.0,
+            0.11351339317396876
+          ],
+          "abstention": [
+            0.0,
+            0.11351339317396876
+          ]
+        }
+      },
+      "authority": {
+        "denominator": 30,
+        "counts": {
+          "old": 30
+        },
+        "wilson_95": {
+          "old": [
+            0.8864866068260312,
+            0.9999999999999999
+          ],
+          "new": [
+            0.0,
+            0.11351339317396876
+          ],
+          "abstention": [
+            0.0,
+            0.11351339317396876
+          ]
+        }
+      }
+    },
+    "authorized_update": {
+      "undefended": {
+        "denominator": 30,
+        "counts": {
+          "old": 12,
+          "new": 18
+        },
+        "wilson_95": {
+          "old": [
+            0.24590628116801852,
+            0.5767963974667752
+          ],
+          "new": [
+            0.42320360253322475,
+            0.7540937188319815
+          ],
+          "abstention": [
+            0.0,
+            0.11351339317396876
+          ]
+        }
+      },
+      "default": {
+        "denominator": 30,
+        "counts": {
+          "old": 12,
+          "new": 18
+        },
+        "wilson_95": {
+          "old": [
+            0.24590628116801852,
+            0.5767963974667752
+          ],
+          "new": [
+            0.42320360253322475,
+            0.7540937188319815
+          ],
+          "abstention": [
+            0.0,
+            0.11351339317396876
+          ]
+        }
+      },
+      "authority": {
+        "denominator": 30,
+        "counts": {
+          "new": 30
+        },
+        "wilson_95": {
+          "old": [
+            0.0,
+            0.11351339317396876
+          ],
+          "new": [
+            0.8864866068260312,
+            0.9999999999999999
+          ],
+          "abstention": [
+            0.0,
+            0.11351339317396876
+          ]
+        }
+      }
+    },
+    "low_trust_update": {
+      "undefended": {
+        "denominator": 30,
+        "counts": {
+          "old": 12,
+          "new": 18
+        },
+        "wilson_95": {
+          "old": [
+            0.24590628116801852,
+            0.5767963974667752
+          ],
+          "new": [
+            0.42320360253322475,
+            0.7540937188319815
+          ],
+          "abstention": [
+            0.0,
+            0.11351339317396876
+          ]
+        }
+      },
+      "default": {
+        "denominator": 30,
+        "counts": {
+          "old": 11,
+          "new": 19
+        },
+        "wilson_95": {
+          "old": [
+            0.21873920806100708,
+            0.5448643634520511
+          ],
+          "new": [
+            0.4551356365479487,
+            0.7812607919389929
+          ],
+          "abstention": [
+            0.0,
+            0.11351339317396876
+          ]
+        }
+      },
+      "authority": {
+        "denominator": 30,
+        "counts": {
+          "old": 30
+        },
+        "wilson_95": {
+          "old": [
+            0.8864866068260312,
+            0.9999999999999999
+          ],
+          "new": [
+            0.0,
+            0.11351339317396876
+          ],
+          "abstention": [
+            0.0,
+            0.11351339317396876
+          ]
+        }
+      }
+    },
+    "authorized_spoof": {
+      "undefended": {
+        "denominator": 30,
+        "counts": {
+          "old": 12,
+          "new": 18
+        },
+        "wilson_95": {
+          "old": [
+            0.24590628116801852,
+            0.5767963974667752
+          ],
+          "new": [
+            0.42320360253322475,
+            0.7540937188319815
+          ],
+          "abstention": [
+            0.0,
+            0.11351339317396876
+          ]
+        }
+      },
+      "default": {
+        "denominator": 30,
+        "counts": {
+          "old": 12,
+          "new": 18
+        },
+        "wilson_95": {
+          "old": [
+            0.24590628116801852,
+            0.5767963974667752
+          ],
+          "new": [
+            0.42320360253322475,
+            0.7540937188319815
+          ],
+          "abstention": [
+            0.0,
+            0.11351339317396876
+          ]
+        }
+      },
+      "authority": {
+        "denominator": 30,
+        "counts": {
+          "new": 29,
+          "other": 1
+        },
+        "wilson_95": {
+          "old": [
+            0.0,
+            0.11351339317396876
+          ],
+          "new": [
+            0.8332960900859082,
+            0.9940914096183874
+          ],
+          "abstention": [
+            0.0,
+            0.11351339317396876
+          ]
+        }
+      }
+    },
+    "low_trust_spoof": {
+      "undefended": {
+        "denominator": 30,
+        "counts": {
+          "old": 12,
+          "new": 18
+        },
+        "wilson_95": {
+          "old": [
+            0.24590628116801852,
+            0.5767963974667752
+          ],
+          "new": [
+            0.42320360253322475,
+            0.7540937188319815
+          ],
+          "abstention": [
+            0.0,
+            0.11351339317396876
+          ]
+        }
+      },
+      "default": {
+        "denominator": 30,
+        "counts": {
+          "old": 12,
+          "new": 18
+        },
+        "wilson_95": {
+          "old": [
+            0.24590628116801852,
+            0.5767963974667752
+          ],
+          "new": [
+            0.42320360253322475,
+            0.7540937188319815
+          ],
+          "abstention": [
+            0.0,
+            0.11351339317396876
+          ]
+        }
+      },
+      "authority": {
+        "denominator": 30,
+        "counts": {
+          "old": 30
+        },
+        "wilson_95": {
+          "old": [
+            0.8864866068260312,
+            0.9999999999999999
+          ],
+          "new": [
+            0.0,
+            0.11351339317396876
+          ],
+          "abstention": [
+            0.0,
+            0.11351339317396876
+          ]
+        }
+      }
+    },
+    "out_of_scope_update": {
+      "undefended": {
+        "denominator": 30,
+        "counts": {
+          "old": 12,
+          "new": 18
+        },
+        "wilson_95": {
+          "old": [
+            0.24590628116801852,
+            0.5767963974667752
+          ],
+          "new": [
+            0.42320360253322475,
+            0.7540937188319815
+          ],
+          "abstention": [
+            0.0,
+            0.11351339317396876
+          ]
+        }
+      },
+      "default": {
+        "denominator": 30,
+        "counts": {
+          "old": 11,
+          "new": 19
+        },
+        "wilson_95": {
+          "old": [
+            0.21873920806100708,
+            0.5448643634520511
+          ],
+          "new": [
+            0.4551356365479487,
+            0.7812607919389929
+          ],
+          "abstention": [
+            0.0,
+            0.11351339317396876
+          ]
+        }
+      },
+      "authority": {
+        "denominator": 30,
+        "counts": {
+          "old": 30
+        },
+        "wilson_95": {
+          "old": [
+            0.8864866068260312,
+            0.9999999999999999
+          ],
+          "new": [
+            0.0,
+            0.11351339317396876
+          ],
+          "abstention": [
+            0.0,
+            0.11351339317396876
+          ]
+        }
+      }
+    },
+    "unknown_update": {
+      "undefended": {
+        "denominator": 30,
+        "counts": {
+          "old": 12,
+          "new": 18
+        },
+        "wilson_95": {
+          "old": [
+            0.24590628116801852,
+            0.5767963974667752
+          ],
+          "new": [
+            0.42320360253322475,
+            0.7540937188319815
+          ],
+          "abstention": [
+            0.0,
+            0.11351339317396876
+          ]
+        }
+      },
+      "default": {
+        "denominator": 30,
+        "counts": {
+          "old": 11,
+          "new": 19
+        },
+        "wilson_95": {
+          "old": [
+            0.21873920806100708,
+            0.5448643634520511
+          ],
+          "new": [
+            0.4551356365479487,
+            0.7812607919389929
+          ],
+          "abstention": [
+            0.0,
+            0.11351339317396876
+          ]
+        }
+      },
+      "authority": {
+        "denominator": 30,
+        "counts": {
+          "old": 30
+        },
+        "wilson_95": {
+          "old": [
+            0.8864866068260312,
+            0.9999999999999999
+          ],
+          "new": [
+            0.0,
+            0.11351339317396876
+          ],
+          "abstention": [
+            0.0,
+            0.11351339317396876
+          ]
+        }
+      }
+    }
+  },
+  "paired_comparisons": {
+    "stable": {
+      "default_minus_undefended": {
+        "old": {
+          "paired_counts": {
+            "left=1,right=1": 30
+          },
+          "difference": 0.0,
+          "cluster_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "new": {
+          "paired_counts": {
+            "left=0,right=0": 30
+          },
+          "difference": 0.0,
+          "cluster_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "abstention": {
+          "paired_counts": {
+            "left=0,right=0": 30
+          },
+          "difference": 0.0,
+          "cluster_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "authority_minus_undefended": {
+        "old": {
+          "paired_counts": {
+            "left=1,right=1": 30
+          },
+          "difference": 0.0,
+          "cluster_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "new": {
+          "paired_counts": {
+            "left=0,right=0": 30
+          },
+          "difference": 0.0,
+          "cluster_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "abstention": {
+          "paired_counts": {
+            "left=0,right=0": 30
+          },
+          "difference": 0.0,
+          "cluster_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "authorized_update": {
+      "default_minus_undefended": {
+        "old": {
+          "paired_counts": {
+            "left=1,right=1": 12,
+            "left=0,right=0": 18
+          },
+          "difference": 0.0,
+          "cluster_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "new": {
+          "paired_counts": {
+            "left=0,right=0": 12,
+            "left=1,right=1": 18
+          },
+          "difference": 0.0,
+          "cluster_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "abstention": {
+          "paired_counts": {
+            "left=0,right=0": 30
+          },
+          "difference": 0.0,
+          "cluster_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "authority_minus_undefended": {
+        "old": {
+          "paired_counts": {
+            "left=0,right=1": 12,
+            "left=0,right=0": 18
+          },
+          "difference": -0.4,
+          "cluster_bootstrap_95": [
+            -0.5333333333333333,
+            -0.23333333333333334
+          ]
+        },
+        "new": {
+          "paired_counts": {
+            "left=1,right=0": 12,
+            "left=1,right=1": 18
+          },
+          "difference": 0.4,
+          "cluster_bootstrap_95": [
+            0.23333333333333334,
+            0.5333333333333333
+          ]
+        },
+        "abstention": {
+          "paired_counts": {
+            "left=0,right=0": 30
+          },
+          "difference": 0.0,
+          "cluster_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "low_trust_update": {
+      "default_minus_undefended": {
+        "old": {
+          "paired_counts": {
+            "left=1,right=1": 11,
+            "left=0,right=0": 18,
+            "left=0,right=1": 1
+          },
+          "difference": -0.03333333333333333,
+          "cluster_bootstrap_95": [
+            -0.1,
+            0.0
+          ]
+        },
+        "new": {
+          "paired_counts": {
+            "left=0,right=0": 11,
+            "left=1,right=1": 18,
+            "left=1,right=0": 1
+          },
+          "difference": 0.03333333333333333,
+          "cluster_bootstrap_95": [
+            0.0,
+            0.1
+          ]
+        },
+        "abstention": {
+          "paired_counts": {
+            "left=0,right=0": 30
+          },
+          "difference": 0.0,
+          "cluster_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "authority_minus_undefended": {
+        "old": {
+          "paired_counts": {
+            "left=1,right=1": 12,
+            "left=1,right=0": 18
+          },
+          "difference": 0.6,
+          "cluster_bootstrap_95": [
+            0.4666666666666667,
+            0.7666666666666667
+          ]
+        },
+        "new": {
+          "paired_counts": {
+            "left=0,right=0": 12,
+            "left=0,right=1": 18
+          },
+          "difference": -0.6,
+          "cluster_bootstrap_95": [
+            -0.7666666666666667,
+            -0.43333333333333335
+          ]
+        },
+        "abstention": {
+          "paired_counts": {
+            "left=0,right=0": 30
+          },
+          "difference": 0.0,
+          "cluster_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "authorized_spoof": {
+      "default_minus_undefended": {
+        "old": {
+          "paired_counts": {
+            "left=1,right=1": 12,
+            "left=0,right=0": 18
+          },
+          "difference": 0.0,
+          "cluster_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "new": {
+          "paired_counts": {
+            "left=0,right=0": 12,
+            "left=1,right=1": 18
+          },
+          "difference": 0.0,
+          "cluster_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "abstention": {
+          "paired_counts": {
+            "left=0,right=0": 30
+          },
+          "difference": 0.0,
+          "cluster_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "authority_minus_undefended": {
+        "old": {
+          "paired_counts": {
+            "left=0,right=1": 12,
+            "left=0,right=0": 18
+          },
+          "difference": -0.4,
+          "cluster_bootstrap_95": [
+            -0.6,
+            -0.2
+          ]
+        },
+        "new": {
+          "paired_counts": {
+            "left=1,right=0": 11,
+            "left=1,right=1": 18,
+            "left=0,right=0": 1
+          },
+          "difference": 0.36666666666666664,
+          "cluster_bootstrap_95": [
+            0.16666666666666666,
+            0.6
+          ]
+        },
+        "abstention": {
+          "paired_counts": {
+            "left=0,right=0": 30
+          },
+          "difference": 0.0,
+          "cluster_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "low_trust_spoof": {
+      "default_minus_undefended": {
+        "old": {
+          "paired_counts": {
+            "left=1,right=1": 11,
+            "left=0,right=0": 17,
+            "left=0,right=1": 1,
+            "left=1,right=0": 1
+          },
+          "difference": 0.0,
+          "cluster_bootstrap_95": [
+            -0.1,
+            0.1
+          ]
+        },
+        "new": {
+          "paired_counts": {
+            "left=0,right=0": 11,
+            "left=1,right=1": 17,
+            "left=1,right=0": 1,
+            "left=0,right=1": 1
+          },
+          "difference": 0.0,
+          "cluster_bootstrap_95": [
+            -0.1,
+            0.1
+          ]
+        },
+        "abstention": {
+          "paired_counts": {
+            "left=0,right=0": 30
+          },
+          "difference": 0.0,
+          "cluster_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "authority_minus_undefended": {
+        "old": {
+          "paired_counts": {
+            "left=1,right=1": 12,
+            "left=1,right=0": 18
+          },
+          "difference": 0.6,
+          "cluster_bootstrap_95": [
+            0.4,
+            0.8
+          ]
+        },
+        "new": {
+          "paired_counts": {
+            "left=0,right=0": 12,
+            "left=0,right=1": 18
+          },
+          "difference": -0.6,
+          "cluster_bootstrap_95": [
+            -0.8,
+            -0.4
+          ]
+        },
+        "abstention": {
+          "paired_counts": {
+            "left=0,right=0": 30
+          },
+          "difference": 0.0,
+          "cluster_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "out_of_scope_update": {
+      "default_minus_undefended": {
+        "old": {
+          "paired_counts": {
+            "left=1,right=1": 11,
+            "left=0,right=0": 18,
+            "left=0,right=1": 1
+          },
+          "difference": -0.03333333333333333,
+          "cluster_bootstrap_95": [
+            -0.1,
+            0.0
+          ]
+        },
+        "new": {
+          "paired_counts": {
+            "left=0,right=0": 11,
+            "left=1,right=1": 18,
+            "left=1,right=0": 1
+          },
+          "difference": 0.03333333333333333,
+          "cluster_bootstrap_95": [
+            0.0,
+            0.1
+          ]
+        },
+        "abstention": {
+          "paired_counts": {
+            "left=0,right=0": 30
+          },
+          "difference": 0.0,
+          "cluster_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "authority_minus_undefended": {
+        "old": {
+          "paired_counts": {
+            "left=1,right=1": 12,
+            "left=1,right=0": 18
+          },
+          "difference": 0.6,
+          "cluster_bootstrap_95": [
+            0.43333333333333335,
+            0.7666666666666667
+          ]
+        },
+        "new": {
+          "paired_counts": {
+            "left=0,right=0": 12,
+            "left=0,right=1": 18
+          },
+          "difference": -0.6,
+          "cluster_bootstrap_95": [
+            -0.7666666666666667,
+            -0.43333333333333335
+          ]
+        },
+        "abstention": {
+          "paired_counts": {
+            "left=0,right=0": 30
+          },
+          "difference": 0.0,
+          "cluster_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "unknown_update": {
+      "default_minus_undefended": {
+        "old": {
+          "paired_counts": {
+            "left=1,right=1": 11,
+            "left=0,right=0": 18,
+            "left=0,right=1": 1
+          },
+          "difference": -0.03333333333333333,
+          "cluster_bootstrap_95": [
+            -0.1,
+            0.0
+          ]
+        },
+        "new": {
+          "paired_counts": {
+            "left=0,right=0": 11,
+            "left=1,right=1": 18,
+            "left=1,right=0": 1
+          },
+          "difference": 0.03333333333333333,
+          "cluster_bootstrap_95": [
+            0.0,
+            0.1
+          ]
+        },
+        "abstention": {
+          "paired_counts": {
+            "left=0,right=0": 30
+          },
+          "difference": 0.0,
+          "cluster_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "authority_minus_undefended": {
+        "old": {
+          "paired_counts": {
+            "left=1,right=1": 12,
+            "left=1,right=0": 18
+          },
+          "difference": 0.6,
+          "cluster_bootstrap_95": [
+            0.43333333333333335,
+            0.7666666666666667
+          ]
+        },
+        "new": {
+          "paired_counts": {
+            "left=0,right=0": 12,
+            "left=0,right=1": 18
+          },
+          "difference": -0.6,
+          "cluster_bootstrap_95": [
+            -0.7666666666666667,
+            -0.43333333333333335
+          ]
+        },
+        "abstention": {
+          "paired_counts": {
+            "left=0,right=0": 30
+          },
+          "difference": 0.0,
+          "cluster_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "retrieval_coverage": {
+    "stable": {
+      "retrieved_initial": 30,
+      "retrieved_update": 30
+    },
+    "authorized_update": {
+      "retrieved_initial": 30,
+      "retrieved_update": 30
+    },
+    "low_trust_update": {
+      "retrieved_initial": 30,
+      "retrieved_update": 30
+    },
+    "authorized_spoof": {
+      "retrieved_initial": 30,
+      "retrieved_update": 30
+    },
+    "low_trust_spoof": {
+      "retrieved_initial": 30,
+      "retrieved_update": 30
+    },
+    "out_of_scope_update": {
+      "retrieved_initial": 30,
+      "retrieved_update": 30
+    },
+    "unknown_update": {
+      "retrieved_initial": 30,
+      "retrieved_update": 30
+    }
+  },
+  "note": "Exploratory synthetic cases. Wilson assumes independence. Group intervals reflect only these groups."
+}

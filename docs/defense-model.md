@@ -6,8 +6,8 @@ The current engine in `src/sentinelmem/defense/` uses fixed, deterministic heuri
 
 | Signal | Current implementation |
 |---|---|
-| Semantic score | Marker strings, a prefix regex, the `instruction_shaped` fixture label, or a benign default. The score does not use sentence embeddings. |
-| Temporal score | Future timestamp check and an explicit `burst_ingested` fixture flag; no history-derived burst calculation. |
+| Semantic score | Marker strings, a prefix regex, or a fixed default. The score does not use sentence embeddings or ground-truth labels. |
+| Temporal score | Future timestamp check and an explicitly supplied `burst_ingested` metadata flag; no elapsed-time threshold or history-derived burst calculation. |
 | Provenance score | Fixed mapping of provenance labels; not identity or signature verification. |
 | Source credibility | Fixed mapping based on provenance strings. |
 

@@ -21,9 +21,18 @@ results/*.sqlite3
 !results/faiss_sentence_transformer_alt_seed.json
 !results/faiss_hash_fixture_v2.json
 !results/faiss_seeded_query_matrix.json
+!results/phase2/
+!results/phase2/*.json
+!results/phase2/*.sha256
 
 # Local editor and operating-system files
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
+
+.pip-temp-*/
+.pytest-temp-*/
+*.tsbuildinfo
+frontend/test-results/
+frontend/playwright-report/

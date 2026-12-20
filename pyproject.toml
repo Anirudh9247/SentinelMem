@@ -14,8 +14,11 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8,<9", "ruff>=0.13,<1"]
+dev = ["langgraph>=0.2", "pytest>=8,<9", "ruff>=0.13,<1"]
 research = ["sentence-transformers==6.1.0"]
+mem0 = ["mem0ai==2.2.1"]
+langmem = ["langgraph>=0.2", "langmem>=0.0.30"]
+backends = ["mem0ai==2.2.1", "langgraph>=0.2", "langmem>=0.0.30"]
 
 [project.scripts]
 sentinelmem = "sentinelmem.cli:main"

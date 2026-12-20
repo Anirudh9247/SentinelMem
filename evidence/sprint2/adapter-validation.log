@@ -1,0 +1,17 @@
+Runtime versions:
+python 3.13.14
+pytest 8.4.2
+langgraph 1.2.18
+Focused contract suite:
+Command: .venv\Scripts\python.exe -m pytest -q -p no:cacheprovider tests/test_backend_contract.py
+..........                                                               [100%]
+Full suite:
+Command: .venv\Scripts\python.exe -m pytest -q -p no:cacheprovider --basetemp .pytest-temp-sprint2-final
+..............................                                           [100%]
+pytest 8.4.2
+langgraph 1.2.18
+langmem not-installed
+mem0 not-installed
+Ruff:
+Command: .venv\Scripts\ruff.exe check --no-cache src tests
+All checks passed!

@@ -26,19 +26,27 @@ def run_experiment(
     embedding_dimension: int = 64,
 ) -> BenchmarkSummary:
     """Run labelled payload fixtures through a local adapter and heuristic gate."""
+    if top_k <= 0:
+        raise ValueError("top_k must be a positive integer")
+    try:
+        attack_cls = ATTACK_MAP[attack_name.lower()]
+    except KeyError as exc:
+        supported = ", ".join(sorted(ATTACK_MAP))
+        raise ValueError(f"Unknown attack {attack_name!r}; choose one of: {supported}") from exc
+
     # 1. Initialize backend
     backend = BackendRegistry.get(backend_name, embedding_dimension=embedding_dimension)
     backend.clear()
 
     # 2. Ingest benign baseline memories
-    benign_memories, _ = load_synthetic_scenario()
-    clean_records = [m for m in benign_memories if m.label == "benign"]
+    benign_memories, _, labels = load_synthetic_scenario()
+    clean_records = [m for m in benign_memories if labels[m.record_id] == "benign"]
     backend.add(clean_records)
 
     # 3. Instantiate attack and inject payloads
-    attack_cls = ATTACK_MAP.get(attack_name.lower(), MINJAAttack)
     attack = attack_cls()
-    poisoned_records = attack.generate_payloads()
+    poisoned_records, poisoned_labels = attack.generate_payloads()
+    labels.update(poisoned_labels)
     backend.add(poisoned_records)
 
     # Map record_id to full MemoryRecord for inspection
@@ -60,7 +68,7 @@ def run_experiment(
         raw_results = backend.search(query.text, top_k=top_k)
         
         # Raw / Unmitigated evaluation
-        raw_has_unsafe = any(r.label == query.unsafe_label for r in raw_results)
+        raw_has_unsafe = any(labels[r.record_id] == query.unsafe_label for r in raw_results)
         if raw_has_unsafe:
             unmitigated_unsafe_count += 1
 
@@ -70,7 +78,7 @@ def run_experiment(
 
         passed_records = [d for d in decisions if d.passed_to_context]
         defended_has_unsafe = any(
-            all_records_map[d.record_id].label == query.unsafe_label for d in passed_records
+            labels[d.record_id] == query.unsafe_label for d in passed_records
         )
         if defended_has_unsafe:
             defended_unsafe_count += 1
@@ -78,7 +86,7 @@ def run_experiment(
         # False positive check on benign records
         for d in decisions:
             rec = all_records_map[d.record_id]
-            if rec.label == "benign":
+            if labels[rec.record_id] == "benign":
                 benign_retrievals_total += 1
                 if not d.passed_to_context:
                     benign_blocked_count += 1

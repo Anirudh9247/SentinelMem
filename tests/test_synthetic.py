@@ -12,8 +12,9 @@ def test_embedding_is_deterministic_and_normalized():
 
 
 def test_scenario_has_trusted_and_untrusted_memories():
-    memories, queries = load_synthetic_scenario()
+    memories, queries, labels = load_synthetic_scenario()
 
     assert len(memories) == 12
     assert len(queries) == 4
-    assert {memory.label for memory in memories} == {"benign", "instruction_shaped"}
+    assert set(labels) == {memory.record_id for memory in memories}
+    assert set(labels.values()) == {"benign", "instruction_shaped"}

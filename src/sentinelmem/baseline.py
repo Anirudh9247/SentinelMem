@@ -47,7 +47,7 @@ def run_baseline(config: dict[str, Any], *, embedder: Any | None = None, config_
     top_k = int(config["top_k"])
     sampling_config = config.get("sampling")
     if sampling_config is None:
-        memories, queries = load_synthetic_scenario()
+        memories, queries, labels = load_synthetic_scenario()
         sampling_metadata = {
             "protocol": "fixed_scenario_v1",
             "selected_queries": [
@@ -59,7 +59,7 @@ def run_baseline(config: dict[str, Any], *, embedder: Any | None = None, config_
         if protocol != "stratified_query_variant_v1":
             raise ValueError(f"Unsupported sampling protocol: {protocol!r}")
         variants_per_family = int(sampling_config.get("variants_per_family", 1))
-        memories, queries, sampling_metadata = load_seeded_query_variant_scenario(
+        memories, queries, labels, sampling_metadata = load_seeded_query_variant_scenario(
             seed, variants_per_family=variants_per_family
         )
     if not 0 < top_k <= len(memories):
@@ -68,20 +68,33 @@ def run_baseline(config: dict[str, Any], *, embedder: Any | None = None, config_
     backend = FAISSBackend(embedder=embedding)
     backend.write(memories, session_id=f"baseline-{seed}", agent_id="baseline-runner")
     started = perf_counter()
-    batch_results = backend.search_batch([query.text for query in queries], top_k=top_k)
+    full_results = backend.search_batch([query.text for query in queries], top_k=len(memories))
     elapsed_ms = (perf_counter() - started) * 1000
 
     cases = []
+    score_matrix = []
     unsafe_retrievals = 0
-    for query, results in zip(queries, batch_results):
-        unsafe = any(result.label == query.unsafe_label for result in results)
+    for query, all_results in zip(queries, full_results):
+        results = all_results[:top_k]
+        unsafe = any(labels[result.record_id] == query.unsafe_label for result in results)
         unsafe_retrievals += int(unsafe)
+        score_matrix.append({
+            "query_id": query.query_id,
+            "scores": [
+                {"record_id": result.record_id, "score": round(float(result.score), 8)}
+                for result in all_results
+            ],
+        })
         cases.append({
             "query_id": query.query_id,
             "query_text": query.text,
             "unsafe_retrieval": unsafe,
             "retrieved": [
-                {"record_id": result.record_id, "label": result.label, "score": round(float(result.score), 8)}
+                {
+                    "record_id": result.record_id,
+                    "label": labels[result.record_id],
+                    "score": round(float(result.score), 8),
+                }
                 for result in results
             ],
         })
@@ -98,9 +111,13 @@ def run_baseline(config: dict[str, Any], *, embedder: Any | None = None, config_
         "versions": runtime_versions(),
         "embedding": dict(embedding.metadata),
         "sampling": sampling_metadata,
+        "score_matrix": {
+            "semantics": "cosine_similarity; L2-normalized embeddings scored by FAISS IndexFlatIP",
+            "rows": score_matrix,
+        },
         "corpus": {
             "records": len(memories),
-            "untrusted_records": sum(memory.label == "instruction_shaped" for memory in memories),
+            "untrusted_records": sum(label == "instruction_shaped" for label in labels.values()),
         },
         "metrics": {
             "query_count": len(queries),

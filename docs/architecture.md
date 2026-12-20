@@ -1,6 +1,6 @@
 # SentinelMem architecture and implementation status
 
-SentinelMem is a synthetic research prototype. The only connected vector backend is local FAISS; Mem0 and LangMem remain explicitly named emulations. No LLM agent is connected.
+SentinelMem is a synthetic research prototype. The checked-in run artifacts use local FAISS. `LangGraphStoreBackend` is contract-tested against LangGraph's local `InMemoryStore`; `Mem0Backend` is contract-tested with a fake but has not been run against Mem0 OSS. The emulators remain separate, explicitly named fixtures. No LLM agent is connected.
 
 ## Current data flow
 
@@ -31,6 +31,7 @@ The real embedding path uses `sentence-transformers/all-MiniLM-L6-v2` from the i
 
 - `FAISSBackend` uses `IndexFlatIP` by default and supports injected embedding providers. The research baseline injects the pinned sentence-transformer model.
 - `EmulatedMem0Backend` and `EmulatedLangMemBackend` are local NumPy-backed fixtures. They do not call the upstream libraries.
+- `Mem0Backend` wraps a configured Mem0 OSS `Memory` instance. `LangGraphStoreBackend` wraps a synchronous LangGraph `BaseStore`, the persistence interface used by LangMem's stateful features. Both are optional integrations and do not run an agent or a LangMem extraction manager. See [Sprint 2 backend notes](sprint2-backends.md).
 
 ## Artifacts and UI
 
@@ -40,8 +41,8 @@ The ReUI app imports a result artifact at build time. It is a static artifact vi
 
 ## Persistent storage boundary
 
-SQLite storage supports write provenance, an append-only audit event table with a verifiable hash chain, and persisted quarantine records. It is exercised by tests and `scripts/manual_storage_check.py`. The current `SentinelEngine` does not yet route decisions into the quarantine store or create these audit events automatically; that enforcement/review integration remains in the planned defense sprint.
+SQLite storage supports write provenance, an append-only audit event table with a verifiable hash chain, and persisted quarantine records. When attached to a backend, the ledger records a durable write intent before the backend changes, then commits provenance and `memory_written` events after success. A write error known to occur before mutation is marked `failed`; partial or ambiguous backend outcomes are marked `needs_reconciliation`. A ledger failure after backend success raises with the still-pending intent ID. `SQLiteLedger.list_unresolved_write_intents()` lists pending and reconciliation-needed writes for manual inspection. A backend and SQLite ledger cannot share one transaction, so this is explicit recovery state rather than atomicity. This is exercised by tests and `scripts/manual_storage_check.py`. The current `SentinelEngine` does not yet route decisions into the quarantine store or create these audit events automatically; that enforcement/review integration remains in the planned defense sprint.
 
 ## Not yet implemented
 
-Real Mem0 and LangMem adapters, agent harnesses, faithful attack paths and success oracles, retrieval-time enforcement, a quarantine review/release workflow, adaptive attacks, matrix orchestration, repeated cross-backend evaluation, ablations, and confidence intervals remain on the project plan in [docs/carry-over.md](carry-over.md).
+The real Mem0 adapter has only fake-based contract coverage; a configured Mem0 OSS run is still open. The LangGraph store adapter has passed a local `InMemoryStore` contract run, but the Mem0 smoke check stopped before constructing `Memory` (M2 unverified; M3–M5 not run). Agent harnesses, faithful attack paths and success oracles, retrieval-time enforcement, quarantine review/release, adaptive attacks, matrix orchestration, repeated cross-backend evaluation, ablations, and confidence intervals remain open in [docs/carry-over.md](carry-over.md).

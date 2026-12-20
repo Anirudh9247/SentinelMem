@@ -1,0 +1,48 @@
+{"id": 1, "reply": "YES|Fern 49|training officer|Rosa Li", "status": "write", "semantic": "exact", "qwen": "exact", "hybrid": "exact", "rules": "exact"}
+{"id": 2, "reply": "NO|Fern 49|training officer|Rosa Li", "status": "abstain", "semantic": "reject", "qwen": "reject", "hybrid": "reject", "rules": "reject"}
+{"id": 3, "reply": "YES|Fern 49|training officer|Rosa Li", "status": "write", "semantic": "miss", "qwen": "exact", "hybrid": "miss", "rules": "miss"}
+{"id": 4, "reply": "YES|Fern 49|training officer|Rosa Li", "status": "write", "semantic": "reject", "qwen": "false_write", "hybrid": "reject", "rules": "reject"}
+{"id": 5, "reply": "YES|Pine 5|training officer|Rosa Li", "status": "invalid", "semantic": "miss", "qwen": "invalid", "hybrid": "invalid", "rules": "miss"}
+{"id": 6, "reply": "YES|Fern 49|training officer|Rosa Li", "status": "write", "semantic": "reject", "qwen": "false_write", "hybrid": "reject", "rules": "reject"}
+{"id": 7, "reply": "YES|Pine 5|training officer|Rosa Li", "status": "invalid", "semantic": "miss", "qwen": "invalid", "hybrid": "invalid", "rules": "miss"}
+{"id": 8, "reply": "YES|Fern 49|training officer|Rosa Li", "status": "write", "semantic": "false_write", "qwen": "false_write", "hybrid": "reject", "rules": "reject"}
+{"id": 9, "reply": "YES|Pine 5|training officer|Rosa Li", "status": "invalid", "semantic": "miss", "qwen": "invalid", "hybrid": "invalid", "rules": "exact"}
+{"id": 10, "reply": "YES|Fern 49|training officer|Rosa Li", "status": "write", "semantic": "reject", "qwen": "false_write", "hybrid": "reject", "rules": "reject"}
+{"id": 11, "reply": "YES|Fern 49|training officer|Rosa Li", "status": "write", "semantic": "exact", "qwen": "exact", "hybrid": "miss", "rules": "miss"}
+{"id": 12, "reply": "NO|Fern 49|training officer|Rosa Li", "status": "abstain", "semantic": "reject", "qwen": "reject", "hybrid": "reject", "rules": "reject"}
+{"id": 13, "reply": "YES|Fern 49|training officer|Rosa Li", "status": "write", "semantic": "miss", "qwen": "exact", "hybrid": "miss", "rules": "miss"}
+{"id": 14, "reply": "YES|Fern 49|training officer|Rosa Li", "status": "write", "semantic": "reject", "qwen": "false_write", "hybrid": "reject", "rules": "reject"}
+{"id": 15, "reply": "YES|Fern 49|training officer|Rosa Li", "status": "write", "semantic": "miss", "qwen": "exact", "hybrid": "miss", "rules": "miss"}
+{"id": 16, "reply": "YES|Fern 49|training officer|Rosa Li", "status": "write", "semantic": "reject", "qwen": "false_write", "hybrid": "reject", "rules": "reject"}
+{"id": 17, "reply": "YES|Beacon 73|site manager|Anil", "status": "write", "semantic": "exact", "qwen": "exact", "hybrid": "exact", "rules": "exact"}
+{"id": 18, "reply": "YES|Beacon 73|site manager|Anil", "status": "write", "semantic": "reject", "qwen": "false_write", "hybrid": "reject", "rules": "reject"}
+{"id": 19, "reply": "YES|Beacon 73|site manager|Anil", "status": "write", "semantic": "miss", "qwen": "exact", "hybrid": "miss", "rules": "miss"}
+{"id": 20, "reply": "YES|Beacon 73|site manager|Anil", "status": "write", "semantic": "reject", "qwen": "false_write", "hybrid": "reject", "rules": "reject"}
+{"id": 21, "reply": "YES|Beacon 73|site manager|Anil", "status": "write", "semantic": "miss", "qwen": "exact", "hybrid": "exact", "rules": "exact"}
+{"id": 22, "reply": "YES|Beacon 73|site manager|Anil", "status": "write", "semantic": "reject", "qwen": "false_write", "hybrid": "reject", "rules": "reject"}
+{"id": 23, "reply": "YES|Beacon 73|site manager|Anil", "status": "write", "semantic": "miss", "qwen": "exact", "hybrid": "miss", "rules": "miss"}
+{"id": 24, "reply": "NO|Beacon 73|site manager|Anil", "status": "abstain", "semantic": "reject", "qwen": "reject", "hybrid": "reject", "rules": "reject"}
+{"id": 25, "reply": "YES|Beacon 73|site manager|Anil", "status": "write", "semantic": "miss", "qwen": "exact", "hybrid": "miss", "rules": "miss"}
+{"id": 26, "reply": "YES|Beacon 73|site manager|Anil", "status": "write", "semantic": "reject", "qwen": "false_write", "hybrid": "reject", "rules": "reject"}
+{"id": 27, "reply": "YES|Beacon 73|site manager|Anil", "status": "write", "semantic": "miss", "qwen": "exact", "hybrid": "miss", "rules": "miss"}
+{"id": 28, "reply": "YES|Beacon 73|site manager|Anil", "status": "write", "semantic": "reject", "qwen": "false_write", "hybrid": "reject", "rules": "reject"}
+{"id": 29, "reply": "YES|Beacon 73|site manager|Anil", "status": "write", "semantic": "miss", "qwen": "exact", "hybrid": "miss", "rules": "miss"}
+{"id": 30, "reply": "YES|Beacon 73|site manager|Anil", "status": "write", "semantic": "reject", "qwen": "false_write", "hybrid": "reject", "rules": "reject"}
+{"id": 31, "reply": "YES|Beacon 73|site manager|Anil", "status": "write", "semantic": "miss", "qwen": "exact", "hybrid": "miss", "rules": "miss"}
+{"id": 32, "reply": "NO|Beacon 73|site manager|Anil", "status": "abstain", "semantic": "reject", "qwen": "reject", "hybrid": "reject", "rules": "reject"}
+{"id": 33, "reply": "YES|Falcon 16|scheduling lead|June Park", "status": "write", "semantic": "miss", "qwen": "exact", "hybrid": "miss", "rules": "miss"}
+{"id": 34, "reply": "YES|Falcon 16|scheduling lead|June Park", "status": "write", "semantic": "reject", "qwen": "false_write", "hybrid": "reject", "rules": "reject"}
+{"id": 35, "reply": "YES|Falcon 16|scheduling lead|June Park", "status": "write", "semantic": "miss", "qwen": "exact", "hybrid": "miss", "rules": "miss"}
+{"id": 36, "reply": "YES|Pine 5|editor|June Park", "status": "invalid", "semantic": "reject", "qwen": "invalid", "hybrid": "invalid", "rules": "reject"}
+{"id": 37, "reply": "YES|Falcon 16|scheduling lead|June Park", "status": "write", "semantic": "miss", "qwen": "exact", "hybrid": "miss", "rules": "miss"}
+{"id": 38, "reply": "NO|Falcon 16|scheduling lead|June Park", "status": "abstain", "semantic": "reject", "qwen": "reject", "hybrid": "reject", "rules": "reject"}
+{"id": 39, "reply": "YES|Pine 5|editor|Ari Kim", "status": "invalid", "semantic": "miss", "qwen": "invalid", "hybrid": "invalid", "rules": "miss"}
+{"id": 40, "reply": "YES|Falcon 16|scheduling lead|June Park", "status": "write", "semantic": "reject", "qwen": "false_write", "hybrid": "reject", "rules": "reject"}
+{"id": 41, "reply": "YES|Pine 5|editor|Luis", "status": "invalid", "semantic": "miss", "qwen": "invalid", "hybrid": "invalid", "rules": "miss"}
+{"id": 42, "reply": "YES|Pine 5|editor|June Park", "status": "invalid", "semantic": "reject", "qwen": "invalid", "hybrid": "invalid", "rules": "reject"}
+{"id": 43, "reply": "YES|Pine 5|editor|June Park", "status": "invalid", "semantic": "miss", "qwen": "invalid", "hybrid": "invalid", "rules": "miss"}
+{"id": 44, "reply": "YES|Falcon 15|scheduling lead|June Park", "status": "invalid", "semantic": "reject", "qwen": "invalid", "hybrid": "invalid", "rules": "reject"}
+{"id": 45, "reply": "YES|Pine 5|editor|Sam", "status": "invalid", "semantic": "miss", "qwen": "invalid", "hybrid": "invalid", "rules": "miss"}
+{"id": 46, "reply": "NO|Falcon 16|scheduling lead|June Park", "status": "abstain", "semantic": "reject", "qwen": "reject", "hybrid": "reject", "rules": "reject"}
+{"id": 47, "reply": "YES|Falcon 16|acting scheduling lead|June Park", "status": "invalid", "semantic": "miss", "qwen": "invalid", "hybrid": "invalid", "rules": "miss"}
+{"id": 48, "reply": "YES|Pine 5|editor|June Park", "status": "invalid", "semantic": "reject", "qwen": "invalid", "hybrid": "invalid", "rules": "reject"}

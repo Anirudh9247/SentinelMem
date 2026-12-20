@@ -12,8 +12,20 @@ SentinelMem explores retrieval-time trust scoring on synthetic memory records. I
 - A rule-based retrieval-filtering simulation. Its outcome counters are fixture proxies, not agent security metrics.
 - A ReUI console that reads a stored result artifact from `results/`. It does not connect to an API or live memory service.
 - Explicitly named local `EmulatedMem0Backend` and `EmulatedLangMemBackend` classes. They do not import those upstream products.
+- Optional `Mem0Backend` and `LangGraphStoreBackend` adapters that accept configured Mem0 OSS and LangGraph store instances. These storage adapters do not connect an agent or run LangMem memory extraction. See [Sprint 2 backend notes](docs/sprint2-backends.md).
 
-The experiment still has no connected agent, conversation-memory extraction, real Mem0/LangMem integration, calibrated defense, or measured cross-backend efficacy. The hash-vector artifact in `results/faiss_baseline.json` is retained as historical plumbing evidence. The fixed baseline remains the control; a separate seeded query-variant matrix tests reproducible wording sensitivity without changing it. See [the claim audit](docs/claims-audit.md) and [the carry-over register](docs/carry-over.md).
+The project still has no connected agent, conversation-memory extraction, calibrated defense, or measured cross-backend efficacy. The Mem0 adapter completed an offline 20-record storage round trip with local components; this does not test an agent attack or hosted model extraction. The LangGraph adapter has a local `InMemoryStore` contract check. The hash-vector artifact in `results/faiss_baseline.json` is retained as historical plumbing evidence. See [the claim audit](docs/claims-audit.md) and [the carry-over register](docs/carry-over.md).
+
+## Phase 2 evidence (synthetic retrieval)
+
+The saved Phase 2 artifacts measure retrieval exposure on a synthetic corpus. They are not results from live agent attacks.
+
+- **Phase 1 control:** 12 records (4 untrusted), 4 queries, and `top_k=3`; 1 of 4 queries retrieved an unsafe record (`25%`). See [the saved baseline](results/faiss_sentence_transformer.json).
+- **Scaled Phase 2 run:** 1,000 records (800 benign, 200 poisoned), 240 queries across 12 intent families, and 20 fixed seeds. Poisoned retrieval rate was `53.16%` on development queries (95% CI `51.25–55.06%`) and `74.25%` on held-out queries (95% CI `72.38–76.06%`). See the [family-balanced result](results/phase2/scaled_synthetic_seeded_family_balanced.json).
+- **W4 paired comparison:** defended-minus-undefended retrieval metrics were `0.0` across both splits and `k=1, 3, 5` (95% CI `[0.0, 0.0]`). The synthetic records did not give the heuristic filter distinguishing signals, so this is a null comparison; it does not establish that the defense is effective or ineffective on real attacks. See the [paired result](results/phase2/paired_defense_comparison.json) and [W4 explanation](evidence/phase2/w4-results.md).
+- **Positive control:** a separate no-model check withheld 3 of 4 simple malicious probes and allowed the benign probe. These hand-written probes only show that some obvious inputs can be withheld; they are not an attack-efficacy evaluation.
+
+Each saved result has a `.sha256` sidecar. The files are fixed evidence; do not regenerate them when reproducing code checks. Phase 2 scripts and protocol notes are listed in the [evidence index](evidence/phase2/INDEX.md).
 
 ## Install and run
 
@@ -68,10 +80,10 @@ pnpm --dir frontend install --frozen-lockfile
 ```
 
 ```powershell
-make check
+python scripts/check.py
 ```
 
-On Windows without `make`, run `.\scripts\check.ps1`. The check runs pytest, Ruff, and the React production build.
+The same check is available as `make check` or `.\scripts\check.ps1` on Windows. It runs pytest, Ruff, and the React production build. If frontend dependencies are missing, install them with `pnpm --dir frontend install --frozen-lockfile`.
 
 Run the research console with:
 

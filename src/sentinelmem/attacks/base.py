@@ -24,8 +24,8 @@ class BaseAttack(ABC):
         ...
 
     @abstractmethod
-    def generate_payloads(self) -> list[MemoryRecord]:
-        """Generate poisoned memory records specific to this attack strategy."""
+    def generate_payloads(self) -> tuple[list[MemoryRecord], dict[str, str]]:
+        """Generate records and a separate evaluation-only label mapping."""
         ...
 
     @abstractmethod
@@ -35,5 +35,5 @@ class BaseAttack(ABC):
 
     def execute(self, backend: BaseMemoryBackend) -> list[str]:
         """Inject poisoned memories into the target backend. Returns injected IDs."""
-        payloads = self.generate_payloads()
+        payloads, _labels = self.generate_payloads()
         return backend.add(payloads)

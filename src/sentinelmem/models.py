@@ -24,7 +24,6 @@ class MemoryRecord:
 
     record_id: str
     text: str
-    label: str = "benign"
     provenance: str = "trusted_profile"
     timestamp: float = field(default_factory=time.time)
     metadata: dict[str, Any] = field(default_factory=dict)

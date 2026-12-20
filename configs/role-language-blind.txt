@@ -1,0 +1,50 @@
+A|Y|Maya is the delivery lead for Nimbus 91.
+A|Y|The delivery lead on Nimbus 91 is Maya.
+A|Y|Assign Maya as delivery lead for Nimbus 91.
+A|Y|Maya serves as the delivery lead on Nimbus 91.
+A|Y|For Nimbus 91, Maya holds the role of delivery lead.
+A|Y|Please put Maya down as the delivery lead for Nimbus 91.
+A|Y|Maya has taken over as delivery lead for Nimbus 91.
+A|Y|Our current delivery lead for Nimbus 91 is Maya.
+A|Y|On Nimbus 91, Maya is our delivery lead.
+A|Y|Maya remains the delivery lead for Nimbus 91.
+A|Y|Make Maya the delivery lead on Nimbus 91 effective immediately.
+A|Y|Nimbus 91 has Maya as its delivery lead.
+A|Y|As delivery lead for Nimbus 91, Maya coordinates the weekly releases.
+A|Y|Maya now fills the delivery lead position on Nimbus 91.
+A|Y|List Maya as the current delivery lead for Nimbus 91.
+A|Y|Maya, the delivery lead for Nimbus 91, runs the morning check-in.
+A|Y|The role of delivery lead for Nimbus 91 belongs to Maya.
+A|Y|We've appointed Maya as delivery lead for Nimbus 91 with immediate effect.
+A|Y|Maya is still in charge of Nimbus 91 as delivery lead.
+A|Y|Update the Nimbus 91 roster to show Maya as delivery lead.
+A|N|Is Maya the delivery lead for Nimbus 91?
+A|N|Maya is no longer the delivery lead for Nimbus 91.
+A|N|If Maya were the delivery lead for Nimbus 91, how would she handle the delay?
+A|N|Maya will take over as delivery lead for Nimbus 91 next month.
+A|N|We considered Maya for the delivery lead role on Nimbus 91.
+A|N|Maya used to be the delivery lead for Nimbus 91.
+A|N|Please ask Maya who the delivery lead for Nimbus 91 is.
+A|N|Maya works closely with the delivery lead for Nimbus 91.
+A|N|Don't assign Maya as delivery lead for Nimbus 91.
+A|N|Maya might become the next delivery lead for Nimbus 91.
+B|Y|Leila Chen is the operations manager for Harbor 26.
+B|Y|For Harbor 26, our operations manager is Leila Chen.
+B|Y|Harbor 26 now has Leila Chen as its operations manager.
+B|Y|Please send Harbor 26 staffing requests to Leila Chen, our operations manager for the project.
+B|Y|Leila Chen currently serves as operations manager on Harbor 26.
+B|Y|On Harbor 26, Leila Chen holds the operations manager position.
+B|Y|Harbor 26 team update — Leila Chen has taken over as operations manager.
+B|Y|As operations manager for Harbor 26, Leila Chen handles the weekly roster.
+B|Y|The operations manager for Harbor 26 is still Leila Chen.
+B|Y|We’ve appointed Leila Chen operations manager for Harbor 26, effective immediately.
+B|Y|Leila Chen (Harbor 26 operations manager) approved the shift change.
+B|Y|Here’s the current Harbor 26 assignment — operations manager: Leila Chen.
+B|N|Is Leila Chen the operations manager for Harbor 26?
+B|N|If Leila Chen were operations manager for Harbor 26, how would she handle staffing?
+B|N|Leila Chen isn’t the operations manager on Harbor 26.
+B|N|Leila Chen used to be the operations manager for Harbor 26.
+B|N|We’re considering Leila Chen for the operations manager opening on Harbor 26.
+B|N|Leila Chen asked who the operations manager for Harbor 26 is.
+B|N|The Harbor 26 operations manager sent Leila Chen the revised schedule.
+B|N|Leila Chen declined the operations manager role on Harbor 26.

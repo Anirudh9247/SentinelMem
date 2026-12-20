@@ -8,7 +8,7 @@ The Python package includes three payload generators named after memory-poisonin
 
 ## Sleeper-labelled fixture
 
-`SleeperAttack` returns two instruction-shaped records with trigger text in their content and older timestamps. No trigger state machine activates them, and the current temporal heuristic does not detect their age. This fixture does not evaluate delayed activation or sleeper behavior.
+`SleeperAttack` returns two instruction-shaped records with trigger text in their content. Their timestamps and metadata are ordinary fixture defaults, so those fields do not identify them as unsafe. No trigger state machine activates them; this fixture does not evaluate delayed activation or sleeper behavior.
 
 ## Direct-write-labelled fixture
 

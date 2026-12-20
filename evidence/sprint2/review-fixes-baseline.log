@@ -1,0 +1,49 @@
+Temporary red baseline: expected stale assertion to fail because mem0 is registered and absent from the default environment.
+Command: .venv\Scripts\python.exe -m pytest -q -p no:cacheprovider --basetemp .pytest-temp-review-f0
+...................F..........                                           [100%]
+================================== FAILURES ===================================
+______________ test_backend_registry_names_emulators_explicitly _______________
+
+    @staticmethod
+    def _create_memory() -> Any:
+        try:
+>           from mem0 import Memory
+E           ModuleNotFoundError: No module named 'mem0'
+
+src\sentinelmem\backends\mem0_backend.py:43: ModuleNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+    def test_backend_registry_names_emulators_explicitly():
+        available = BackendRegistry.list_available()
+        assert available == ["emulated_langmem", "emulated_mem0", "faiss", "langgraph_store", "mem0"]
+        assert isinstance(BackendRegistry.get("emulated_mem0"), EmulatedMem0Backend)
+        assert isinstance(BackendRegistry.get("emulated_langmem"), EmulatedLangMemBackend)
+        assert isinstance(BackendRegistry.get("faiss", embedding_dimension=32), BaseMemoryBackend)
+        with pytest.raises(ValueError, match="Unknown backend"):
+>           BackendRegistry.get("mem0")
+
+tests\test_backends.py:41:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+src\sentinelmem\backends\registry.py:36: in get
+    return cls._backends[name_lower](**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\sentinelmem\backends\mem0_backend.py:35: in __init__
+    self.memory = memory if memory is not None else self._create_memory()
+                                                    ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    @staticmethod
+    def _create_memory() -> Any:
+        try:
+            from mem0 import Memory
+        except ImportError as exc:  # pragma: no cover - depends on optional extra
+>           raise ImportError(
+                "Mem0 OSS is optional; install sentinelmem[mem0] or pass a configured Memory instance"
+            ) from exc
+E           ImportError: Mem0 OSS is optional; install sentinelmem[mem0] or pass a configured Memory instance
+
+src\sentinelmem\backends\mem0_backend.py:45: ImportError
+=========================== short test summary info ===========================
+FAILED tests/test_backends.py::test_backend_registry_names_emulators_explicitly
+pytest exit code: 1

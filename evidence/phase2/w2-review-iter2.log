@@ -1,0 +1,19 @@
+W2 blind review iter2
+Date: 2026-10-31
+Scope: src/sentinelmem/baseline.py, tests/test_full_score_matrix_artifact.py, .gitignore, results/phase2/phase1_full_score_matrix.json and .sha256. No edits made to reviewed files.
+
+Findings
+
+MAJOR: results/phase2/phase1_full_score_matrix.json.sha256 is absent. The regression test reads this required sidecar, so the checked-in artifact set is incomplete and a fresh test run cannot pass until the sidecar is supplied. Artifact SHA-256 computed during review: 601FEA5B30F06A6DA73FB7EC6893996A56679EC6F25B56A6A60FC77868D04CFA.
+
+MINOR: The test compares query IDs against IDs loaded from the scenario (query.query_id for query in queries) rather than asserting the fixed literal IDs q01–q04. This detects row/query mismatch but would follow an unintended scenario ID change, weakening the requested exact-fixed-query regression.
+
+Confirmed: artifact has four query rows, each with 12 distinct corpus record IDs; it states cosine similarity over L2-normalized embeddings scored with FAISS IndexFlatIP. The retrieval signature compares all saved top-k rows with the legacy artifact after rounding scores to six decimals. The legacy Phase 1 artifact results/faiss_sentence_transformer.json is unchanged in the working tree. Search ordering is represented in FAISS result order and no instability was observed from the saved artifact. Data is the fixed synthetic scenario; no obvious leakage found.
+
+Checks (HF_HUB_OFFLINE=1)
+
+1. .venv\Scripts\python.exe scripts/check.py — FAIL, exit 1. 64 passed, 8 errors; errors stem from Windows permission denial scanning <USER_PROFILES>\aniru\AppData\Local\Temp\pytest-of-aniru. No failure points to W2 files.
+2. pnpm --dir frontend exec playwright test tests/responsive.spec.ts — FAIL, exit 1. EPERM accessing frontend/test-results and playwright command unavailable.
+3. .venv\Scripts\python.exe -m pytest -q tests/test_full_score_matrix_artifact.py — PASS, 1 passed. Pytest emitted a cache permission warning for .pytest_cache.
+
+Gate: not ready for one W2 commit while the required hash sidecar is absent. Review does not validate unrelated repository state or broader UI behavior beyond the requested commands.

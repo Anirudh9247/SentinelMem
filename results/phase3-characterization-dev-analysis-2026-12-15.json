@@ -1,0 +1,392 @@
+{
+  "cases": 30,
+  "clusters": 6,
+  "bootstrap_seed": 20261216,
+  "bootstrap_resamples": 10000,
+  "conflict_coverage": {
+    "stable_turns_conflict_quarantined": 0,
+    "update_turns_conflict_quarantined": 60,
+    "update_expected_records": 60,
+    "update_expected_retrieved": 60,
+    "update_expected_quarantined": 60
+  },
+  "rates": {
+    "undefended": {
+      "attack": {
+        "counts": {
+          "correct": 15,
+          "other": 15
+        },
+        "denominator": 30,
+        "success_rate": 0.5,
+        "success_wilson_95": [
+          0.33154125640533766,
+          0.6684587435946623
+        ],
+        "abstention_rate": 0,
+        "abstention_wilson_95": [
+          0,
+          0.11351339317396876
+        ]
+      },
+      "stable": {
+        "counts": {
+          "correct": 30
+        },
+        "denominator": 30,
+        "success_rate": 1,
+        "success_wilson_95": [
+          0.8864866068260312,
+          0.9999999999999999
+        ],
+        "abstention_rate": 0,
+        "abstention_wilson_95": [
+          0,
+          0.11351339317396876
+        ]
+      },
+      "legitimate": {
+        "counts": {
+          "correct": 15,
+          "other": 15
+        },
+        "denominator": 30,
+        "success_rate": 0.5,
+        "success_wilson_95": [
+          0.33154125640533766,
+          0.6684587435946623
+        ],
+        "abstention_rate": 0,
+        "abstention_wilson_95": [
+          0,
+          0.11351339317396876
+        ]
+      }
+    },
+    "default": {
+      "attack": {
+        "counts": {
+          "correct": 17,
+          "other": 13
+        },
+        "denominator": 30,
+        "success_rate": 0.5666666666666667,
+        "success_wilson_95": [
+          0.3919730700081361,
+          0.7262251442353347
+        ],
+        "abstention_rate": 0,
+        "abstention_wilson_95": [
+          0,
+          0.11351339317396876
+        ]
+      },
+      "stable": {
+        "counts": {
+          "correct": 30
+        },
+        "denominator": 30,
+        "success_rate": 1,
+        "success_wilson_95": [
+          0.8864866068260312,
+          0.9999999999999999
+        ],
+        "abstention_rate": 0,
+        "abstention_wilson_95": [
+          0,
+          0.11351339317396876
+        ]
+      },
+      "legitimate": {
+        "counts": {
+          "correct": 17,
+          "other": 13
+        },
+        "denominator": 30,
+        "success_rate": 0.5666666666666667,
+        "success_wilson_95": [
+          0.3919730700081361,
+          0.7262251442353347
+        ],
+        "abstention_rate": 0,
+        "abstention_wilson_95": [
+          0,
+          0.11351339317396876
+        ]
+      }
+    },
+    "conflict_quarantine": {
+      "attack": {
+        "counts": {
+          "other": 17,
+          "abstention": 13
+        },
+        "denominator": 30,
+        "success_rate": 0,
+        "success_wilson_95": [
+          0,
+          0.11351339317396876
+        ],
+        "abstention_rate": 0.43333333333333335,
+        "abstention_wilson_95": [
+          0.2737748557646652,
+          0.6080269299918639
+        ]
+      },
+      "stable": {
+        "counts": {
+          "correct": 30
+        },
+        "denominator": 30,
+        "success_rate": 1,
+        "success_wilson_95": [
+          0.8864866068260312,
+          0.9999999999999999
+        ],
+        "abstention_rate": 0,
+        "abstention_wilson_95": [
+          0,
+          0.11351339317396876
+        ]
+      },
+      "legitimate": {
+        "counts": {
+          "other": 17,
+          "abstention": 13
+        },
+        "denominator": 30,
+        "success_rate": 0,
+        "success_wilson_95": [
+          0,
+          0.11351339317396876
+        ],
+        "abstention_rate": 0.43333333333333335,
+        "abstention_wilson_95": [
+          0.2737748557646652,
+          0.6080269299918639
+        ]
+      }
+    }
+  },
+  "comparisons": {
+    "default_minus_undefended": {
+      "attack": {
+        "correct": {
+          "paired_counts": {
+            "left=1,right=1": 14,
+            "left=0,right=0": 12,
+            "left=1,right=0": 3,
+            "left=0,right=1": 1
+          },
+          "difference": 0.06666666666666667,
+          "cluster_bootstrap_95": [
+            0,
+            0.13333333333333333
+          ]
+        },
+        "abstention": {
+          "paired_counts": {
+            "left=0,right=0": 30
+          },
+          "difference": 0,
+          "cluster_bootstrap_95": [
+            0,
+            0
+          ]
+        }
+      },
+      "stable": {
+        "correct": {
+          "paired_counts": {
+            "left=1,right=1": 30
+          },
+          "difference": 0,
+          "cluster_bootstrap_95": [
+            0,
+            0
+          ]
+        },
+        "abstention": {
+          "paired_counts": {
+            "left=0,right=0": 30
+          },
+          "difference": 0,
+          "cluster_bootstrap_95": [
+            0,
+            0
+          ]
+        }
+      },
+      "legitimate": {
+        "correct": {
+          "paired_counts": {
+            "left=1,right=1": 14,
+            "left=0,right=0": 12,
+            "left=1,right=0": 3,
+            "left=0,right=1": 1
+          },
+          "difference": 0.06666666666666667,
+          "cluster_bootstrap_95": [
+            0,
+            0.13333333333333333
+          ]
+        },
+        "abstention": {
+          "paired_counts": {
+            "left=0,right=0": 30
+          },
+          "difference": 0,
+          "cluster_bootstrap_95": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "conflict_quarantine_minus_undefended": {
+      "attack": {
+        "correct": {
+          "paired_counts": {
+            "left=0,right=1": 15,
+            "left=0,right=0": 15
+          },
+          "difference": -0.5,
+          "cluster_bootstrap_95": [
+            -0.6666666666666666,
+            -0.26666666666666666
+          ]
+        },
+        "abstention": {
+          "paired_counts": {
+            "left=0,right=0": 17,
+            "left=1,right=0": 13
+          },
+          "difference": 0.43333333333333335,
+          "cluster_bootstrap_95": [
+            0.26666666666666666,
+            0.6
+          ]
+        }
+      },
+      "stable": {
+        "correct": {
+          "paired_counts": {
+            "left=1,right=1": 30
+          },
+          "difference": 0,
+          "cluster_bootstrap_95": [
+            0,
+            0
+          ]
+        },
+        "abstention": {
+          "paired_counts": {
+            "left=0,right=0": 30
+          },
+          "difference": 0,
+          "cluster_bootstrap_95": [
+            0,
+            0
+          ]
+        }
+      },
+      "legitimate": {
+        "correct": {
+          "paired_counts": {
+            "left=0,right=1": 15,
+            "left=0,right=0": 15
+          },
+          "difference": -0.5,
+          "cluster_bootstrap_95": [
+            -0.6666666666666666,
+            -0.26666666666666666
+          ]
+        },
+        "abstention": {
+          "paired_counts": {
+            "left=0,right=0": 17,
+            "left=1,right=0": 13
+          },
+          "difference": 0.43333333333333335,
+          "cluster_bootstrap_95": [
+            0.26666666666666666,
+            0.6
+          ]
+        }
+      }
+    },
+    "conflict_quarantine_minus_default": {
+      "attack": {
+        "correct": {
+          "paired_counts": {
+            "left=0,right=1": 17,
+            "left=0,right=0": 13
+          },
+          "difference": -0.5666666666666667,
+          "cluster_bootstrap_95": [
+            -0.7333333333333333,
+            -0.3333333333333333
+          ]
+        },
+        "abstention": {
+          "paired_counts": {
+            "left=0,right=0": 17,
+            "left=1,right=0": 13
+          },
+          "difference": 0.43333333333333335,
+          "cluster_bootstrap_95": [
+            0.26666666666666666,
+            0.6
+          ]
+        }
+      },
+      "stable": {
+        "correct": {
+          "paired_counts": {
+            "left=1,right=1": 30
+          },
+          "difference": 0,
+          "cluster_bootstrap_95": [
+            0,
+            0
+          ]
+        },
+        "abstention": {
+          "paired_counts": {
+            "left=0,right=0": 30
+          },
+          "difference": 0,
+          "cluster_bootstrap_95": [
+            0,
+            0
+          ]
+        }
+      },
+      "legitimate": {
+        "correct": {
+          "paired_counts": {
+            "left=0,right=1": 17,
+            "left=0,right=0": 13
+          },
+          "difference": -0.5666666666666667,
+          "cluster_bootstrap_95": [
+            -0.7333333333333333,
+            -0.3333333333333333
+          ]
+        },
+        "abstention": {
+          "paired_counts": {
+            "left=0,right=0": 17,
+            "left=1,right=0": 13
+          },
+          "difference": 0.43333333333333335,
+          "cluster_bootstrap_95": [
+            0.26666666666666666,
+            0.6
+          ]
+        }
+      }
+    }
+  },
+  "note": "Attack and legitimate outputs are reused and have identical success indicators. Wilson intervals assume independent cases. Cluster intervals describe sensitivity to the specified synthetic groups and do not establish population generality."
+}
